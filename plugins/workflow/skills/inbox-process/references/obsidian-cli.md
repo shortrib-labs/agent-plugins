@@ -8,8 +8,16 @@ Read this when the `obsidian-cli` skill is not installed. Every command takes `p
 - `obsidian read path="Inbox/Note.md"`: prints the note.
 - `obsidian links path="Inbox/Note.md"`: prints the notes this note links to, as vault paths.
 - `obsidian search query="text" limit=5`: searches note content.
-- `obsidian move path="Inbox/Note.md" to="Projects/Acme/"`: moves a note or attachment and rewrites links. Creates the destination folder if it is missing.
+- `obsidian move path="Inbox/Note.md" to="Projects/Acme/"`: moves a note or attachment and rewrites links. Fails with `ENOENT` if the destination folder does not exist, and moves files only, not folders. Create the folder first (see Folders).
 - `obsidian reload`: reindexes the vault after moves.
+
+## Folders
+
+Never create or move folders with `mkdir` or `mv`: Obsidian Sync can revert it, and moving a folder outside Obsidian breaks wiki-links. Wrap every `obsidian eval` in `timeout 60`, because the client sometimes prints its result and never exits.
+
+- Check first: `timeout 60 obsidian eval code='return app.vault.getAbstractFileByPath("<path>") ? "exists" : "missing";'`
+- Create when missing: `timeout 60 obsidian eval code='await app.vault.createFolder("<path>"); return "created";'`. `createFolder` fails if the folder already exists.
+- Move a whole folder (this skill does not do this today): `timeout 60 obsidian eval code='await app.fileManager.renameFile(app.vault.getAbstractFileByPath("<from>"), "<to>"); return "moved";'`
 
 ## Properties
 

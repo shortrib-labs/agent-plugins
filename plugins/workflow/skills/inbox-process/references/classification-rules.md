@@ -52,7 +52,7 @@ Match **existing** folders first. Create a new one only when none is a confident
 
 - Use Title Case with spaces, matching the existing convention in the tree.
 - Cap at **3 new folders per run**. A note that would need a 4th is skipped and logged "needs manual filing".
-- The `obsidian move` command creates the destination folder, so a new folder is made by moving the note into it.
+- `obsidian move` does not create folders. Create the new folder through `obsidian eval` before the move, as described in [obsidian-cli.md](obsidian-cli.md).
 
 ## Scope
 

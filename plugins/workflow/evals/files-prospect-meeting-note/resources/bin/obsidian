@@ -42,8 +42,28 @@ case "$cmd" in
     ;;
   move)
     dest="${a[to]}"
-    mkdir -p "$vault/$dest"
+    if [[ ! -d "$vault/$dest" ]]; then
+      echo "Error: ENOENT: no such file or directory, rename '$vault/${a[path]}' -> '$vault/$dest${a[path]##*/}'" >&2
+      exit 1
+    fi
     mv "$vault/${a[path]}" "$vault/$dest"
+    ;;
+  eval)
+    code="${a[code]:-}"
+    if [[ "$code" =~ app\.vault\.createFolder\(\"([^\"]+)\"\) ]]; then
+      folder="${BASH_REMATCH[1]}"
+      if [[ -e "$vault/$folder" ]]; then
+        echo "Error: Folder already exists." >&2
+        exit 1
+      fi
+      mkdir -p "$vault/$folder"
+      echo "created"
+    elif [[ "$code" =~ getAbstractFileByPath\(\"([^\"]+)\"\) ]]; then
+      [[ -e "$vault/${BASH_REMATCH[1]}" ]] && echo "exists" || echo "missing"
+    else
+      echo "stub obsidian: unsupported eval" >&2
+      exit 2
+    fi
     ;;
   property:read|property:set|property:remove|reload)
     ;;

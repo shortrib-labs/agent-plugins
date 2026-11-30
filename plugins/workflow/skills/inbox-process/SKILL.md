@@ -7,12 +7,12 @@ description: >
   "triage notes", "file inbox", "organize notes", "clean up inbox".
 argument-hint: "[--dry-run] [--batch-size N]"
 disable-model-invocation: true
-allowed-tools: Bash(obsidian *), Bash(mkdir *), Bash(kill -0 *), Read, Glob, Grep
+allowed-tools: Bash(obsidian *), Bash(timeout *), Bash(kill -0 *), Read, Glob, Grep
 ---
 
 # Inbox Process
 
-Scan, classify, and file Obsidian notes from Inbox/ and the vault root into the PARA folder structure. The vault's live folder tree is the source of truth for where notes can go. Every move goes through the Obsidian CLI, never `mv`: the vault uses Obsidian Sync, which can revert changes made outside Obsidian, and the CLI keeps wiki-links intact.
+Scan, classify, and file Obsidian notes from Inbox/ and the vault root into the PARA folder structure. The vault's live folder tree is the source of truth for where notes can go. Every move and every new folder goes through Obsidian, never `mv` or `mkdir`: the vault uses Obsidian Sync, which can revert changes made outside Obsidian, and the CLI keeps wiki-links intact.
 
 ## Arguments
 
@@ -82,7 +82,7 @@ In dry-run mode, print the proposed move and go on:
 [DRY RUN] Would move: "Note Title" -> Projects/Acme/ (type: meeting, tags: [acme])
 ```
 
-Otherwise run `obsidian move path="<current-path>" to="<destination-folder>/"`. Obsidian creates a missing destination folder as part of the move, so there is no separate folder step. Then move embedded attachments as described in [references/attachments.md](references/attachments.md).
+Otherwise, if the destination folder does not exist, create it through Obsidian first, as described in [references/obsidian-cli.md](references/obsidian-cli.md): `obsidian move` fails with `ENOENT` on a missing folder. Then run `obsidian move path="<current-path>" to="<destination-folder>/"` and move embedded attachments as described in [references/attachments.md](references/attachments.md).
 
 If any step fails for a note, log the error and continue with the next note.
 
