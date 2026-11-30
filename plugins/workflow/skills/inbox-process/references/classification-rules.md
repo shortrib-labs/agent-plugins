@@ -10,10 +10,11 @@ The destination list comes from the vault's live folder tree (`obsidian folders`
 
 Consider these signals in roughly this order:
 
-1. **Wiki-link targets** (strongest signal). If a note links to items that live in a specific `Projects/` or `Areas/` subfolder, that subfolder is the likely destination. Count link matches per subfolder.
-2. **Frontmatter fields**. Existing `type`, `tags`, and `related` fields are direct hints.
-3. **Filename patterns**. Date-prefixed notes containing meeting keywords (sync, standup, 1:1, prep, retro, review, check-in, kickoff, all-hands) are meetings. Date-prefixed notes without meeting keywords need content analysis.
-4. **Content analysis**. Topic keywords, headings, and structure reveal the note's purpose. Meeting notes have attendee lists and action items. Research notes have citations and analysis.
+1. **Company tag** (strongest signal). A lowercase frontmatter tag that names a company (`cvent`, `flare`) matches a folder with that name anywhere under `Projects/` or `Areas/`, at any depth, compared case-insensitively. A match outranks every wiki-link. Only frontmatter tags count: a hashtag in the body such as `#i-prospect-barclays` is a Slack channel reference, so ignore it for classification and never copy it into frontmatter.
+2. **Wiki-link targets**. If a note links to items that live in a specific `Projects/` or `Areas/` subfolder, that subfolder is the likely destination. Count link matches per subfolder.
+3. **Other frontmatter fields**. Existing `type`, other `tags`, and `related` fields are direct hints. Tags for the kind of meeting and its series (`one-on-one`, `lunch-and-learn`, `gtm`) say what the note is, not where it goes.
+4. **Filename patterns**. Date-prefixed notes containing meeting keywords (sync, standup, 1:1, prep, retro, review, check-in, kickoff, all-hands) are meetings. Date-prefixed notes without meeting keywords need content analysis.
+5. **Content analysis**. Topic keywords, headings, and structure reveal the note's purpose. Meeting notes have attendee lists and action items. Research notes have citations and analysis.
 
 ## Archive Links Are Weak Signals
 
@@ -41,7 +42,7 @@ When in doubt, put it in the Area.
 
 ## Tiebreaking
 
-1. Prefer the subfolder with the most wiki-link matches, excluding `Archive/`.
+1. A company tag match wins. Otherwise prefer the subfolder with the most wiki-link matches, excluding `Archive/`. A passing mention of an unrelated Area in the body is not a link and does not count.
 2. If tied, apply the category priority above.
 3. If still ambiguous, choose the most specific folder.
 

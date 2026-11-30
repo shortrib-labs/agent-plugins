@@ -61,7 +61,8 @@ Process each note in order.
 ### 2.2 Classify the destination
 
 Apply [classification-rules.md](references/classification-rules.md). In short:
-- Link targets are the strongest signal, but a link into `Archive/` only tells you the topic. Never file into `Archive/` automatically. If the only signals point there, skip the note and log "needs manual filing".
+- A lowercase company tag in the frontmatter (`cvent`) matches a folder of that name anywhere under `Projects/` or `Areas/`, case-insensitively, and outranks wiki-links. Body hashtags are Slack channel references; ignore them.
+- Link targets come next, but a link into `Archive/` only tells you the topic. Never file into `Archive/` automatically. If the only signals point there, skip the note and log "needs manual filing".
 - When the note is about a company or asset, find a folder with that name anywhere under `Projects/` and `Areas/` and use the live one. Never perform a graduation move between them yourself.
 - A meeting with a company that has no folder anywhere is most likely a new prospect: propose `Projects/<Company>/`.
 - Empty notes, or notes with only frontmatter: skip and log "empty, needs manual review".
@@ -71,7 +72,7 @@ New folders are capped at 3 per run. A note that needs a 4th is skipped and logg
 
 ### 2.3 Normalize frontmatter
 
-Apply [frontmatter-schema.md](references/frontmatter-schema.md). Merge, never overwrite, and keep fields you do not recognize. Use `obsidian property:set` with `path=`; the commands for lists and renames are in [references/obsidian-cli.md](references/obsidian-cli.md). Skip this step in dry-run mode.
+Apply [frontmatter-schema.md](references/frontmatter-schema.md). Merge, never overwrite, and keep fields you do not recognize. Meetings get `type: meeting`, never a `meeting` tag (replace one if present). Add the company tag when the company is recognised and the note lacks it. Use `obsidian property:set` with `path=`; the commands for lists and renames are in [references/obsidian-cli.md](references/obsidian-cli.md). Skip this step in dry-run mode.
 
 ### 2.4 Move the note
 

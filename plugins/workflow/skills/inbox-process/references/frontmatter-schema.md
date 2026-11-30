@@ -28,7 +28,9 @@ Flat list, no hierarchy:
 - `idea` - Quick captures, seeds for future work
 - `reference` - How-to guides, cheat sheets, documentation
 
-Meeting subtypes (1:1, sync, all-hands, retro, kickoff, customer-call, direct-report) are expressed as **tags**, not as type values.
+Meetings are marked with `type: meeting`, never with a `meeting` tag. If a note still carries a `meeting` tag, remove it and set `type: meeting`. Do not add a `meeting` tag.
+
+Meeting subtypes and series (`one-on-one`, `lunch-and-learn`, `gtm`, sync, all-hands, retro, kickoff, customer-call, direct-report) are expressed as **tags**, not as type values. Reuse the forms already in the vault.
 
 ## Status Vocabulary
 
@@ -58,7 +60,13 @@ Tags are read from the PARA Design note at runtime when it exists (search for it
 
 Apply tags that match the note's content. Use existing tags from the taxonomy. Do not invent new tags unless the note clearly covers a topic not represented in the taxonomy.
 
-Meeting characteristics are expressed as tags: `1:1`, `sync`, `direct-report`, `customer-call`, `all-hands`, `retro`, `kickoff`, `standup`, `prep`.
+Meeting characteristics are expressed as tags: `one-on-one`, `sync`, `direct-report`, `customer-call`, `all-hands`, `retro`, `kickoff`, `standup`, `prep`.
+
+### Company tags
+
+A note about a company carries one lowercase company tag (`cvent`, `flare`) that matches the company's folder name. When the skill recognises the company, from the tag, the links, or the content, and the note lacks the tag, add it. Merge it into the existing list; never replace the list.
+
+Only frontmatter tags count. Hashtags in the body, such as `#i-prospect-barclays`, are Slack channel references: never copy them into frontmatter.
 
 ## Field Handling Rules
 
