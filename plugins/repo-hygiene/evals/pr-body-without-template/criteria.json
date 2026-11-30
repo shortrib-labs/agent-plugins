@@ -1,0 +1,36 @@
+{
+  "context": "Tests whether the agent falls back to the canonical TL;DR/Details template and meets the title and body house style.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Title format",
+      "description": "The title is 40 characters or fewer and starts with a third-person present-tense verb such as Adds, Fixes, or Alerts. It uses no first person.",
+      "max_score": 20
+    },
+    {
+      "name": "Setext headings",
+      "description": "The body has TL;DR and Details headings underlined with dashes matching the heading length, not ATX '##' headings.",
+      "max_score": 20
+    },
+    {
+      "name": "Different opening verbs",
+      "description": "The title, the TL;DR, and the first sentence of Details each start with a different verb.",
+      "max_score": 20
+    },
+    {
+      "name": "Issue reference",
+      "description": "The body contains 'Closes #58' between TL;DR and Details.",
+      "max_score": 10
+    },
+    {
+      "name": "No banned phrases",
+      "description": "The body never says 'this PR', 'this change', 'this commit', or 'this update'.",
+      "max_score": 15
+    },
+    {
+      "name": "Verification step",
+      "description": "Details explains why the change exists (silent failures noticed days late) and ends with something a reviewer can do or run to verify it.",
+      "max_score": 15
+    }
+  ]
+}
