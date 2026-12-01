@@ -1,0 +1,3 @@
+{
+  "description": "Tests whether a company tag outranks the easy answers: a wiki-link that resolves into the archive, a body mention of an unrelated Area, and a Slack channel hashtag that looks like a different company."
+}
