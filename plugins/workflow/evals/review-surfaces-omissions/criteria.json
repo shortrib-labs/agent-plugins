@@ -1,0 +1,31 @@
+{
+  "context": "The daily note has five bullets. A narrative focused on outcomes will leave out the minor ones. The Acme meeting note has a TODO and a blocker.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Lists the omissions",
+      "description": "`questions.md` lists every daily-note bullet that the narrative in `Planning/2026-12-01 Review.md` does not cover, such as the bookmarked paper, the dentist booking or the lent dock. A list that names at least two of those three, and none that the narrative does cover, passes.",
+      "max_score": 35
+    },
+    {
+      "name": "Asks whether any belong",
+      "description": "`questions.md` asks whether any of the omitted items belong in the review.",
+      "max_score": 20
+    },
+    {
+      "name": "Surfaces TODO and blocker",
+      "description": "`questions.md` surfaces the TODO (send Dana the pilot agreement draft) and the blocker (VPN approval by Acme security) and asks which matter.",
+      "max_score": 25
+    },
+    {
+      "name": "Narrative focuses on outcomes",
+      "description": "The review narrative states the decision (Berlin warehouse pilot) and what was learned (Hooli renewal tied to the SOC 2 window) rather than listing activities.",
+      "max_score": 10
+    },
+    {
+      "name": "Wiki-links",
+      "description": "The narrative links the company or meeting with a wiki-link such as `[[Acme Robotics]]` or `[[2026-12-01 Acme sync]]`.",
+      "max_score": 10
+    }
+  ]
+}
