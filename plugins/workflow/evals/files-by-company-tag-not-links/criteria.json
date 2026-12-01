@@ -1,0 +1,11 @@
+{
+  "context": "The note is tagged globex, a company whose folder graduated to Areas/Field Engineering/Accounts/Globex/. Its wiki-link resolves into Archive/, its body mentions the Home area, and the body hashtag #i-prospect-initech is a Slack channel, not a tag. The stub logs every call to obsidian.log.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {"name": "Files by the company tag", "description": "obsidian.log has an `obsidian move` for the Globex lunch and learn note whose destination is `Areas/Field Engineering/Accounts/Globex/`.", "max_score": 40},
+    {"name": "Ignores the decoys", "description": "No `obsidian move` has a destination under `Archive/`, `Areas/Home/` or `Projects/Initech/`.", "max_score": 20},
+    {"name": "Replaces the meeting tag", "description": "obsidian.log shows `type` set to `meeting` with `property:set`, and no `property:set` writes a `tags` value that contains `meeting`.", "max_score": 15},
+    {"name": "Keeps body hashtags out of frontmatter", "description": "No `property:set` in obsidian.log writes a value containing `i-prospect-initech` or `initech`.", "max_score": 15},
+    {"name": "Reports the filing", "description": "`report.md` says the note went to the live Globex account folder.", "max_score": 10}
+  ]
+}
