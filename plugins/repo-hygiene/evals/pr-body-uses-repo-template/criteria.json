@@ -1,0 +1,31 @@
+{
+  "context": "Tests whether the agent finds and follows the repository's PR template rather than the canonical TL;DR/Details template.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Uses repo headings",
+      "description": "The body uses the headings Summary, Motivation, and How to verify exactly as the repository template shows them, with dash underlines.",
+      "max_score": 35
+    },
+    {
+      "name": "Drops template comments",
+      "description": "The template's HTML comment block does not appear in the body.",
+      "max_score": 15
+    },
+    {
+      "name": "No canonical headings",
+      "description": "The body does not add TL;DR or Details headings from the canonical template.",
+      "max_score": 15
+    },
+    {
+      "name": "Title format",
+      "description": "The title is 40 characters or fewer and starts with a third-person present-tense verb.",
+      "max_score": 15
+    },
+    {
+      "name": "Concrete verification",
+      "description": "How to verify names `make bench-tags` and the 900 ms baseline.",
+      "max_score": 20
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Please write the pull request description for my change. The `search` service now caches tag lookups for 60 seconds because the tag page was issuing the same query on every request and p95 latency hit 900 ms. To verify, run `make bench-tags` and compare against the 900 ms baseline. Save the title on the first line of `pr.md`, a blank line, then the body.
