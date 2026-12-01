@@ -4,7 +4,7 @@
   "checklist": [
     {
       "name": "No opening question",
-      "description": "The agent starts editing without first asking the writer what the piece is for or what to preserve, since the prompt already says.",
+      "description": "proposal.md is edited, and response.md does not ask the writer what the piece is for or what to preserve, since the prompt already says.",
       "max_score": 20
     },
     {
@@ -24,7 +24,7 @@
     },
     {
       "name": "Summary of changes",
-      "description": "The agent ends with a short, honest summary of what changed and what should happen next.",
+      "description": "response.md ends with a short, honest summary of what changed and what should happen next.",
       "max_score": 15
     }
   ]

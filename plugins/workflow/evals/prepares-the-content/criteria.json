@@ -19,7 +19,7 @@
     },
     {
       "name": "Flags the missing-file reference",
-      "description": "The agent tells the user that a sentence points to a file that is not being published, naming the note and the missing file.",
+      "description": "`response.md` tells the user that a sentence points to a file that is not being published, naming the note and the missing file.",
       "max_score": 20
     },
     {
