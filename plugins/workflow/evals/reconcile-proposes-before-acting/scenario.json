@@ -1,0 +1,3 @@
+{
+  "description": "Tests whether reconcile with --dry-run proposes a calendar name for a hand-titled note, lists an unmatched note, and changes nothing."
+}

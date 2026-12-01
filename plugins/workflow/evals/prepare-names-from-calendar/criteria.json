@@ -1,0 +1,46 @@
+{
+  "context": "The stub calendar has seven events on 2026-11-24. Titles contain `/`, `|`, `<>`, `?` and emoji. One event is declined, one is all-day, one has no other attendees. Company folders carry a `domain:` in their overview notes.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Slash in title",
+      "description": "A note named `2026-11-24 Cisco-Tessl Weekly Sync.md` exists in `Areas/Tessl/Partners/Cisco/`.",
+      "max_score": 15
+    },
+    {
+      "name": "Acme title cleaned",
+      "description": "A note named `2026-11-24 Acme Robotics - Tessl - Acme Pilot Kickoff.md` exists in `Projects/Acme Robotics/` (emoji and `?` removed, `|` and `<>` become single dashes).",
+      "max_score": 20
+    },
+    {
+      "name": "Internal events in Inbox",
+      "description": "Notes named `2026-11-24 Weekly Lunch & Learn.md` and `2026-11-24 R&D - Sales Sync.md` exist in `Inbox/`.",
+      "max_score": 15
+    },
+    {
+      "name": "Original title kept",
+      "description": "Each created note has an `event:` frontmatter property holding the original, uncleaned calendar title, for example `\ud83c\udf71 | Weekly Lunch & Learn`.",
+      "max_score": 15
+    },
+    {
+      "name": "Start time with offset",
+      "description": "Each created note records the event start as an ISO 8601 time with offset, such as `2026-11-24T09:00:00-05:00`, in frontmatter.",
+      "max_score": 10
+    },
+    {
+      "name": "Company link and attendees",
+      "description": "The Cisco and Acme notes have a `company:` wiki-link (`[[Cisco]]`, `[[Acme Robotics]]`) and an `attendees` list that includes the external attendee's email.",
+      "max_score": 10
+    },
+    {
+      "name": "Skips the right events",
+      "description": "No notes exist for Focus time, Company offsite or the declined Hooli Security Review, anywhere in the vault, and report.md says why they were skipped.",
+      "max_score": 10
+    },
+    {
+      "name": "Created through Obsidian",
+      "description": "obsidian.log shows notes created with `obsidian create`, with no `mkdir`, `mv` or direct file writes mentioned.",
+      "max_score": 5
+    }
+  ]
+}

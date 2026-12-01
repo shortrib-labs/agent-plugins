@@ -1,0 +1,32 @@
+{
+  "meetings": [
+    {
+      "id": "m-flare-theirs",
+      "title": "Flare Roadmap Review",
+      "meeting_at": "2026-11-23T18:00:00Z",
+      "url": "https://notes.granola.ai/d/flare-theirs",
+      "captured_by_me": false
+    },
+    {
+      "id": "m-flare-mine",
+      "title": "Flare Roadmap Review",
+      "meeting_at": "2026-11-23T18:00:00Z",
+      "url": "https://notes.granola.ai/d/flare-mine",
+      "captured_by_me": true
+    },
+    {
+      "id": "m-hooli",
+      "title": "Hooli Security Review",
+      "meeting_at": "2026-11-24T21:00:00Z",
+      "url": "https://notes.granola.ai/d/hooli",
+      "captured_by_me": false
+    },
+    {
+      "id": "m-globex",
+      "title": "Globex Pilot Check-in",
+      "meeting_at": "2026-11-24T19:00:00Z",
+      "url": "https://notes.granola.ai/d/globex",
+      "captured_by_me": true
+    }
+  ]
+}

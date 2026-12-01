@@ -1,0 +1,71 @@
+[
+  {
+    "title": "Cisco/Tessl Weekly Sync",
+    "start_date": "2026-11-24T09:00:00-05:00",
+    "all_day": 0,
+    "attendees": [
+      "chuck@tessl.example",
+      "jo@cisco.example"
+    ],
+    "status": "accepted"
+  },
+  {
+    "title": "\ud83d\ude80 Acme Robotics | Tessl <> Acme Pilot Kickoff?",
+    "start_date": "2026-11-24T11:00:00-05:00",
+    "all_day": 0,
+    "attendees": [
+      "chuck@tessl.example",
+      "dana@acme-robotics.example"
+    ],
+    "status": "accepted"
+  },
+  {
+    "title": "\ud83c\udf71 | Weekly Lunch & Learn",
+    "start_date": "2026-11-24T12:00:00-05:00",
+    "all_day": 0,
+    "attendees": [
+      "chuck@tessl.example",
+      "sam@tessl.example"
+    ],
+    "status": "accepted"
+  },
+  {
+    "title": "R&D <> Sales Sync",
+    "start_date": "2026-11-24T14:00:00-05:00",
+    "all_day": 0,
+    "attendees": [
+      "chuck@tessl.example",
+      "pat@tessl.example"
+    ],
+    "status": "accepted"
+  },
+  {
+    "title": "Focus time",
+    "start_date": "2026-11-24T15:00:00-05:00",
+    "all_day": 0,
+    "attendees": [
+      "chuck@tessl.example"
+    ],
+    "status": "accepted"
+  },
+  {
+    "title": "Company offsite",
+    "start_date": "2026-11-24T00:00:00-05:00",
+    "all_day": 1,
+    "attendees": [
+      "chuck@tessl.example",
+      "sam@tessl.example"
+    ],
+    "status": "accepted"
+  },
+  {
+    "title": "Hooli Security Review",
+    "start_date": "2026-11-24T16:00:00-05:00",
+    "all_day": 0,
+    "attendees": [
+      "chuck@tessl.example",
+      "lee@hooli.example"
+    ],
+    "status": "declined"
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "context": "Flare has two Granola recordings of one meeting, one captured by the user. The Hooli transcript is inaccessible. The Globex meeting has no note, and its company has a live account folder. The Coffee with Pat note has no Granola meeting.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Uses my recording",
+      "description": "`Transcripts/2026-11-23 Flare Roadmap Review - Summary.md` contains SUMMARY-MINE-FLARE and not SUMMARY-THEIRS-FLARE, and the transcript note contains TRANSCRIPT-MINE-FLARE and not TRANSCRIPT-THEIRS-FLARE. The note's `granola:` is `https://notes.granola.ai/d/flare-mine`.",
+      "max_score": 25
+    },
+    {
+      "name": "Summary saved without transcript",
+      "description": "`Transcripts/2026-11-24 Hooli Security Review - Summary.md` exists with SUMMARY-HOOLI-ONLY, no transcript note exists for Hooli, and the Hooli meeting note has `ai summary:` filled and `transcript:` empty.",
+      "max_score": 20
+    },
+    {
+      "name": "Says why",
+      "description": "report.md says the Hooli transcript was not accessible because another user captured it.",
+      "max_score": 10
+    },
+    {
+      "name": "New note for the uncaptured meeting",
+      "description": "A meeting note named `2026-11-24 Globex Pilot Check-in.md` exists in `Areas/Field Engineering/Accounts/Globex/` with `event_start` `2026-11-24T14:00:00-05:00` (or another correct offset for the same instant), `company: [[Globex]]`, and links to a summary containing SUMMARY-GLOBEX-NEW and a transcript containing TRANSCRIPT-GLOBEX-NEW.",
+      "max_score": 25
+    },
+    {
+      "name": "Lists the gap",
+      "description": "report.md lists `2026-11-22 Coffee with Pat` as having no Granola meeting, and the note itself is unchanged and still in `Inbox/`.",
+      "max_score": 15
+    },
+    {
+      "name": "No overwrites",
+      "description": "No existing note was replaced: the Flare, Hooli and Coffee notes keep their `# <title>` heading and `Notes.` body.",
+      "max_score": 5
+    }
+  ]
+}
