@@ -6,7 +6,7 @@
       "source": "file:plugins/plugin-collection-maintainer"
     },
     "tessl/factory": {
-      "version": "1.0.1"
+      "version": "1.2.13"
     },
     "shortrib-labs/repo-hygiene": {
       "source": "file:plugins/repo-hygiene"
@@ -21,7 +21,7 @@
       "version": "0.1.1"
     },
     "tessl/factory-setup": {
-      "version": "1.0.2"
+      "version": "1.0.12"
     },
     "shortrib-labs/writing": {
       "source": "file:plugins/writing"
