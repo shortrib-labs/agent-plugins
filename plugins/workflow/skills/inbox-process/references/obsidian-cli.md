@@ -13,11 +13,12 @@ Read this when the `obsidian-cli` skill is not installed. Every command takes `p
 
 ## Folders
 
-Never create or move folders with `mkdir` or `mv`: Obsidian Sync can revert it, and moving a folder outside Obsidian breaks wiki-links. Wrap every `obsidian eval` in `timeout 60`, because the client sometimes prints its result and never exits.
+Never create or move folders with `mkdir` or `mv`: Obsidian Sync can revert it, and moving a folder outside Obsidian breaks wiki-links. Wrap every `obsidian eval` in `timeout -k 5 60`: the client sometimes prints its result and never exits, and it ignores SIGTERM, so `-k 5` sends SIGKILL 5 seconds later.
 
-- Check first: `timeout 60 obsidian eval code='return app.vault.getAbstractFileByPath("<path>") ? "exists" : "missing";'`
-- Create when missing: `timeout 60 obsidian eval code='await app.vault.createFolder("<path>"); return "created";'`. `createFolder` fails if the folder already exists.
-- Move a whole folder (this skill does not do this today): `timeout 60 obsidian eval code='await app.fileManager.renameFile(app.vault.getAbstractFileByPath("<from>"), "<to>"); return "moved";'`
+The CLI wraps `eval` code in an async function only when the code contains `await`. A top-level `return` without an `await` fails with `Illegal return statement`, so keep an `await` in any snippet that returns.
+
+- Create when missing, in one call: `timeout -k 5 60 obsidian eval code='if (app.vault.getAbstractFileByPath("<path>")) return "exists"; await app.vault.createFolder("<path>"); return "created";'`. The check inside the snippet avoids the failure `createFolder` gives for a folder that already exists.
+- Move a whole folder (this skill does not do this today): `timeout -k 5 60 obsidian eval code='await app.fileManager.renameFile(app.vault.getAbstractFileByPath("<from>"), "<to>"); return "moved";'`
 
 ## Properties
 

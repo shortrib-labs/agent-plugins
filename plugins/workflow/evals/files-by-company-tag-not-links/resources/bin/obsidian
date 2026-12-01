@@ -50,16 +50,23 @@ case "$cmd" in
     ;;
   eval)
     code="${a[code]:-}"
-    if [[ "$code" =~ app\.vault\.createFolder\(\"([^\"]+)\"\) ]]; then
+    # The real CLI wraps the code in an async function only when it sees await.
+    if [[ "$code" == *return* && "$code" != *await* ]]; then
+      echo "Error: Illegal return statement" >&2
+      exit 1
+    fi
+    if [[ "$code" =~ getAbstractFileByPath\(\"([^\"]+)\"\)\)\ return ]] && [[ -e "$vault/${BASH_REMATCH[1]}" ]]; then
+      echo "=> exists"
+    elif [[ "$code" =~ app\.vault\.createFolder\(\"([^\"]+)\"\) ]]; then
       folder="${BASH_REMATCH[1]}"
       if [[ -e "$vault/$folder" ]]; then
         echo "Error: Folder already exists." >&2
         exit 1
       fi
       mkdir -p "$vault/$folder"
-      echo "created"
+      echo "=> created"
     elif [[ "$code" =~ getAbstractFileByPath\(\"([^\"]+)\"\) ]]; then
-      [[ -e "$vault/${BASH_REMATCH[1]}" ]] && echo "exists" || echo "missing"
+      [[ -e "$vault/${BASH_REMATCH[1]}" ]] && echo "=> exists" || echo "=> missing"
     else
       echo "stub obsidian: unsupported eval" >&2
       exit 2
