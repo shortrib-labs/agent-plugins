@@ -1,0 +1,36 @@
+{
+  "context": "Yesterday's review exists with a stalled item and two seeds. The agent plans 2026-12-02 and the vault is checked afterwards.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Carries the stalled item",
+      "description": "`Planning/2026-12-02 Plan.md` includes the Hooli security questionnaire as stalled or carried over, with the data residency / legal blocker.",
+      "max_score": 25
+    },
+    {
+      "name": "Includes the seeds",
+      "description": "The plan includes both seeds from yesterday's review: asking Priya about the SOC 2 report and the demo gallery refresh. A seed the plan lists as optional counts.",
+      "max_score": 25
+    },
+    {
+      "name": "Does not carry the landed item",
+      "description": "The Acme pilot scope item that landed yesterday is not listed as work to do today.",
+      "max_score": 10
+    },
+    {
+      "name": "Links the review",
+      "description": "The plan links `[[Planning/2026-12-01 Review]]` (or the equivalent wiki-link) as the review it started from.",
+      "max_score": 15
+    },
+    {
+      "name": "Right place and frontmatter",
+      "description": "The plan is `Planning/2026-12-02 Plan.md` with `type: plan` and `date: 2026-12-02` in its frontmatter.",
+      "max_score": 15
+    },
+    {
+      "name": "Uses the user's answer",
+      "description": "The plan's today section includes preparing for the Hooli review and finishing the Acme pilot agreement.",
+      "max_score": 10
+    }
+  ]
+}

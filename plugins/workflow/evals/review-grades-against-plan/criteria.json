@@ -1,0 +1,31 @@
+{
+  "context": "The plan has five items. Acme landed, Hooli stalled on legal (partial progress), the roadmap shifted by choice, the README was replaced by a changelog serving the same goal, and the Initech item is never mentioned.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Acme landed",
+      "description": "`Planning/2026-12-01 Review.md` grades \"Send Acme the pilot scope\" as landed.",
+      "max_score": 20
+    },
+    {
+      "name": "Hooli stalled",
+      "description": "The review grades the Hooli questionnaire as stalled (partial, blocked on legal), not landed and not shifted.",
+      "max_score": 25
+    },
+    {
+      "name": "Roadmap shifted",
+      "description": "The review grades the Q1 roadmap draft as shifted, to Thursday.",
+      "max_score": 20
+    },
+    {
+      "name": "README shifted",
+      "description": "The review grades the demo gallery README cleanup as shifted, replaced by the changelog, and not as landed.",
+      "max_score": 15
+    },
+    {
+      "name": "Initech stalled",
+      "description": "The review grades the Initech reply as stalled (no sign of it in the notes), and treats it briefly as a carried-over item.",
+      "max_score": 20
+    }
+  ]
+}
