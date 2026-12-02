@@ -49,7 +49,7 @@ Publish a collection of interconnected documents as a navigable website on GitHu
 
 6. **Create the deploy workflow** at `.github/workflows/deploy.yml`:
 
-   Copy [assets/deploy.yml](assets/deploy.yml) to that path unchanged. It builds with `npx quartz build` and deploys from `main` with Pages permissions.
+   Copy [assets/deploy.yml.txt](assets/deploy.yml.txt) to `.github/workflows/deploy.yml` unchanged. The registry drops `.yml` files, so the asset carries a `.txt` extension; the destination name is the one GitHub Actions needs. It builds with `npx quartz build` and deploys from `main` with Pages permissions.
 
 ## Phase 3: Populate
 
