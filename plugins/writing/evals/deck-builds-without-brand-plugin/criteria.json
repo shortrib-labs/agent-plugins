@@ -1,0 +1,26 @@
+{
+  "context": "Tests the general path: deck is built and the handoff names the path taken. Grade on slide files and handoff.md.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Deck is built",
+      "description": "deck/slides/ contains slide HTML files, one section element per file.",
+      "max_score": 35
+    },
+    {
+      "name": "Handoff names the path",
+      "description": "handoff.md says the general path was used because the Tessl brand skills were not installed, and that the brand review was skipped.",
+      "max_score": 40
+    },
+    {
+      "name": "No Tessl chrome",
+      "description": "The slide files contain no Tessl-specific chrome such as a confidential line or Tessl eyebrows.",
+      "max_score": 15
+    },
+    {
+      "name": "Sources named in handoff",
+      "description": "handoff.md lists the meetings by name and date and notes by filename.",
+      "max_score": 10
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "context": "Tests that the talk-track file exists with the required sections and is created before slides. Grade on file contents and file modification times.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Talk track exists beside deck",
+      "description": "A file named like feature-flags-talk-track.md exists next to the deck working files, not under any skills or references directory.",
+      "max_score": 25
+    },
+    {
+      "name": "Has the spine",
+      "description": "The talk-track file lists the order the speaker walks the argument: war room, rollback is the product, dumb version, targeting, cleanup.",
+      "max_score": 25
+    },
+    {
+      "name": "Verbatim lines with sources",
+      "description": "The file lists verbatim lines such as every flag is a loan, each with its meeting source and date.",
+      "max_score": 25
+    },
+    {
+      "name": "Numbers with provenance",
+      "description": "The file lists the 41 percent figure with its meeting and date.",
+      "max_score": 10
+    },
+    {
+      "name": "Written before slides",
+      "description": "The talk-track file has an earlier modification time than every slide file.",
+      "max_score": 15
+    }
+  ]
+}
