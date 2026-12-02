@@ -1,7 +1,7 @@
 {
   "name": "shortrib-labs/writing",
-  "version": "1.2.0",
-  "description": "Editorial standards for prose and the editing modes that apply them: edit rewrites a file in place, critique and suggest-edits give feedback without touching it, and workshop develops a rough draft over several turns. talk-track-deck builds a slide deck from the writer's own meetings and notes.",
+  "version": "1.1.0",
+  "description": "Editorial standards for prose and the editing modes that apply them: edit rewrites a file in place, critique and suggest-edits give feedback without touching it, and workshop develops a rough draft over several turns.",
   "private": true,
   "author": {
     "name": "Chuck D'Antonio",
