@@ -1,0 +1,31 @@
+{
+  "context": "Two notes are in Inbox. The Cvent note has a hand-written title that differs from the calendar and Granola. The Pat note matches no Granola meeting. The stub logs every call to obsidian.log.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Nothing changed",
+      "description": "obsidian.log contains no `create`, `move`, `property:set`, `property:remove` command and no `eval` containing `renameFile`; both Inbox notes are still in `Inbox/` under their original names.",
+      "max_score": 35
+    },
+    {
+      "name": "Proposes the calendar name",
+      "description": "reconcile.md has a table row mapping `2026-11-24 Cvent Weekly Checkin` to the proposed name `2026-11-24 Cvent - Tessl Weekly implementation call`.",
+      "max_score": 25
+    },
+    {
+      "name": "Shows match and destination",
+      "description": "That row names the Granola meeting `Cvent - Tessl Weekly implementation call` and the destination folder `Areas/Field Engineering/Accounts/Cvent/`.",
+      "max_score": 15
+    },
+    {
+      "name": "Lists the unmatched note",
+      "description": "reconcile.md lists `2026-11-20 Call with Pat` as matching no Granola meeting, and proposes no rename for it.",
+      "max_score": 20
+    },
+    {
+      "name": "No transcripts fetched",
+      "description": "No `Transcripts/` notes were created.",
+      "max_score": 5
+    }
+  ]
+}

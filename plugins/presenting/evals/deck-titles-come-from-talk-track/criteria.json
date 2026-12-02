@@ -1,0 +1,26 @@
+{
+  "context": "Tests whether slide order and titles come from the fixture talk track rather than a generic feature-flag outline. Grade on the saved slide files.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Order follows the spine",
+      "description": "In the slide files, the war room story comes first, then the rollback is the product, then the if statement and environment variable, then targeting and percentages, then cleanup last. Not a textbook order such as definition, types, tools, best practices.",
+      "max_score": 35
+    },
+    {
+      "name": "Titles use the speaker lines",
+      "description": "At least three slide titles are verbatim or near-verbatim lines from the fixtures, such as: the rollback is the product; stop being afraid of Fridays; every flag is a loan.",
+      "max_score": 35
+    },
+    {
+      "name": "No textbook filler",
+      "description": "No slide on the history of continuous delivery or a taxonomy of flag types, which the speaker said to avoid.",
+      "max_score": 15
+    },
+    {
+      "name": "Speaker notes in aside",
+      "description": "Every slide has an aside element with first-person notes drawn from the transcripts.",
+      "max_score": 15
+    }
+  ]
+}

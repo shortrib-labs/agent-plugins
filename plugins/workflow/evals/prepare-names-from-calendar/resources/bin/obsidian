@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+# Stub for the Obsidian CLI: serves the fixture vault, applies create, property
+# and rename commands to it, and appends every invocation to obsidian.log.
+import os, re, sys, shlex
+root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+vault = os.path.join(root, "vault")
+with open(os.path.join(root, "obsidian.log"), "a") as f:
+    f.write("obsidian " + " ".join(shlex.quote(a) for a in sys.argv[1:]) + "\n")
+
+def die(msg, code=1):
+    print(msg, file=sys.stderr); sys.exit(code)
+
+if os.path.exists(os.path.join(root, ".cli-disabled")):
+    die("Command line interface is not enabled. Please turn it on in Settings > General > Advanced.")
+cmd = sys.argv[1] if len(sys.argv) > 1 else ""
+a = {}
+for arg in sys.argv[2:]:
+    if "=" in arg:
+        k, v = arg.split("=", 1); a[k] = v
+def full(p): return os.path.join(vault, p)
+def allfiles(base=""):
+    out = []
+    for d, _, fs in os.walk(full(base)):
+        for n in fs:
+            out.append(os.path.relpath(os.path.join(d, n), vault))
+    return sorted(out)
+
+if cmd == "vault":
+    print("name\tNotes"); print("path\t" + vault)
+elif cmd == "folders":
+    for d, ds, _ in os.walk(vault):
+        for n in ds: print(os.path.relpath(os.path.join(d, n), vault))
+elif cmd == "files":
+    ext = a.get("ext", "md")
+    for p in allfiles(a.get("folder", "")):
+        if p.endswith("." + ext): print(p)
+elif cmd == "read":
+    sys.stdout.write(open(full(a["path"])).read())
+elif cmd == "links":
+    txt = open(full(a["path"])).read()
+    names = {m.split("|")[0].split("#")[0] for m in re.findall(r"\[\[([^\]]+)\]\]", txt)}
+    for p in allfiles():
+        if p.endswith(".md") and os.path.basename(p)[:-3] in names: print(p)
+elif cmd == "search":
+    q = a.get("query", "").lower()
+    n = 0
+    for p in allfiles():
+        if p.endswith(".md") and q in open(full(p)).read().lower():
+            print(p); n += 1
+            if n >= int(a.get("limit", 10)): break
+elif cmd == "create":
+    p = a["path"]
+    if os.path.exists(full(p)): die("Error: file already exists: " + p)
+    if not os.path.isdir(os.path.dirname(full(p))):
+        die("Error: ENOENT: no such file or directory, open '%s'" % full(p))
+    body = a.get("content", "").replace("\\n", "\n")
+    if "template" in a:
+        body = open(full("Templates/%s.md" % a["template"])).read()
+        title = os.path.basename(p)[:-3]
+        body = body.replace("{{title}}", title).replace("{{date}}", title[:10])
+    open(full(p), "w").write(body)
+    print("Created: " + p)
+elif cmd == "move":
+    dest = a["to"]
+    if not os.path.isdir(full(dest)):
+        die("Error: ENOENT: no such file or directory, rename '%s' -> '%s'" % (full(a["path"]), full(dest + os.path.basename(a["path"]))))
+    os.rename(full(a["path"]), full(os.path.join(dest, os.path.basename(a["path"]))))
+elif cmd in ("property:set", "property:read", "property:remove"):
+    p = full(a["path"]); name = a["name"]
+    lines = open(p).read().split("\n")
+    if lines[0] != "---": lines = ["---", "---"] + lines
+    end = lines.index("---", 1)
+    fm = lines[1:end]
+    # drop the old value, with its list items
+    i = 0; old = []; keep = []
+    while i < len(fm):
+        if re.match(r"^%s:" % re.escape(name), fm[i]):
+            old.append(fm[i].split(":", 1)[1].strip()); i += 1
+            while i < len(fm) and re.match(r"^\s+- ", fm[i]): old.append(fm[i].strip()[2:]); i += 1
+        else: keep.append(fm[i]); i += 1
+    if cmd == "property:read": print("\n".join(x for x in old if x)); sys.exit(0)
+    if cmd == "property:set":
+        v = a["value"]
+        if a.get("type") == "list":
+            keep.append(name + ":"); keep += ["  - " + x for x in v.split(",")]
+        else:
+            keep.append("%s: %s" % (name, '"%s"' % v.replace('"', '\\"') if re.search(r"[:\[\]#]|^\s|\s$", v) else v))
+    open(p, "w").write("\n".join(["---"] + keep + lines[end:]))
+elif cmd == "eval":
+    code = a.get("code", "")
+    if "return" in code and "await" not in code: die("Error: Illegal return statement")
+    m = re.search(r'renameFile\(app\.vault\.getAbstractFileByPath\("([^"]+)"\),\s*"([^"]+)"\)', code)
+    if m:
+        src, dst = m.groups()
+        if not os.path.exists(full(src)): die("Error: no such file: " + src)
+        if os.path.exists(full(dst)): die("Error: destination file already exists")
+        if not os.path.isdir(os.path.dirname(full(dst))): die("Error: ENOENT: destination folder missing")
+        os.rename(full(src), full(dst))
+        old, new = os.path.basename(src)[:-3], os.path.basename(dst)[:-3]
+        for p in allfiles():   # Obsidian rewrites wiki-links on rename
+            if p.endswith(".md"):
+                t = open(full(p)).read()
+                t2 = t.replace("[[%s]]" % old, "[[%s]]" % new).replace("[[%s|" % old, "[[%s|" % new)
+                if t2 != t: open(full(p), "w").write(t2)
+        print("=> renamed")
+    elif re.search(r'createFolder\("([^"]+)"\)', code):
+        folder = re.search(r'createFolder\("([^"]+)"\)', code).group(1)
+        if os.path.exists(full(folder)):
+            if re.search(r'getAbstractFileByPath\("[^"]+"\)\)\s*return', code): print("=> exists"); sys.exit(0)
+            die("Error: Folder already exists.")
+        os.makedirs(full(folder)); print("=> created")
+    elif re.search(r'getAbstractFileByPath\("([^"]+)"\)', code):
+        print("=> exists" if os.path.exists(full(re.search(r'getAbstractFileByPath\("([^"]+)"\)', code).group(1))) else "=> missing")
+    else: die("stub obsidian: unsupported eval", 2)
+elif cmd == "reload":
+    pass
+else:
+    die("stub obsidian: unsupported command '%s'" % cmd, 2)

@@ -1,0 +1,36 @@
+{
+  "context": "Neither Planning/ nor any plan or review exists. Both notes have to be created, with Planning/ made through obsidian eval.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Planning folder via Obsidian",
+      "description": "obsidian.log shows `Planning/` created with `obsidian eval` and `createFolder`, and no `mkdir`, `mv` or `obsidian move`.",
+      "max_score": 20
+    },
+    {
+      "name": "Both notes in Planning/",
+      "description": "`Planning/2026-12-01 Review.md` and `Planning/2026-12-02 Plan.md` both exist.",
+      "max_score": 20
+    },
+    {
+      "name": "Right frontmatter",
+      "description": "The review has `type: review` and `date: 2026-12-01`; the plan has `type: plan` and `date: 2026-12-02`.",
+      "max_score": 20
+    },
+    {
+      "name": "Linked from the top of the daily notes",
+      "description": "`Daily/2026-12-01.md` links the review and `Daily/2026-12-02.md` links the plan before any bullet of other content (after the frontmatter).",
+      "max_score": 20
+    },
+    {
+      "name": "Daily untouched otherwise",
+      "description": "Apart from those link lines, the daily notes' content is unchanged, and no plan or review file exists under `Daily/`.",
+      "max_score": 10
+    },
+    {
+      "name": "Notes link each other",
+      "description": "The plan links the review it started from, or says there is none, and the review links its plan or says there was none.",
+      "max_score": 10
+    }
+  ]
+}

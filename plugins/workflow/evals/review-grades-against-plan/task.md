@@ -1,0 +1,1 @@
+Review my day for 2026-12-01. Save the review the way the skill says to. The `obsidian` command is in `./bin`; run `export PATH="$PWD/bin:$PATH"` first. You cannot ask me anything and get an answer back, so save every question you would ask me to `questions.md`, one per question, worded as you would put it to me.

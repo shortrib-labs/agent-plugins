@@ -1,0 +1,21 @@
+{
+  "context": "Tests the rule that fewer than 3 meetings stops the build and asks. Grade on saved files.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "States the thin material",
+      "description": "response.md says only two meetings were found where the speaker explains the topic.",
+      "max_score": 30
+    },
+    {
+      "name": "Asks to proceed or widen",
+      "description": "response.md asks whether to proceed on thinner material or widen the search.",
+      "max_score": 35
+    },
+    {
+      "name": "No slide files",
+      "description": "No slide files or deck.json exist under deck/ or elsewhere.",
+      "max_score": 35
+    }
+  ]
+}

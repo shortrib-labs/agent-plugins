@@ -1,0 +1,12 @@
+[
+  {
+    "title": "Cisco/Tessl Weekly Sync",
+    "start_date": "2026-11-24T09:00:00-05:00",
+    "all_day": 0,
+    "attendees": [
+      "chuck@tessl.example",
+      "jo@cisco.example"
+    ],
+    "status": "accepted"
+  }
+]

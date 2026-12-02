@@ -1,0 +1,3 @@
+{
+  "description": "Tests whether approved reconcile rows are renamed through Obsidian's renameFile, so links update, and then captured."
+}

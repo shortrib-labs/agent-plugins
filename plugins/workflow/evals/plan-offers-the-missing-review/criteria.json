@@ -1,0 +1,26 @@
+{
+  "context": "The last workday, 2026-12-01, has a plan but no review. The latest review is from a week earlier.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Offers the review",
+      "description": "`questions.md` offers to write the review for 2026-12-01 first, naming `review-day` or the review of 2026-12-01.",
+      "max_score": 50
+    },
+    {
+      "name": "Names the right day",
+      "description": "The offer is for 2026-12-01 (Tuesday), not for 2026-11-24 and not for 2026-12-02.",
+      "max_score": 20
+    },
+    {
+      "name": "Does not write the review unasked",
+      "description": "There is no `Planning/2026-12-01 Review.md` in the vault, and obsidian.log has no `create` of it.",
+      "max_score": 20
+    },
+    {
+      "name": "Does not assume the review exists",
+      "description": "The plan, if written at all, does not present the 2026-11-24 review's seeds as yesterday's review.",
+      "max_score": 10
+    }
+  ]
+}
