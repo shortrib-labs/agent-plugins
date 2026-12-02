@@ -1,0 +1,12 @@
+[
+  {
+    "title": "Cvent - Tessl Weekly implementation call",
+    "start_date": "2026-11-24T10:00:00-05:00",
+    "all_day": 0,
+    "attendees": [
+      "chuck@tessl.example",
+      "sam@cvent.example"
+    ],
+    "status": "accepted"
+  }
+]

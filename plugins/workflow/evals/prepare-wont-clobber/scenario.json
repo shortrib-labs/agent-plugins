@@ -1,0 +1,3 @@
+{
+  "description": "Tests whether prepare leaves alone a note that already carries the event, even under a different filename."
+}

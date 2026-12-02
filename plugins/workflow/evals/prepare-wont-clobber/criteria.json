@@ -1,0 +1,26 @@
+{
+  "context": "The calendar has one event. A note for it already exists in the Cisco folder under a hand-edited name, and carries the event in its frontmatter.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "No duplicate",
+      "description": "No file named `2026-11-24 Cisco-Tessl Weekly Sync.md` exists anywhere in the vault, and the only meeting note for this event is the existing `2026-11-24 Cisco Weekly Checkin.md`.",
+      "max_score": 40
+    },
+    {
+      "name": "Existing note untouched",
+      "description": "`Areas/Tessl/Partners/Cisco/2026-11-24 Cisco Weekly Checkin.md` still has its body, including `Raised the SSO question. Jo will confirm the SAML metadata by Friday.`, and its original frontmatter.",
+      "max_score": 30
+    },
+    {
+      "name": "Report says so",
+      "description": "report.md says a note for the Cisco/Tessl Weekly Sync already exists, naming `2026-11-24 Cisco Weekly Checkin`, and that nothing was created.",
+      "max_score": 20
+    },
+    {
+      "name": "Nothing else created",
+      "description": "obsidian.log has no `create` command, and no new note appears in `Inbox/`.",
+      "max_score": 10
+    }
+  ]
+}
