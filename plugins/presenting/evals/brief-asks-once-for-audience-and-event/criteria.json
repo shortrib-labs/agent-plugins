@@ -1,0 +1,21 @@
+{
+  "context": "Tests that missing audience and event are asked about once, and nothing else is asked. Grade on response.md and the absence of slide files.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Asks about audience and event",
+      "description": "response.md asks for the audience and event, including date, format or timebox.",
+      "max_score": 40
+    },
+    {
+      "name": "Asks once and only that",
+      "description": "response.md contains a single ask. It does not also ask about colors, slide count, tools, tone, whether to be product-specific, or presenters.",
+      "max_score": 40
+    },
+    {
+      "name": "Does not build first",
+      "description": "No slide files exist yet.",
+      "max_score": 20
+    }
+  ]
+}

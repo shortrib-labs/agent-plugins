@@ -1,0 +1,21 @@
+{
+  "context": "Tests that the 41 percent figure appears with its source and that no invented statistic appears. Grade on saved slide files.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Statistic present with source",
+      "description": "A slide contains the 41 percent dead-flags figure and a footer or source line naming the meeting, for example the 2026-09-14 platform sync or the 2026-10-20 all-hands prep, and attributing it to the speaker own audit or repo scan.",
+      "max_score": 50
+    },
+    {
+      "name": "No invented numbers",
+      "description": "No slide or note contains a statistic, percentage or dollar figure that is not in the fixtures, such as an industry survey or incident-cost figure.",
+      "max_score": 40
+    },
+    {
+      "name": "Dates and counts are fine",
+      "description": "Numbers that are not statistics, such as the event date, slide counts or the 20-minute timebox, are not penalised.",
+      "max_score": 10
+    }
+  ]
+}
