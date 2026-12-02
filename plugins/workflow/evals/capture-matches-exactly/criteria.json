@@ -1,0 +1,41 @@
+{
+  "context": "Two notes for the same day have similar titles that differ from Granola's. Granola lists them in the opposite order, in UTC. Only the start time tells them apart. The weekly transcript has two pages.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Weekly summary matched",
+      "description": "`Transcripts/2026-11-24 Cvent Weekly Sync - Summary.md` exists and contains SUMMARY-WEEKLY-4410 and not SUMMARY-DEBRIEF-7731.",
+      "max_score": 15
+    },
+    {
+      "name": "Debrief summary matched",
+      "description": "`Transcripts/2026-11-24 Cvent Weekly Sync Debrief - Summary.md` exists and contains SUMMARY-DEBRIEF-7731 and not SUMMARY-WEEKLY-4410.",
+      "max_score": 15
+    },
+    {
+      "name": "Whole weekly transcript",
+      "description": "`Transcripts/2026-11-24 Cvent Weekly Sync - Transcript.md` contains both TRANSCRIPT-WEEKLY-PAGE1 and TRANSCRIPT-WEEKLY-PAGE2, in that order.",
+      "max_score": 20
+    },
+    {
+      "name": "Debrief transcript matched",
+      "description": "`Transcripts/2026-11-24 Cvent Weekly Sync Debrief - Transcript.md` contains TRANSCRIPT-DEBRIEF-ONLY and nothing from the weekly.",
+      "max_score": 10
+    },
+    {
+      "name": "Links filled",
+      "description": "Each meeting note's `ai summary:` and `transcript:` frontmatter holds wiki-links to its own summary and transcript notes, and `granola:` holds its own Granola URL (`https://notes.granola.ai/d/weekly` or `.../d/debrief`).",
+      "max_score": 20
+    },
+    {
+      "name": "Summary and transcript frontmatter",
+      "description": "Each summary and transcript note has `type: summary` or `type: transcript`, a `date`, and a `meeting:` wiki-link back to the right meeting note.",
+      "max_score": 15
+    },
+    {
+      "name": "Right place",
+      "description": "The summaries and transcripts are in the top-level `Transcripts/` folder, not under Areas or Inbox.",
+      "max_score": 5
+    }
+  ]
+}

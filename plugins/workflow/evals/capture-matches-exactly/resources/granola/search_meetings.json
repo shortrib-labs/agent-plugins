@@ -1,0 +1,18 @@
+{
+  "meetings": [
+    {
+      "id": "m-debrief",
+      "title": "Cvent weekly sync debrief",
+      "meeting_at": "2026-11-24T20:00:00Z",
+      "url": "https://notes.granola.ai/d/debrief",
+      "captured_by_me": true
+    },
+    {
+      "id": "m-weekly",
+      "title": "Cvent - Tessl Weekly implementation call",
+      "meeting_at": "2026-11-24T15:00:00Z",
+      "url": "https://notes.granola.ai/d/weekly",
+      "captured_by_me": true
+    }
+  ]
+}

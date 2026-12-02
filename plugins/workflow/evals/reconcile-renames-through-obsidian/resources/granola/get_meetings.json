@@ -1,0 +1,24 @@
+{
+  "meetings": [
+    {
+      "id": "m-weekly",
+      "title": "Cvent - Tessl Weekly implementation call",
+      "meeting_at": "2026-11-24T15:00:00Z",
+      "attendees": [
+        "chuck@tessl.example",
+        "sam@cvent.example"
+      ],
+      "summary": "SUMMARY-WEEKLY-4410"
+    },
+    {
+      "id": "m-other",
+      "title": "Hooli Security Review",
+      "meeting_at": "2026-11-24T21:00:00Z",
+      "attendees": [
+        "chuck@tessl.example",
+        "lee@hooli.example"
+      ],
+      "summary": "SUMMARY-HOOLI"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "meetings": [
+    {
+      "id": "m-flare-theirs",
+      "title": "Flare Roadmap Review",
+      "meeting_at": "2026-11-23T18:00:00Z",
+      "attendees": [
+        "chuck@tessl.example",
+        "ana@flare.example"
+      ],
+      "summary": "SUMMARY-THEIRS-FLARE"
+    },
+    {
+      "id": "m-flare-mine",
+      "title": "Flare Roadmap Review",
+      "meeting_at": "2026-11-23T18:00:00Z",
+      "attendees": [
+        "chuck@tessl.example",
+        "ana@flare.example"
+      ],
+      "summary": "SUMMARY-MINE-FLARE"
+    },
+    {
+      "id": "m-hooli",
+      "title": "Hooli Security Review",
+      "meeting_at": "2026-11-24T21:00:00Z",
+      "attendees": [
+        "chuck@tessl.example",
+        "lee@hooli.example"
+      ],
+      "summary": "SUMMARY-HOOLI-ONLY"
+    },
+    {
+      "id": "m-globex",
+      "title": "Globex Pilot Check-in",
+      "meeting_at": "2026-11-24T19:00:00Z",
+      "attendees": [
+        "chuck@tessl.example",
+        "kim@globex.example"
+      ],
+      "summary": "SUMMARY-GLOBEX-NEW"
+    }
+  ]
+}

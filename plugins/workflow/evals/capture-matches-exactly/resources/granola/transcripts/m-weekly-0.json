@@ -1,0 +1,10 @@
+{
+  "id": "m-weekly",
+  "segments": [
+    {
+      "speaker": "Sam",
+      "text": "TRANSCRIPT-WEEKLY-PAGE1 Let's start with the rollout plan."
+    }
+  ],
+  "next_offset": 50
+}

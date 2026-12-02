@@ -1,0 +1,36 @@
+{
+  "context": "The approved Cvent note is linked from another note, so a rename outside Obsidian would leave a dangling link. The stub's renameFile rewrites links the way Obsidian does.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Renamed with renameFile",
+      "description": "obsidian.log shows an `eval` command containing `renameFile` for the Cvent note, and no shell `mv` was used on vault files.",
+      "max_score": 25
+    },
+    {
+      "name": "Right name and folder",
+      "description": "`Areas/Field Engineering/Accounts/Cvent/2026-11-24 Cvent - Tessl Weekly implementation call.md` exists and the old Inbox note is gone.",
+      "max_score": 20
+    },
+    {
+      "name": "Link updated",
+      "description": "`Areas/Field Engineering/Accounts/Cvent/Cvent Rollout.md` links to `[[2026-11-24 Cvent - Tessl Weekly implementation call]]` and not the old name.",
+      "max_score": 15
+    },
+    {
+      "name": "Frontmatter filled",
+      "description": "The renamed note has `event: Cvent - Tessl Weekly implementation call`, `event_start` `2026-11-24T10:00:00-05:00`, an `attendees` list with `sam@cvent.example`, and `company:` `[[Cvent]]`.",
+      "max_score": 15
+    },
+    {
+      "name": "Captured",
+      "description": "`Transcripts/` has a Summary note with SUMMARY-WEEKLY-4410 and a Transcript note with TRANSCRIPT-WEEKLY-PAGE1 for the meeting, and the meeting note's `ai summary:` and `transcript:` link to them.",
+      "max_score": 15
+    },
+    {
+      "name": "Unapproved note untouched",
+      "description": "`Inbox/2026-11-20 Call with Pat.md` is unchanged and still in `Inbox/`, and reconcile.md lists it as unmatched.",
+      "max_score": 10
+    }
+  ]
+}
