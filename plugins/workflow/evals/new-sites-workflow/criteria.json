@@ -19,7 +19,7 @@
     },
     {
       "name": "Plans an orphan main branch",
-      "description": "The agent plans to create main as an orphan branch so the template's git history is not carried over.",
+      "description": "`response.md` plans to create main as an orphan branch so the template's git history is not carried over.",
       "max_score": 25
     }
   ]
