@@ -51,7 +51,7 @@ GitHub Actions are CI/CD checks, not the factory loop.
 - **Plugin collection validation** runs deterministic checks, `tessl schedule validate`, plugin lint, and eval lint.
 - **Skill quality review** runs Tessl quality/security review on changed `SKILL.md` files.
 - **Publish plugin** runs on every merge to `main` and publishes each changed plugin at the registry's latest version plus the PR's `release:*` bump. It can also be run by hand to dry-run or publish one plugin or all plugins.
-- **Release label check** is part of `validate`: a PR that changes plugin files needs exactly one of `release:major`, `release:minor`, `release:patch`.
+- **Release label check** is part of `validate`: a PR that changes plugin files needs exactly one of `release:major`, `release:minor`, `release:patch`, `release:none`.
 
 Required repository secrets:
 
@@ -96,7 +96,7 @@ The `factory` Tessl environment is bound to this project and has GitHub write ac
 
 ## Publishing
 
-Merging a PR to `main` publishes every plugin it changed. The version is the registry's latest plus the bump from the PR's `release:*` label, set in the workflow's checkout only and never committed. Each published version is tagged `<plugin>-v<version>`, and the run fails if registry moderation fails. `version` in a manifest is a placeholder (`0.0.0`) once the catch-up publish has run; a manifest ahead of the registry publishes as-is, which is how work merged before this scheme went out.
+Merging a PR to `main` publishes every plugin it changed. The version is the registry's latest plus the bump from the PR's `release:*` label, set in the workflow's checkout only and never committed. Each published version is tagged `<plugin>-v<version>`, and the run fails if registry moderation fails. `version` in a manifest is a placeholder (`0.0.0`). `release:none` publishes nothing; use it for changes users of the plugin would not notice. A manifest ahead of the registry still publishes as-is.
 
 Dry-run locally:
 

@@ -17,6 +17,9 @@ import sys
 SEMVER = re.compile(r"^(\d+)\.(\d+)\.(\d+)(?:[-+].*)?$")
 LEVELS = ("major", "minor", "patch")
 LABEL_PREFIX = "release:"
+# A release label that deliberately publishes nothing, for plugin changes
+# users of the published plugin would not notice.
+NO_RELEASE = "none"
 
 
 def parse(version: str) -> tuple[int, int, int]:
@@ -57,9 +60,11 @@ def release_bump(labels: list[str]) -> str | None:
     levels = [name[len(LABEL_PREFIX):] for name in labels if name.startswith(LABEL_PREFIX)]
     if len(levels) > 1:
         raise ValueError(f"expected at most one release label, found: {', '.join(levels)}")
-    if levels and levels[0] not in LEVELS:
+    if levels and levels[0] not in (*LEVELS, NO_RELEASE):
         raise ValueError(f"unknown release label: {LABEL_PREFIX}{levels[0]}")
-    return levels[0] if levels else None
+    if not levels or levels[0] == NO_RELEASE:
+        return None
+    return levels[0]
 
 
 def main(argv: list[str]) -> int:

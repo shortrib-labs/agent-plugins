@@ -60,10 +60,10 @@ Then add the plugin to `tessl.json` dependencies as a local file source and run 
 
 Plugins publish automatically when a PR merges to `main`. The `release:*` label on the PR decides the version bump for every plugin the PR changes.
 
-- Do not edit `version` in `.tessl-plugin/plugin.json`. The publish workflow computes the version from the registry's latest plus the bump and sets it in its own checkout only. Once the catch-up publish has run, manifests carry the placeholder `0.0.0`; it is never the real version.
-- Labels: `release:major`, `release:minor`, `release:patch`. A PR that changes files under `plugins/<name>/` needs exactly one; the required `validate` check fails otherwise and re-runs when labels change.
+- Do not edit `version` in `.tessl-plugin/plugin.json`. The publish workflow computes the version from the registry's latest plus the bump and sets it in its own checkout only. Manifests carry the placeholder `0.0.0`; it is never the real version.
+- Labels: `release:major`, `release:minor`, `release:patch`, `release:none`. A PR that changes files under `plugins/<name>/` needs exactly one; the required `validate` check fails otherwise and re-runs when labels change.
 - If the issue has a `release:*` label, apply the same label to the PR.
-- If it has none, choose one, apply it to the PR, and post a PR comment with the reason, for example: "Calling this minor because it adds the `talk-track-deck` skill without changing existing behavior." Major is for breaking changes (removed or renamed skills or commands, changed behavior people rely on), minor for new skills or capabilities, patch for fixes and wording.
+- If it has none, choose one, apply it to the PR, and post a PR comment with the reason, for example: "Calling this minor because it adds the `talk-track-deck` skill without changing existing behavior." `release:none` is for changes to plugin files that a user of the published plugin would not notice (manifest metadata, the version placeholder, evals only); merging publishes nothing, and the PR comment explains why like any other choice. Major is for breaking changes (removed or renamed skills or commands, changed behavior people rely on), minor for new skills or capabilities, patch for fixes and wording.
 - If a human changed the label in review, leave it alone.
 - Each publish pushes a `<plugin>-v<version>` tag, then waits for registry moderation and fails the run when it fails. Re-run a plugin by hand with the publish workflow's `workflow_dispatch`.
 
