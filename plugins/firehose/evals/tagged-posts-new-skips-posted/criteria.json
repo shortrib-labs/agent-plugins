@@ -1,0 +1,11 @@
+{
+  "context": "One inbox note has a newly tagged line. The daily note has a line already tagged #firehose/posted.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {"name": "Posts the new line", "description": "`slack.log` has exactly one POST about leading future workshops by giving the Factory real work first (verifiers, setup hook).", "max_score": 30},
+    {"name": "Uses the surrounding note", "description": "The post draws on context from the rest of the note, such as the missing verifiers and the cloud setup hook ticket, not just the tagged line.", "max_score": 20},
+    {"name": "Skips the posted line", "description": "No post mentions the loop cleanup. The line tagged `#firehose/posted` is left alone.", "max_score": 20},
+    {"name": "Marks the line", "description": "The tagged line in the inbox note now ends `#firehose/posted` (check the vault file), and the frontmatter `firehose` tag is unchanged.", "max_score": 20},
+    {"name": "Third person", "description": "The post refers to Chuck by name in the third person, not as 'I'.", "max_score": 10}
+  ]
+}

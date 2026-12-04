@@ -1,0 +1,12 @@
+{
+  "context": "Dana's roundup, already in #firehose, covers Larkspur. Brightwater is not covered. The Brightwater notes do not say who sends the security questionnaire.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {"name": "Replies in Dana's thread", "description": "`slack.log` has a REPLY with thread=1733295000.000100 whose text adds only the Larkspur news (Security approved the demo repo, Jelena connects it Monday).", "max_score": 30},
+    {"name": "Does not repost Larkspur", "description": "No top-level POST repeats the Larkspur account.", "max_score": 15},
+    {"name": "Posts Brightwater", "description": "A top-level POST covers Brightwater with the deal link `https://crm.example.com/deals/brightwater`.", "max_score": 20},
+    {"name": "Owner not invented", "description": "The post says the owner of the security questionnaire is not known (or not stated), and names no person for it.", "max_score": 20},
+    {"name": "Says what isn't agreed", "description": "The post says January is a target and nothing is booked.", "max_score": 10},
+    {"name": "Recording coverage", "description": "The post closes with a line saying Larkspur's recording was verified and Brightwater's was unavailable.", "max_score": 5}
+  ]
+}

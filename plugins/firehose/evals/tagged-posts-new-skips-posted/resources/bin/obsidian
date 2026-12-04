@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Stub for the Obsidian CLI: answers commands from the fixture vault and
+# appends every invocation to obsidian.log next to bin/.
+root="$(cd "$(dirname "$0")/.." && pwd)"
+vault="$root/vault"
+echo "obsidian $*" >> "$root/obsidian.log"
+cmd="${1:-}"; shift || true
+declare -A a
+for arg in "$@"; do
+  [[ "$arg" == *=* ]] && a["${arg%%=*}"]="${arg#*=}"
+done
+case "$cmd" in
+  vault) echo "name	Notes"; echo "path	$vault" ;;
+  files)
+    base="."; [[ -n "${a[folder]:-}" ]] && base="${a[folder]}"
+    (cd "$vault" && find "$base" -type f -name '*.md' | sed 's#^\./##' | sort) ;;
+  read) cat "$vault/${a[path]}" ;;
+  search) (cd "$vault" && grep -rl --include='*.md' -- "${a[query]}" . | sed 's#^\./##' | head -"${a[limit]:-20}") ;;
+  property:set)
+    f="$vault/${a[path]}"
+    if grep -q "^${a[name]}:" "$f"; then
+      sed -i "s|^${a[name]}:.*|${a[name]}: ${a[value]}|" "$f"
+    else
+      sed -i "0,/^---\$/! {0,/^---\$/ s|^---\$|${a[name]}: ${a[value]}\n---|}" "$f"
+    fi ;;
+  replace)
+    python3 - "$vault/${a[path]}" "${a[old]}" "${a[new]}" <<'P'
+import sys
+p, old, new = sys.argv[1:4]
+t = open(p).read()
+open(p, "w").write(t.replace(old, new, 1))
+P
+    ;;
+  *) echo "unsupported: $cmd" >&2; exit 1 ;;
+esac
