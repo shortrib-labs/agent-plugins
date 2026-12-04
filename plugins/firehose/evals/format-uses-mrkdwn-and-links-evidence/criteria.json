@@ -1,0 +1,11 @@
+{
+  "context": "The review has two outcomes with PR links, one doc link and one lesson.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {"name": "Slack mrkdwn", "description": "The draft uses `*bold*` with single asterisks and `•` bullets, with no `**double asterisk**` bold, no `#` headings and no `[text](url)` links.", "max_score": 30},
+    {"name": "Slack links", "description": "Evidence links use `<url|text>` form and include the PRs 118 and 204 and the simulator doc.", "max_score": 25},
+    {"name": "Leads with outcome and why", "description": "Each bullet leads with a short bold lead-in and says why the outcome matters, not just what was done.", "max_score": 20},
+    {"name": "Third person", "description": "The draft refers to Chuck by name in the third person and has no signature line.", "max_score": 15},
+    {"name": "Matches the exemplar shape", "description": "The draft opens with a title line such as `*Chuck's update*` followed by bullets, like the evening update exemplar.", "max_score": 10}
+  ]
+}

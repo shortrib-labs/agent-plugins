@@ -1,0 +1,12 @@
+{
+  "name": "shortrib-labs/firehose",
+  "version": "0.0.0",
+  "description": "Skills that write and post to the company's #firehose Slack channel from the vault: tagged highlights, morning and evening updates, and account roundups.",
+  "private": true,
+  "author": {
+    "name": "Chuck D'Antonio",
+    "url": "https://github.com/crdant"
+  },
+  "repository": "https://github.com/shortrib-labs/agent-plugins",
+  "skills": "./skills/"
+}
