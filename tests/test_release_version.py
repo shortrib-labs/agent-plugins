@@ -57,6 +57,10 @@ class NextVersionTest(unittest.TestCase):
     def test_no_label_and_nothing_pending_returns_none(self):
         self.assertIsNone(release_version.next_version("0.0.0", "1.0.0", None))
 
+    def test_none_label_publishes_nothing_for_placeholder_manifest(self):
+        bump = release_version.release_bump(["release:none"])
+        self.assertIsNone(release_version.next_version("0.0.0", "1.0.0", bump))
+
     def test_pending_catch_up_needs_no_label(self):
         self.assertEqual(release_version.next_version("1.1.0", "1.0.0", None), "1.1.0")
 
@@ -67,6 +71,17 @@ class ReleaseLabelTest(unittest.TestCase):
 
     def test_none_when_absent(self):
         self.assertIsNone(release_version.release_bump(["tessl"]))
+
+    def test_none_label_means_no_bump(self):
+        self.assertIsNone(release_version.release_bump(["release:none"]))
+
+    def test_none_label_with_another_is_an_error(self):
+        with self.assertRaises(ValueError):
+            release_version.release_bump(["release:none", "release:patch"])
+
+    def test_unknown_label_is_an_error(self):
+        with self.assertRaises(ValueError):
+            release_version.release_bump(["release:huge"])
 
     def test_multiple_labels_is_an_error(self):
         with self.assertRaises(ValueError):

@@ -14,11 +14,16 @@ fi
 
 mapfile -t labels < <(tr "," "\n" <<<"${PR_LABELS:-}")
 if ! bump="$(python3 "$script_dir/release_version.py" label "${labels[@]}")"; then
-  echo "::error::Apply exactly one of release:major, release:minor, release:patch."
+  echo "::error::Apply exactly one of release:major, release:minor, release:patch, release:none."
   exit 1
 fi
+# release_version.py prints no bump for release:none, so tell it apart from no label.
 if [[ -z "$bump" ]]; then
-  echo "::error::This PR changes ${plugins[*]} and needs one of release:major, release:minor, release:patch."
+  if grep -qx "release:none" <<<"$(printf '%s\n' "${labels[@]}")"; then
+    echo "Release bump: none for ${plugins[*]}; merging publishes nothing."
+    exit 0
+  fi
+  echo "::error::This PR changes ${plugins[*]} and needs one of release:major, release:minor, release:patch, release:none."
   exit 1
 fi
 echo "Release bump: $bump for ${plugins[*]}"

@@ -1,12 +1,12 @@
 {
   "name": "shortrib-labs/presenting",
-  "version": "1.0.0",
+  "version": "0.0.0",
   "description": "Builds presentations from the presenter's own material. talk-track-deck turns meetings and notes into a talk track and then a slide deck. Install shortrib-labs/writing alongside it for the voice.",
   "private": true,
   "author": {
     "name": "Chuck D'Antonio",
     "url": "https://github.com/crdant"
   },
-  "repository": "https://github.com/shortrib-labs/shortrib-claude-marketplace",
+  "repository": "https://github.com/shortrib-labs/agent-plugins",
   "skills": "./skills/"
 }

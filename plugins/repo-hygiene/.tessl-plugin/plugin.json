@@ -1,6 +1,6 @@
 {
   "name": "shortrib-labs/repo-hygiene",
-  "version": "0.1.1",
+  "version": "0.0.0",
   "description": "Git, pull request, and working conventions shared by every Shortrib Labs and crdant repository, with a hook that enforces the git rules.",
   "private": true,
   "hooks": {
@@ -18,5 +18,6 @@
         ]
       }
     ]
-  }
+  },
+  "repository": "https://github.com/shortrib-labs/agent-plugins"
 }
