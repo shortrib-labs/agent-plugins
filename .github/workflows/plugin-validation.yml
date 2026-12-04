@@ -4,6 +4,8 @@ on:
   # No paths filter: a required check that never starts stays pending forever,
   # so the relevance check happens inside the job instead.
   pull_request:
+    # Label changes re-run the release label check below.
+    types: [opened, synchronize, reopened, labeled, unlabeled]
   push:
     branches: [main]
     paths:
@@ -42,6 +44,14 @@ jobs:
             echo "relevant=false" >> "$GITHUB_OUTPUT"
             echo "No validated paths changed; skipping validation."
           fi
+
+      - name: Check release label
+        if: github.event_name == 'pull_request'
+        env:
+          PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+        run: |
+          git fetch origin "${{ github.base_ref }}" --depth=1
+          scripts/check-release-label.sh "origin/${{ github.base_ref }}"
 
       - name: Install Tessl CLI
         if: steps.changes.outputs.relevant == 'true'

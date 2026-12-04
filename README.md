@@ -50,7 +50,8 @@ GitHub Actions are CI/CD checks, not the factory loop.
 
 - **Plugin collection validation** runs deterministic checks, `tessl schedule validate`, plugin lint, and eval lint.
 - **Skill quality review** runs Tessl quality/security review on changed `SKILL.md` files.
-- **Publish plugin** is manual and can dry-run or publish one plugin or all plugins.
+- **Publish plugin** runs on every merge to `main` and publishes each changed plugin at the registry's latest version plus the PR's `release:*` bump. It can also be run by hand to dry-run or publish one plugin or all plugins.
+- **Release label check** is part of `validate`: a PR that changes plugin files needs exactly one of `release:major`, `release:minor`, `release:patch`.
 
 Required repository secrets:
 
@@ -89,16 +90,18 @@ When reconciled by Tessl, the scheduled run should:
 3. Check `tessl outdated`.
 4. Find one focused improvement to plugin quality, eval coverage, CI/CD, or publishing flow.
 5. Open or update one pull request.
-6. Leave publishing to the manual publish workflow.
+6. Leave publishing to the publish workflow that runs on merge.
 
 The `factory` Tessl environment is bound to this project and has GitHub write access so it can manage issues and pull requests.
 
 ## Publishing
 
-Dry-run first:
+Merging a PR to `main` publishes every plugin it changed. The version is the registry's latest plus the bump from the PR's `release:*` label, set in the workflow's checkout only and never committed. Each published version is tagged `<plugin>-v<version>`, and the run fails if registry moderation fails. `version` in a manifest is a placeholder (`0.0.0`) once the catch-up publish has run; a manifest ahead of the registry publishes as-is, which is how work merged before this scheme went out.
+
+Dry-run locally:
 
 ```bash
 DRY_RUN=true scripts/publish-plugins.sh plugins/<plugin-name> patch
 ```
 
-Publish manually through GitHub Actions after the dry-run passes.
+To re-run a publish by hand (for example after a moderation error caused by the platform), use the Publish plugin workflow's `workflow_dispatch` with a plugin and a bump.

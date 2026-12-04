@@ -1,6 +1,8 @@
 name: Publish plugin
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       plugin:
@@ -8,7 +10,7 @@ on:
         required: true
         default: 'plugins/plugin-collection-maintainer'
       bump:
-        description: 'Version bump if version already exists'
+        description: 'Bump applied to the latest registry version'
         required: true
         default: 'patch'
         type: choice
@@ -16,18 +18,26 @@ on:
           - patch
           - minor
           - major
-          - none
       dry_run:
         description: 'Run pre-publish checks without publishing'
         required: true
         default: true
         type: boolean
 
+# Versions come from the registry, so two runs at once could pick the same one.
+concurrency:
+  group: publish-plugin
+  cancel-in-progress: false
+
 jobs:
   publish:
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      # contents: write pushes the <plugin>-v<version> tags; main is not touched.
+      contents: write
+      pull-requests: read
+      # Verified provenance for published versions.
+      id-token: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,8 +48,25 @@ jobs:
         with:
           token: ${{ secrets.TESSL_TOKEN }}
 
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Publish merged plugins
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUSH_TAGS: 'true'
+        run: |
+          RELEASE_LABELS="$(gh api "repos/${{ github.repository }}/commits/${{ github.sha }}/pulls" --jq '.[0].labels[].name')"
+          export RELEASE_LABELS
+          scripts/release-merged-plugins.sh "${{ github.event.before }}"
+
       - name: Publish plugin
+        if: github.event_name == 'workflow_dispatch'
         env:
           DRY_RUN: ${{ inputs.dry_run }}
+          PUSH_TAGS: 'true'
         run: |
           scripts/publish-plugins.sh "${{ inputs.plugin }}" "${{ inputs.bump }}"

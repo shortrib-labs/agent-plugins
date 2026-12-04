@@ -56,6 +56,17 @@ tessl plugin new \
 
 Then add the plugin to `tessl.json` dependencies as a local file source and run validation.
 
+## Releases
+
+Plugins publish automatically when a PR merges to `main`. The `release:*` label on the PR decides the version bump for every plugin the PR changes.
+
+- Do not edit `version` in `.tessl-plugin/plugin.json`. The publish workflow computes the version from the registry's latest plus the bump and sets it in its own checkout only. Once the catch-up publish has run, manifests carry the placeholder `0.0.0`; it is never the real version.
+- Labels: `release:major`, `release:minor`, `release:patch`. A PR that changes files under `plugins/<name>/` needs exactly one; the required `validate` check fails otherwise and re-runs when labels change.
+- If the issue has a `release:*` label, apply the same label to the PR.
+- If it has none, choose one, apply it to the PR, and post a PR comment with the reason, for example: "Calling this minor because it adds the `talk-track-deck` skill without changing existing behavior." Major is for breaking changes (removed or renamed skills or commands, changed behavior people rely on), minor for new skills or capabilities, patch for fixes and wording.
+- If a human changed the label in review, leave it alone.
+- Each publish pushes a `<plugin>-v<version>` tag, then waits for registry moderation and fails the run when it fails. Re-run a plugin by hand with the publish workflow's `workflow_dispatch`.
+
 ## Ticket-to-PR factory
 
 GitHub Issues with the `tessl` label are delegated to Tessl for implementation.
@@ -79,7 +90,7 @@ The recurring maintenance loop is the Tessl schedule in `tessl.json`, not a GitH
 - Agent: `claude-code`
 - Schedule: weekly on Monday morning America/New_York
 
-The maintenance skill may open a focused PR, but it must not publish plugins. Publishing stays manual through `scripts/publish-plugins.sh` or the publish workflow.
+The maintenance skill may open a focused PR, but it must not publish plugins. Publishing happens when a PR merges to `main` (see Releases) or by a person running the publish workflow.
 
 # Agent Rules <!-- tessl-managed -->
 
