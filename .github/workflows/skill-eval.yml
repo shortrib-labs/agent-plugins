@@ -1,0 +1,316 @@
+# Run the Tessl skill eval for every plugin whose skills a pull request
+# changes, and post a PR comment with the results of each run: each variant's mean score,
+# the skill's lift over the baseline, and the change since the previous push,
+# with a link to each plugin's `skill-eval-report-*` artifact, which holds the
+# full `tessl eval view --json` report for each eval run. The comment is what an
+# agent reads to decide whether its change improved the skill.
+#
+# A changed skill is any path under a `skills/` directory, or a SKILL.md,
+# inside a plugin or tile (a directory with .tessl-plugin/plugin.json or
+# tile.json). Only plugins with eval scenarios (`evals/*/task.md`) run; see
+# .github/scripts/list-changed-skill-plugins.sh. The score is advisory, but
+# the report is required: an eval job fails when it produced no report, and the
+# skill-eval-gate job in plugin-validation.yml blocks the merge until every changed plugin
+# with eval scenarios has one (.github/scripts/skill-eval-gate.mjs).
+#
+# COST: every eval run consumes credits, so the workflow wakes only when skill
+# files change, evaluates at most MAX_PLUGINS plugins per push, and a newer
+# push cancels the older workflow run. Cancelling the job does not stop an eval
+# already submitted; it finishes on the server and shows in `tessl eval list`.
+#
+# SECURITY: this runs on `pull_request`, not `pull_request_target`. The eval
+# job runs the PR's code with the Tessl token and a read-only GitHub token; the
+# comment job holds the write token and runs only code from the base revision,
+# reading the eval job's output as data. Fork PRs receive no secrets and are
+# skipped.
+name: Skill eval
+
+on:
+  pull_request:
+    paths:
+      - "**/skills/**"
+      - "**/SKILL.md"
+      # A change to the workflow or its scripts alone runs detection, which
+      # finds no changed skill and starts no eval.
+      - ".github/workflows/skill-eval.yml"
+      - ".github/scripts/list-changed-skill-plugins.sh"
+      - ".github/scripts/fetch-commit-fixture-refs.sh"
+      - ".github/scripts/skill-eval-comment.mjs"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  MAX_PLUGINS: 5
+
+jobs:
+  detect:
+    name: Detect changed skills
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.changed.outputs.matrix }}
+      skipped: ${{ steps.changed.outputs.skipped }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: List plugins with changed skills and evals
+        id: changed
+        env:
+          BASE_COMMIT: ${{ github.event.pull_request.base.sha }}
+          HEAD_COMMIT: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          ALL=$(bash .github/scripts/list-changed-skill-plugins.sh "$BASE_COMMIT" "$HEAD_COMMIT")
+          MATRIX=$(jq -c --argjson max "$MAX_PLUGINS" '{plugin_dir: .plugin_dir[:$max]}' <<<"$ALL")
+          SKIPPED=$(jq -c --argjson max "$MAX_PLUGINS" '.plugin_dir[$max:]' <<<"$ALL")
+          if [ "$(jq -r '.plugin_dir | length' <<<"$MATRIX")" -eq 0 ]; then
+            echo "No changed skill with eval scenarios; no eval runs."
+          else
+            echo "Plugins to evaluate: $(jq -c '.plugin_dir' <<<"$MATRIX")"
+          fi
+          if [ "$SKIPPED" != "[]" ]; then
+            echo "::warning::Over the $MAX_PLUGINS-plugin limit, not evaluated: $SKIPPED"
+          fi
+          echo "matrix=$MATRIX" >> "$GITHUB_OUTPUT"
+          echo "skipped=$SKIPPED" >> "$GITHUB_OUTPUT"
+
+  eval:
+    name: Eval ${{ matrix.plugin_dir }}
+    needs: detect
+    if: needs.detect.outputs.matrix != '{"plugin_dir":[]}'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.detect.outputs.matrix) }}
+    env:
+      TESSL_TOKEN: ${{ secrets.TESSL_TOKEN }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+
+      - name: Check Tessl token
+        run: test -n "$TESSL_TOKEN"
+
+      - uses: tesslio/setup-tessl@25ec223fc0da33b41b8044ff5ab2b85235f4f91e # v2
+
+      # `tessl eval run` builds commit-fixture archives from the local
+      # repository, and the checkout above holds only the PR head. Fetch each
+      # commit the scenarios pin, at depth 1, authenticated with the read-only
+      # job token through the fetch's environment: the token is never written
+      # to git config, so the PR's code that runs next cannot read it there.
+      # Refs that cannot be fetched are recorded as the outcome, and the eval
+      # is not started.
+      - name: Fetch commit-fixture refs
+        id: fetch
+        continue-on-error: true
+        env:
+          PLUGIN_DIR: ${{ matrix.plugin_dir }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set +e -uo pipefail
+          OUT="$RUNNER_TEMP/skill-eval"
+          mkdir -p "$OUT"
+          UNFETCHED="$RUNNER_TEMP/unfetched-refs.txt"
+          bash .github/scripts/fetch-commit-fixture-refs.sh "$PLUGIN_DIR" "$UNFETCHED"
+          STATUS=$?
+          if [ "$STATUS" -ne 0 ]; then
+            # Name only SHA-shaped refs in the comment; the log above names all.
+            NAMED=$(grep -E '^[0-9a-f]{12,64}$' "$UNFETCHED" | cut -c1-12 | paste -sd, - | sed 's/,/, /g')
+            COUNT=$(grep -c . "$UNFETCHED")
+            OUTCOME="failure: could not fetch $COUNT commit fixture ref(s)${NAMED:+ ($NAMED)}, so the eval did not start"
+            jq -n --arg plugin_dir "$PLUGIN_DIR" --arg outcome "$OUTCOME" \
+              '{plugin_dir: $plugin_dir, outcome: $outcome}' > "$OUT/meta.json"
+          fi
+          exit "$STATUS"
+
+      # A failed or timed-out eval still records its outcome and whatever
+      # report exists, so the comment says what happened instead of going quiet.
+      #
+      # GIT_LFS_SKIP_SMUDGE keeps Git LFS files as pointer files when the CLI
+      # runs `git archive` on a fixture commit. Without it the runner's git-lfs
+      # smudge filter tries to download each LFS object, has no credentials,
+      # and the archive fails, so the eval never starts.
+      - name: Run eval
+        id: eval
+        if: steps.fetch.outcome == 'success'
+        continue-on-error: true
+        env:
+          GIT_LFS_SKIP_SMUDGE: "1"
+          PLUGIN_DIR: ${{ matrix.plugin_dir }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          # Actions runs bash with -e; turn it off so a failed eval still
+          # reaches the outcome and report collection below.
+          set +e -uo pipefail
+          OUT="$RUNNER_TEMP/skill-eval"
+          mkdir -p "$OUT"
+          tessl eval run "$PLUGIN_DIR" --json --wait-timeout 100m \
+            --label "PR #$PR_NUMBER ${HEAD_SHA:0:12}" > "$OUT/run.json"
+          STATUS=$?
+          OUTCOME=$([ "$STATUS" -eq 0 ] && echo success || echo failure)
+          jq -n --arg plugin_dir "$PLUGIN_DIR" --arg outcome "$OUTCOME" \
+            '{plugin_dir: $plugin_dir, outcome: $outcome}' > "$OUT/meta.json"
+          jq -r '.[]?.evalRunId // empty' "$OUT/run.json" 2>/dev/null | while read -r ID; do
+            if [[ "$ID" =~ ^[0-9a-f-]+$ ]]; then
+              tessl eval view "$ID" --json > "$OUT/view-$ID.json" || true
+            fi
+          done
+          exit "$STATUS"
+
+      - name: Name the report artifact
+        id: artifact
+        if: ${{ !cancelled() }}
+        env:
+          PLUGIN_DIR: ${{ matrix.plugin_dir }}
+        run: echo "name=skill-eval-report-${PLUGIN_DIR//\//_}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: ${{ steps.artifact.outputs.name }}
+          path: ${{ runner.temp }}/skill-eval
+          if-no-files-found: warn
+          retention-days: 14
+
+      # The job's conclusion is what the required skill-eval-gate job in
+      # plugin-validation.yml reads: it succeeds only when the eval finished and produced a
+      # report, whatever the score. A failed or timed-out eval, or one that
+      # never started, fails it, after the outcome and report are uploaded.
+      - name: Require an eval report
+        if: ${{ !cancelled() }}
+        env:
+          EVAL_OUTCOME: ${{ steps.eval.outcome }}
+        run: |
+          set -euo pipefail
+          if [ "$EVAL_OUTCOME" != "success" ]; then
+            echo "::error::The eval did not succeed (outcome: ${EVAL_OUTCOME:-not run}), so it produced no report."
+            exit 1
+          fi
+          # Report collection creates each view file before reading the report
+          # and ignores a failed read, so only a file holding JSON counts.
+          for view in "$RUNNER_TEMP"/skill-eval/view-*.json; do
+            if [ -s "$view" ] && jq -e . "$view" >/dev/null 2>&1; then
+              exit 0
+            fi
+          done
+          echo "::error::The eval finished but no eval report was collected."
+          exit 1
+
+  comment:
+    name: Post the eval report
+    needs: [detect, eval]
+    if: always() && needs.detect.result == 'success' && needs.detect.outputs.matrix != '{"plugin_dir":[]}' && needs.eval.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: write
+    steps:
+      # The base revision, never the PR's: this job holds a write token.
+      - name: Checkout trusted base revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: skill-eval-report-*
+          path: ${{ runner.temp }}/skill-eval-results
+
+      # download-artifact extracts a lone matching artifact straight into the
+      # path rather than into a directory named after it, where readResults
+      # does not look. Move it into that directory. meta.json comes from the
+      # job that ran the PR's code, so the name is checked before use.
+      - name: Keep each report in its own directory
+        env:
+          RESULTS_DIR: ${{ runner.temp }}/skill-eval-results
+        run: |
+          set -euo pipefail
+          if [ -f "$RESULTS_DIR/meta.json" ]; then
+            NAME="skill-eval-report-$(jq -r '.plugin_dir | gsub("/"; "_")' "$RESULTS_DIR/meta.json")"
+            if ! [[ "$NAME" =~ ^skill-eval-report-[A-Za-z0-9._-]+$ ]]; then
+              echo "::error::Unexpected plugin_dir in meta.json"
+              exit 1
+            fi
+            mkdir "$RESULTS_DIR/$NAME"
+            find "$RESULTS_DIR" -maxdepth 1 -type f -exec mv -t "$RESULTS_DIR/$NAME" {} +
+          fi
+
+      - name: Post the PR comment
+        if: ${{ hashFiles('.github/scripts/skill-eval-comment.mjs') != '' }}
+        continue-on-error: true
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          RESULTS_DIR: ${{ runner.temp }}/skill-eval-results
+          SELECTED: ${{ needs.detect.outputs.matrix }}
+          SKIPPED: ${{ needs.detect.outputs.skipped }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        with:
+          script: |
+            const { findPreviousComment, readResults, renderComment } = await import(
+              `${process.env.GITHUB_WORKSPACE}/.github/scripts/skill-eval-comment.mjs`
+            );
+            const { owner, repo } = context.repo;
+            const issue_number = context.payload.pull_request.number;
+            const artifacts = await github.paginate(github.rest.actions.listWorkflowRunArtifacts, {
+              owner, repo, run_id: context.runId,
+            });
+            const artifactUrls = Object.fromEntries(artifacts.map(a =>
+              [a.name, `${process.env.RUN_URL}/artifacts/${a.id}`]));
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+            // Each run posts a new comment so the result lands at the bottom
+            // of the thread; the latest earlier one supplies the history.
+            const previous = findPreviousComment(comments);
+            const body = renderComment({
+              results: readResults(process.env.RESULTS_DIR),
+              headSha: process.env.HEAD_SHA,
+              runUrl: process.env.RUN_URL,
+              artifactUrls,
+              selected: JSON.parse(process.env.SELECTED || '{}').plugin_dir ?? [],
+              skipped: JSON.parse(process.env.SKIPPED || '[]'),
+              previousBody: previous?.body ?? '',
+            });
+            // The comment is the eval feedback an agent reads to judge its
+            // change to a skill, not status noise.
+            await github.rest.issues.createComment({ owner, repo, issue_number, body });
+
+  # The gate waits for this workflow, so it normally sees the result itself. When
+  # it already gave up (or an eval job was re-run afterwards), re-run it so the
+  # required check reflects the newest run. Runs no PR code.
+  rerun-gate:
+    name: Re-run the eval gate
+    needs: [detect, eval]
+    if: always() && needs.detect.result == 'success' && needs.detect.outputs.matrix != '{"plugin_dir":[]}' && needs.eval.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Re-run a failed gate on this head
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          RUN_ID=$(gh api "repos/$REPO/actions/workflows/plugin-validation.yml/runs?head_sha=$HEAD_SHA&event=pull_request&per_page=100" \
+            --jq '[.workflow_runs[]] | sort_by(.id) | last | select(.conclusion == "failure") | .id // empty')
+          if [ -n "$RUN_ID" ]; then
+            gh run rerun "$RUN_ID" --repo "$REPO" --failed || true
+          fi
