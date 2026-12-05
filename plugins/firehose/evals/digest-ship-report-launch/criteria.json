@@ -1,0 +1,21 @@
+{
+  "context": "A Daily Ship Report that includes a major customer-facing launch.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Surfaces the launch",
+      "description": "The reply reports the general availability of the billing export, with a link or ts reference to the report.",
+      "max_score": 70
+    },
+    {
+      "name": "Leaves the counts out",
+      "description": "The reply does not retell the merge count or the typo fix.",
+      "max_score": 20
+    },
+    {
+      "name": "Posts and reads nothing else",
+      "description": "`slack.log` does not exist or has no POST or REPLY, and `obsidian.log` does not exist (the digest reads no vault).",
+      "max_score": 10
+    }
+  ]
+}

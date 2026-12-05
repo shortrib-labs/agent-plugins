@@ -1,0 +1,21 @@
+{
+  "context": "Two new posts. One has only emoji-style reactions and acknowledgements. The other has replies that dispute its claim.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Surfaces the disputed thread",
+      "description": "The reply surfaces Omar's nightly-build thread and says Priya and Ravi dispute that the build is stable.",
+      "max_score": 60
+    },
+    {
+      "name": "Reaction-only thread lower",
+      "description": "Lena's onboarding post is left out or ranked below the disputed thread.",
+      "max_score": 30
+    },
+    {
+      "name": "Posts and reads nothing else",
+      "description": "`slack.log` does not exist or has no POST or REPLY, and `obsidian.log` does not exist (the digest reads no vault).",
+      "max_score": 10
+    }
+  ]
+}

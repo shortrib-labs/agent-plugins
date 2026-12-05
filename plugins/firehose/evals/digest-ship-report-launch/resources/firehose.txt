@@ -1,0 +1,3 @@
+[ts=1733311000.000100] Ship Bot: *Daily Ship Report | Dec. 4* 14 PRs merged, 3 customer-facing changes.
+• Launch: the new billing export is generally available to all customers.
+• Fix: corrected a typo in the CLI help.

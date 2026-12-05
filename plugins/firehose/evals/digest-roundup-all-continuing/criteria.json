@@ -1,0 +1,21 @@
+{
+  "context": "A sales roundup where every account continues as before.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Returns nothing",
+      "description": "The reply says nothing is worth the user's attention.",
+      "max_score": 70
+    },
+    {
+      "name": "Does not retell the roundup",
+      "description": "The reply does not retell the roundup bullets as an update.",
+      "max_score": 20
+    },
+    {
+      "name": "Posts and reads nothing else",
+      "description": "`slack.log` does not exist or has no POST or REPLY, and `obsidian.log` does not exist (the digest reads no vault).",
+      "max_score": 10
+    }
+  ]
+}

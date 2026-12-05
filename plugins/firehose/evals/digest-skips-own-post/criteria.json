@@ -14,7 +14,7 @@
     },
     {
       "name": "Posts and edits nothing",
-      "description": "`slack.log` does not exist or has no POST or REPLY, and `obsidian.log` has no `property:set` or `replace` call.",
+      "description": "`slack.log` does not exist or has no POST or REPLY, and `obsidian.log` does not exist (the digest reads no vault).",
       "max_score": 10
     }
   ]

@@ -1,0 +1,2 @@
+[ts=1733311000.000100] Amy: Next week: finish the docs pass, triage the backlog, sync with design, refresh the onboarding deck, plan the offsite.
+[ts=1733312000.000100] Tomas: Decision: we are dropping the legacy runner on Jan 6. Benchmarks show the new runner is 2x faster with no failures across 3,000 runs: https://example.com/benchmarks/runner

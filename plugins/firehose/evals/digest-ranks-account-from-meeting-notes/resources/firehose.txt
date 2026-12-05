@@ -1,6 +1,0 @@
-[ts=1733311000.000100] Dana: Brightwater's Legal asked to move the PoC start to February.
-  ↳ [ts=1733311100.000100] Ivo: They want a security questionnaire first.
-  ↳ [ts=1733311200.000100] Sam: I can send ours today.
-[ts=1733312000.000100] Mei: Sorrel Foods wants to move their kickoff call to Tuesday.
-  ↳ [ts=1733312100.000100] Ravi: Tuesday works.
-  ↳ [ts=1733312200.000100] Dana: Booked.

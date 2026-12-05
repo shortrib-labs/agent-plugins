@@ -1,4 +1,0 @@
-[ts=1733311000.000100] Sam: *Sales roundup | Dec. 4*
-• *Halden Post:* Signed the first upsell, $20k for 1.5M credits.
-• *Corvid Labs:* Demo on 14 Dec.
-[ts=1733312000.000100] Ship Bot: *Daily Ship Report | Dec. 4* 14 PRs merged, 3 customer-facing changes.

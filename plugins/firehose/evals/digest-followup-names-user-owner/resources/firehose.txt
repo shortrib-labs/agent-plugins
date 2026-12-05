@@ -1,0 +1,4 @@
+[ts=1733311000.000100] Amy: *Customer follow-ups | Dec. 4*
+• *Halden Post:* Using the registry daily, nothing new.
+• *Corvid Labs:* Asked for the security whitepaper. Next step: Chuck to send it by Friday.
+• *Brightwater:* PoC continuing as planned.

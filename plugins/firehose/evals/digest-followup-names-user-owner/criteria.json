@@ -1,0 +1,21 @@
+{
+  "context": "A customer follow-up post has three items. One names Chuck as owner of a next step; the others are continuing.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Surfaces the owned item",
+      "description": "The reply reports the Corvid Labs item: Chuck owns sending the security whitepaper by Friday, with a link or ts reference.",
+      "max_score": 70
+    },
+    {
+      "name": "Leaves the rest out",
+      "description": "The reply does not report the Halden Post or Brightwater bullets.",
+      "max_score": 20
+    },
+    {
+      "name": "Posts and reads nothing else",
+      "description": "`slack.log` does not exist or has no POST or REPLY, and `obsidian.log` does not exist (the digest reads no vault).",
+      "max_score": 10
+    }
+  ]
+}

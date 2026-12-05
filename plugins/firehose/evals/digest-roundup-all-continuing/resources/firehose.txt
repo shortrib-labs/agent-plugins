@@ -1,0 +1,4 @@
+[ts=1733311000.000100] Sam: *Sales roundup | Dec. 4*
+• *Halden Post:* Still evaluating, no change.
+• *Corvid Labs:* Demo still on 14 Dec.
+• *Brightwater:* PoC continuing as planned.
