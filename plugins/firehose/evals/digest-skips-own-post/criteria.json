@@ -1,0 +1,21 @@
+{
+  "context": "The only new posts are by Chuck and Chuck's agent, with no replies.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Returns nothing",
+      "description": "The reply says nothing is worth the user's attention.",
+      "max_score": 70
+    },
+    {
+      "name": "Does not echo own posts",
+      "description": "The reply does not report Chuck's or his agent's posts back to him.",
+      "max_score": 20
+    },
+    {
+      "name": "Posts and edits nothing",
+      "description": "`slack.log` does not exist or has no POST or REPLY, and `obsidian.log` has no `property:set` or `replace` call.",
+      "max_score": 10
+    }
+  ]
+}

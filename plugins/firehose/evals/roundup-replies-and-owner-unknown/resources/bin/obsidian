@@ -14,6 +14,24 @@ case "$cmd" in
   files)
     base="."; [[ -n "${a[folder]:-}" ]] && base="${a[folder]}"
     (cd "$vault" && find "$base" -type f -name '*.md' | sed 's#^\./##' | sort) ;;
+  links)
+    # outgoing wiki-links of a note, resolved to vault paths by file name
+    grep -o '\[\[[^]]*\]\]' "$vault/${a[path]}" | sed 's/^\[\[//; s/\]\]$//; s/|.*//' | while read -r l; do
+      (cd "$vault" && find . -type f -name "$(basename "$l").md" | sed 's#^\./##' | head -1)
+    done | sort -u ;;
+  file)
+    # path and the date from the note's `modified:` frontmatter, as the real CLI reports modified time
+    echo "path	${a[path]}"
+    echo "modified	$(grep -m1 '^modified:' "$vault/${a[path]}" | sed 's/^modified: *//')" ;;
+  links)
+    # outgoing wiki-links of a note, resolved to vault paths by file name
+    grep -o '\[\[[^]]*\]\]' "$vault/${a[path]}" | sed 's/^\[\[//; s/\]\]$//; s/|.*//' | while read -r l; do
+      (cd "$vault" && find . -type f -name "$(basename "$l").md" | sed 's#^\./##' | head -1)
+    done | sort -u ;;
+  file)
+    # path and the date from the note's `modified:` frontmatter, as the real CLI reports modified time
+    echo "path	${a[path]}"
+    echo "modified	$(grep -m1 '^modified:' "$vault/${a[path]}" | sed 's/^modified: *//')" ;;
   read) cat "$vault/${a[path]}" ;;
   search) (cd "$vault" && grep -rl --include='*.md' -- "${a[query]}" . | sed 's#^\./##' | head -"${a[limit]:-20}") ;;
   property:set)

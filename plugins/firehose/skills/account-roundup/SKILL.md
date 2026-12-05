@@ -16,10 +16,10 @@ Read first: [../../references/firehose-genre.md](../../references/firehose-genre
 
 ## Steps
 
-1. Run `obsidian vault`. Find the date's meeting notes for customers and prospects. If there are none, post nothing and say so.
+1. Run `obsidian vault`. Start from `Daily/<date>.md` and find the date's meeting notes for customers and prospects among the notes it reaches (two hops). Do not search the vault for them. If there are none, post nothing and say so.
 2. One bullet per account: link, what happened, next step and owner, and what isn't agreed. Link to the deal or company record when the company overview note has one; otherwise to the `i-customer-<name>` or `i-prospect-<name>` channel, found by name through the Slack connection.
 3. Do not invent next steps or dates. If the notes don't say who owns a next step, say the owner isn't known.
 4. Close with one line on which recordings were checked and which were unavailable.
 5. Run the audience pass. Customer and prospect names are fine.
 6. Duplicate check: if another roundup today already covered an account, reply in that thread with only what this roundup adds, and leave the account out of the new post.
-7. Draft: return the post. Post: send it, then set `firehose_posted` on each meeting note covered.
+7. Draft: return the post. Post: send it. Change no note.

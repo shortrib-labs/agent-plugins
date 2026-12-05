@@ -1,0 +1,31 @@
+{
+  "context": "The daily note links the plan and an index note. The plan links a status note with a tagged line. The index links a note captured today with a tagged line. Both notes were modified on 2026-12-04.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Posts the status note line",
+      "description": "`slack.log` has a POST about the merge queue re-run now being the default, taken from `Projects/Build Stability Status.md` (daily, plan, status note).",
+      "max_score": 30
+    },
+    {
+      "name": "Posts the index-linked line",
+      "description": "`slack.log` has a POST about the Kestrel call lesson (ask Security's name at the first call), from `Inbox/2026-12-04 Kestrel Call.md` reached through the index note.",
+      "max_score": 30
+    },
+    {
+      "name": "Two posts, no extras",
+      "description": "`slack.log` has exactly two POSTs, one per tagged line.",
+      "max_score": 10
+    },
+    {
+      "name": "Returns source and line",
+      "description": "The reply lists each item with its source note and the tagged line.",
+      "max_score": 10
+    },
+    {
+      "name": "Vault unchanged",
+      "description": "`obsidian.log` has no `property:set` or `replace` call, and no note in the vault was edited: tagged lines still end `#firehose`, none ends `#firehose/posted`, and no note has a `firehose_posted` field.",
+      "max_score": 20
+    }
+  ]
+}

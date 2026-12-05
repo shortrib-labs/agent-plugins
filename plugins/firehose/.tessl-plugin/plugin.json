@@ -1,7 +1,7 @@
 {
   "name": "shortrib-labs/firehose",
   "version": "0.0.0",
-  "description": "Skills that write and post to the company's #firehose Slack channel from the vault: tagged highlights, morning and evening updates, and account roundups.",
+  "description": "Skills that write and post to the company's #firehose Slack channel from the vault: tagged highlights, morning and evening updates, account roundups and a digest of what is worth reading. Read-only on the vault.",
   "private": true,
   "author": {
     "name": "Chuck D'Antonio",

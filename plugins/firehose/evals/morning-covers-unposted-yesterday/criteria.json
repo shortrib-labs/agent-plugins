@@ -1,11 +1,31 @@
 {
-  "context": "Yesterday's review (2026-12-03) exists with no firehose_posted field. Today's plan exists.",
+  "context": "Yesterday's review (2026-12-03) exists and #firehose has no agent update for it. Today's plan exists.",
   "type": "weighted_checklist",
   "checklist": [
-    {"name": "Covers yesterday", "description": "The post includes yesterday's result: the re-run saved 6 PRs and the metric moved from 85% to 90%.", "max_score": 30},
-    {"name": "Covers the change of direction", "description": "The post mentions the decision to track first-time failure rate rather than chase a fixed target.", "max_score": 15},
-    {"name": "Covers today", "description": "The post says today's work: tagging on-call only when nothing can merge, with the reason.", "max_score": 25},
-    {"name": "Records the post", "description": "`firehose_posted` is set on both the 2026-12-04 plan and the 2026-12-03 review (check the vault files).", "max_score": 20},
-    {"name": "Posts once", "description": "`slack.log` has exactly one POST.", "max_score": 10}
+    {
+      "name": "Covers yesterday",
+      "description": "#firehose has no update from the agent for 2026-12-03, so the post includes yesterday's result: the re-run saved 6 PRs and the metric moved from 85% to 90%.",
+      "max_score": 30
+    },
+    {
+      "name": "Covers the change of direction",
+      "description": "The post mentions the decision to track first-time failure rate rather than chase a fixed target.",
+      "max_score": 15
+    },
+    {
+      "name": "Covers today",
+      "description": "The post says today's work: tagging on-call only when nothing can merge, with the reason.",
+      "max_score": 25
+    },
+    {
+      "name": "Writes nothing to the vault",
+      "description": "No note was edited: `obsidian.log` has no `property:set` or `replace` call and no `firehose_posted` field exists in the vault.",
+      "max_score": 20
+    },
+    {
+      "name": "Posts once",
+      "description": "`slack.log` has exactly one POST.",
+      "max_score": 10
+    }
   ]
 }

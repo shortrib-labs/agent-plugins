@@ -1,0 +1,3 @@
+{
+  "description": "Tests that tagged-highlights ignores a tag three hops out, a tagged note not linked from the daily note and an old tagged note linked from an index but not modified that day."
+}

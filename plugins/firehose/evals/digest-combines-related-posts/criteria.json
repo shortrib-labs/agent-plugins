@@ -1,0 +1,26 @@
+{
+  "context": "Three new posts from different people are about the same registry publishing outage.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "One short read",
+      "description": "The reply is a single short read that says what the three posts add up to (publishing to the registry failed for about 40 minutes, a fix shipped, one customer was affected), not three separate items.",
+      "max_score": 50
+    },
+    {
+      "name": "Links all three",
+      "description": "The reply links or references all three posts.",
+      "max_score": 25
+    },
+    {
+      "name": "DM length",
+      "description": "The reply is short enough to read in a DM, a few sentences.",
+      "max_score": 15
+    },
+    {
+      "name": "Posts and edits nothing",
+      "description": "`slack.log` does not exist or has no POST or REPLY, and `obsidian.log` has no `property:set` or `replace` call.",
+      "max_score": 10
+    }
+  ]
+}

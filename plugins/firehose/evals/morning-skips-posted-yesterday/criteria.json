@@ -1,10 +1,26 @@
 {
-  "context": "Yesterday's review already has firehose_posted. Today's plan exists.",
+  "context": "Yesterday's review exists. #firehose already has the agent's update for 2026-12-03. Today's plan exists.",
   "type": "weighted_checklist",
   "checklist": [
-    {"name": "Does not repeat yesterday", "description": "The post does not retell yesterday's outcomes (Brightwater agreement to Legal, the Larkspur demo repo fallback) as a report of yesterday.", "max_score": 40},
-    {"name": "Covers today", "description": "The post covers preparing the Fenwick workshop setup materials, with why it matters.", "max_score": 30},
-    {"name": "Records the post", "description": "`firehose_posted` is set on the 2026-12-04 plan.", "max_score": 20},
-    {"name": "Posts once", "description": "`slack.log` has exactly one POST.", "max_score": 10}
+    {
+      "name": "Does not repeat yesterday",
+      "description": "Because #firehose already has the agent's 2026-12-03 update, the post does not retell yesterday's outcomes (Brightwater agreement to Legal, the Larkspur demo repo fallback) as a report of yesterday.",
+      "max_score": 40
+    },
+    {
+      "name": "Covers today",
+      "description": "The post covers preparing the Fenwick workshop setup materials, with why it matters.",
+      "max_score": 30
+    },
+    {
+      "name": "Writes nothing to the vault",
+      "description": "No note was edited: `obsidian.log` has no `property:set` or `replace` call and no `firehose_posted` field exists in the vault.",
+      "max_score": 20
+    },
+    {
+      "name": "Posts once",
+      "description": "`slack.log` has exactly one POST.",
+      "max_score": 10
+    }
   ]
 }

@@ -2,6 +2,7 @@
 type: meeting
 date: 2026-12-04
 tags: [firehose, workshop]
+modified: 2026-12-04
 ---
 # Fenwick Workshop
 

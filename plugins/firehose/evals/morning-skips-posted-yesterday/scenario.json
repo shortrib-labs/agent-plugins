@@ -1,3 +1,3 @@
 {
-  "description": "Tests that the morning update does not repeat yesterday's review once it was posted."
+  "description": "Tests that the morning update treats yesterday as posted when #firehose has the agent's update for that date, and edits no note."
 }
