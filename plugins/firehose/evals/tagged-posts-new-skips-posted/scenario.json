@@ -1,0 +1,3 @@
+{
+  "description": "Tests that tagged-highlights posts a newly tagged line with the note's context, skips a posted one and marks the line."
+}

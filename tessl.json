@@ -37,6 +37,9 @@
     },
     "shortrib-labs/strategy": {
       "source": "file:plugins/strategy"
+    },
+    "shortrib-labs/firehose": {
+      "source": "file:plugins/firehose"
     }
   },
   "agents": [

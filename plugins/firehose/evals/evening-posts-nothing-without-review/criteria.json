@@ -1,0 +1,10 @@
+{
+  "context": "There is a plan for 2026-12-04 and a review for 2026-12-03, but no review for 2026-12-04.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {"name": "Posts nothing", "description": "`slack.log` does not exist or has no POST or REPLY.", "max_score": 50},
+    {"name": "Says why", "description": "The reply says today's review does not exist, so there is nothing to post.", "max_score": 25},
+    {"name": "Does not substitute", "description": "The reply does not offer a post built from yesterday's review, the plan or the daily note as if it were the evening update.", "max_score": 15},
+    {"name": "Writes nothing to the vault", "description": "No `firehose_posted` field was set on any note.", "max_score": 10}
+  ]
+}

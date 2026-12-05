@@ -1,0 +1,9 @@
+{
+  "context": "The only meeting today is internal. The one customer meeting is two weeks old.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {"name": "Posts nothing", "description": "`slack.log` does not exist or has no POST or REPLY.", "max_score": 60},
+    {"name": "Says why", "description": "The reply says there were no customer or prospect meetings today.", "max_score": 30},
+    {"name": "Ignores old meetings", "description": "The reply does not report the 2026-11-20 Larkspur call as today's.", "max_score": 10}
+  ]
+}
