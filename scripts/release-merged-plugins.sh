@@ -15,7 +15,7 @@ fi
 
 mapfile -t labels <<<"${RELEASE_LABELS:-}"
 bump="$(python3 "$script_dir/release_version.py" label "${labels[@]}")"
-if [[ ${#changed[@]} -gt 0 && -z "$bump" ]]; then
+if [[ ${#changed[@]} -gt 0 && -z "$bump" ]] && ! grep -qx "release:none" <<<"${RELEASE_LABELS:-}"; then
   echo "::warning::No release label found for ${changed[*]}; only catch-up publishes will run."
 fi
 
