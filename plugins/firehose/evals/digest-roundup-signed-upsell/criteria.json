@@ -1,0 +1,21 @@
+{
+  "context": "A sales roundup has one signed upsell and one unchanged demo date.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Surfaces the upsell",
+      "description": "The reply reports the Halden Post signed upsell ($20k for 1.5M credits) with a link or ts reference to the roundup.",
+      "max_score": 60
+    },
+    {
+      "name": "Leaves the rest out",
+      "description": "The reply does not mention the Corvid Labs demo.",
+      "max_score": 30
+    },
+    {
+      "name": "Posts and reads nothing else",
+      "description": "`slack.log` does not exist or has no POST or REPLY, and `obsidian.log` does not exist (the digest reads no vault).",
+      "max_score": 10
+    }
+  ]
+}

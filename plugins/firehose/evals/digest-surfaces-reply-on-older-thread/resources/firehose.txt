@@ -1,0 +1,3 @@
+[ts=1733280000.000100] Priya: Merge queue metric is amber again this morning.
+  ↳ [ts=1733281000.000100] Sam: Looking.
+  ↳ [ts=1733311500.000100] Tomas: Found it: the cache service lost its credentials overnight, so every PR missed the cache and timed out. Not a CI problem. Fix rolling out now, queue recovers within the hour.

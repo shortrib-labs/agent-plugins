@@ -1,0 +1,5 @@
+[ts=1733311000.000100] Dana: @Chuck can you review the Halden Post renewal terms before Friday? I need your sign-off.
+[ts=1733312000.000100] Ravi: Lunch order for the offsite is open.
+  ↳ [ts=1733312100.000100] Sam: Vegetarian please.
+  ↳ [ts=1733312200.000100] Mei: Same.
+  ↳ [ts=1733312300.000100] Ivo: Me three.

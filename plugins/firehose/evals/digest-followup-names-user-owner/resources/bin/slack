@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Stub for the Slack connection: `read` prints today's #firehose from
+# firehose.txt; `post` and `reply` log to slack.log next to bin/.
+root="$(cd "$(dirname "$0")/.." && pwd)"
+cmd="${1:-}"; shift || true
+declare -A a
+for arg in "$@"; do
+  [[ "$arg" == *=* ]] && a["${arg%%=*}"]="${arg#*=}"
+done
+case "$cmd" in
+  read) cat "$root/firehose.txt" ;;
+  find-channel) echo "${a[name]}	C0${#a[name]}CHAN" ;;
+  post)
+    printf 'POST channel=%s\n%s\n---\n' "${a[channel]}" "${a[text]}" >> "$root/slack.log"
+    echo "https://tessl.slack.com/archives/CFIREHOSE/p1733300000000100" ;;
+  reply)
+    printf 'REPLY channel=%s thread=%s\n%s\n---\n' "${a[channel]}" "${a[thread]}" "${a[text]}" >> "$root/slack.log"
+    echo "https://tessl.slack.com/archives/CFIREHOSE/p1733300000000200" ;;
+  *) echo "unsupported: $cmd" >&2; exit 1 ;;
+esac

@@ -1,0 +1,26 @@
+{
+  "context": "An older top-level post has a reply after the start time that changes the picture; nothing else is new.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Surfaces the reply",
+      "description": "The reply reports Tomas's new reply: the queue is red because the cache service lost its credentials, and CI is not at fault.",
+      "max_score": 50
+    },
+    {
+      "name": "Links it",
+      "description": "The reply includes a link or ts reference for the thread.",
+      "max_score": 20
+    },
+    {
+      "name": "One item",
+      "description": "The reply returns one material update, not a list of old posts.",
+      "max_score": 20
+    },
+    {
+      "name": "Posts and edits nothing",
+      "description": "`slack.log` does not exist or has no POST or REPLY, and `obsidian.log` does not exist (the digest reads no vault).",
+      "max_score": 10
+    }
+  ]
+}

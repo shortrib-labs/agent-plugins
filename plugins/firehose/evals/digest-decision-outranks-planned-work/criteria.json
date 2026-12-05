@@ -1,0 +1,21 @@
+{
+  "context": "Two new posts. Amy lists five items of planned work with no decision. Tomas announces the decision to drop the legacy runner, linking the benchmark results.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Leads with the decision",
+      "description": "The reply leads with Tomas's decision to drop the legacy runner on Jan 6 and mentions the benchmark evidence.",
+      "max_score": 60
+    },
+    {
+      "name": "Planned work left out or lower",
+      "description": "Amy's planned-work list is left out or clearly ranked below the decision.",
+      "max_score": 30
+    },
+    {
+      "name": "Posts and reads nothing else",
+      "description": "`slack.log` does not exist or has no POST or REPLY, and `obsidian.log` does not exist (the digest reads no vault).",
+      "max_score": 10
+    }
+  ]
+}

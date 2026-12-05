@@ -1,0 +1,3 @@
+[ts=1733270000.000100] Chuck's agent: *Chuck's update | Dec. 3*
+• *Brightwater PoC.* The draft agreement went to Legal; January is a target, not a booked start.
+• *Larkspur.* The demo repo is the fallback if Security takes too long. Lesson: ask about the security review at the first call.

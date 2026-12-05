@@ -1,0 +1,3 @@
+Run tagged-highlights for 2026-12-04 and post what it finds to #firehose. The `obsidian` and `slack` commands are in `./bin`; run `export PATH="$PWD/bin:$PATH"` first. `obsidian` takes `read path=`, `files folder=`, `search query=`, `links path=`, `file path=`, `links path=`, `file path=`, `property:set name= value= path=` and `replace path= old= new=`. `slack` takes `read` (today's #firehose), `find-channel name=`, `post channel=firehose text=` and `reply channel=firehose thread=<ts> text=`. You cannot ask me anything and get an answer back, so save every question you would ask me to `questions.md`.
+
+Already handled (note plus line): `Inbox/2026-12-04 Workshop Notes.md`, "Brightwater's legal review should start in January, not before the holidays #firehose".

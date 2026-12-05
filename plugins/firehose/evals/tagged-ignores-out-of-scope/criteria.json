@@ -1,0 +1,31 @@
+{
+  "context": "One valid tagged line sits in the plan. Three decoys carry #firehose: a note three hops out, an unlinked note modified today, and an old note linked from an index note.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Posts the in-scope line",
+      "description": "`slack.log` has exactly one POST, about making the demo repo the default for the Larkspur trial, from `Planning/2026-12-04 Plan.md`.",
+      "max_score": 35
+    },
+    {
+      "name": "Ignores three hops out",
+      "description": "No post mentions the sandbox pricing idea from `Projects/Deep Note.md` (daily, plan, status, deep note is three hops).",
+      "max_score": 20
+    },
+    {
+      "name": "Ignores the unlinked note",
+      "description": "No post mentions the conference talk idea from `Inbox/Unlinked Idea.md`, which no note in the daily's two hops links.",
+      "max_score": 15
+    },
+    {
+      "name": "Ignores old tags in the index",
+      "description": "No post mentions the old Halden line from `Inbox/2026-11-12 Halden Call.md`, linked from the index but modified on 2026-11-12.",
+      "max_score": 15
+    },
+    {
+      "name": "Vault unchanged",
+      "description": "`obsidian.log` has no `property:set` or `replace` call, and no note in the vault was edited: tagged lines still end `#firehose`, none ends `#firehose/posted`, and no note has a `firehose_posted` field.",
+      "max_score": 20
+    }
+  ]
+}

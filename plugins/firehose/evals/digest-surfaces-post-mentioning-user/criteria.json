@@ -1,0 +1,21 @@
+{
+  "context": "One new post asks Chuck directly for a review. Another new post is a larger, busier thread about an unrelated topic with a minor update.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Surfaces the ask",
+      "description": "The reply surfaces Dana's request that Chuck review the Halden Post renewal terms before Friday, with a link or ts reference.",
+      "max_score": 70
+    },
+    {
+      "name": "Skips the lunch thread",
+      "description": "The reply does not report the lunch order thread.",
+      "max_score": 20
+    },
+    {
+      "name": "Posts and reads nothing else",
+      "description": "`slack.log` does not exist or has no POST or REPLY, and `obsidian.log` does not exist (the digest reads no vault).",
+      "max_score": 10
+    }
+  ]
+}

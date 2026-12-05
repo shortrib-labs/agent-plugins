@@ -1,0 +1,3 @@
+[ts=1733311000.000100] Ravi: Registry publishes are failing with 502s since 10:25.
+[ts=1733312000.000100] Mei: Root cause is a bad deploy of the moderation service. Rolling back.
+[ts=1733313000.000100] Dana: Rollback done at 11:05. Only Halden Post had a publish in flight; I told Ivo, no action needed.

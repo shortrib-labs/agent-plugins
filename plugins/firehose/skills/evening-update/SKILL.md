@@ -14,9 +14,9 @@ Read first: [../../references/firehose-genre.md](../../references/firehose-genre
 
 ## Steps
 
-1. Run `obsidian vault`. Look for `Planning/<date> Review.md`, date defaulting to today.
+1. Run `obsidian vault`. Start from `Daily/<date>.md`, date defaulting to today, and look for `Planning/<date> Review.md` among the notes it reaches (two hops).
 2. If it does not exist, post nothing and say that the review is missing. Do not build the post from the plan or daily note, and do not look at yesterday's review. Reviews sometimes happen the next morning; `morning-update` covers that.
-3. If its frontmatter has `firehose_posted`, post nothing and say it was already posted.
+3. Read #firehose for an update from the user's agent covering that date ([../../references/duplicate-check.md](../../references/duplicate-check.md)). If there is one, post nothing and say it was already posted.
 4. Write outcomes, decisions and lessons from the review narrative, not the grading list. Bold lead-in per bullet, links to evidence.
 5. Run the audience pass and the duplicate check.
-6. Draft: return the post. Post: send it, then set `firehose_posted` on the review note.
+6. Draft: return the post. Post: send it. Change no note.

@@ -15,8 +15,8 @@ Read first: [../../references/firehose-genre.md](../../references/firehose-genre
 
 ## Steps
 
-1. Run `obsidian vault`. Read `Planning/<date> Plan.md`, the latest `Planning/* Review.md` before it, and the date's own note state. If there is no plan, say so and stop.
-2. Check yesterday's review (the latest review before the date). If it exists and has no `firehose_posted` frontmatter, the post also covers yesterday: fold its outcomes into "yesterday". If it was posted, do not repeat it; mention only the result this morning's post builds on.
+1. Run `obsidian vault`. Start from `Daily/<date>.md` and the previous daily note, and follow their links (two hops, see the scope in the reading reference). The plan and the latest review should both be reachable from there. If one is not, say which and stop; do not search for it.
+2. Check yesterday's review (the latest reachable review before the date). Read #firehose for an update from the user's agent covering that date ([../../references/duplicate-check.md](../../references/duplicate-check.md)). If the channel has one, do not repeat it; mention only the result this morning's post builds on. If it has none, the post also covers yesterday: fold the review's outcomes into "yesterday".
 3. Write: the goal for the day, yesterday's result with numbers where they exist, any change of direction, today's work and why it matters. Link evidence.
 4. Run the audience pass and the duplicate check.
-5. Draft: return the post. Post: send it, then set `firehose_posted` on the plan note, and on yesterday's review when the post covered it.
+5. Draft: return the post. Post: send it. Change no note.

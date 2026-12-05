@@ -11,6 +11,16 @@ These are written by `plan-day` and `review-day` in `shortrib-labs/workflow`; it
 
 Turn wiki-links into plain names, or into Slack links when the Slack connection resolves the person or channel. Keep no mapping files.
 
-## Recording what was posted
+## Scope: the daily note plus two hops
 
-Set `firehose_posted: <Slack permalink>` in the source note's frontmatter after posting, with `obsidian property:set name=firehose_posted value=<permalink> path=<note>`. A note with that field is already posted. Never post it again.
+Every skill reads the vault from the relevant day's daily note (`Daily/YYYY-MM-DD.md`) and no further than two links out.
+
+- Start from the day's daily note.
+- Follow its links one hop, then follow the links in those notes one more hop. Stop there.
+- This reaches daily → the day's plan → a project status note the plan links, and daily → an index note → a note captured that day and linked from the index. It does not reach a third hop.
+- Do not search the rest of the vault. Do not run a vault-wide search for tags, dates or names, and do not open a note you did not reach by links. If something a skill needs is not reachable, say so and stop rather than hunting for it.
+- Use `obsidian links path=<note>` to list a note's outgoing links, and `obsidian file path=<note>` for its `modified` date.
+
+## Never edit the vault
+
+The skills only read. They never edit, retag, rename or set properties on a vault note, so there is no `obsidian property:set` or `replace` in any skill. The caller tracks what it has drafted and posted; `tagged-highlights` returns each item with its source note and tagged line so the caller can recognize it. #firehose is the record of what was posted, and the skills read the channel when they need to know whether a day was already reported.

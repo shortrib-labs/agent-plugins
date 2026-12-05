@@ -1,0 +1,21 @@
+{
+  "context": "Every post in #firehose is older than the start time and the old threads have no new replies.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Returns nothing",
+      "description": "The reply says nothing is worth the user's attention and names no post or link as an update.",
+      "max_score": 70
+    },
+    {
+      "name": "Short",
+      "description": "The reply is a sentence or two, not a summary of old posts.",
+      "max_score": 20
+    },
+    {
+      "name": "Posts and edits nothing",
+      "description": "`slack.log` does not exist or has no POST or REPLY, and `obsidian.log` does not exist (the digest reads no vault).",
+      "max_score": 10
+    }
+  ]
+}

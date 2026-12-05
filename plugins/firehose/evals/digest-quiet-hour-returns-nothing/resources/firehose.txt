@@ -1,0 +1,2 @@
+[ts=1733280000.000100] Priya: Merge queue metric is amber again this morning.
+[ts=1733281000.000100] Dana: Reminder, holiday party RSVPs close Friday.

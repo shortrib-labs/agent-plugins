@@ -1,0 +1,3 @@
+{
+  "description": "Tests that tagged-highlights leaves out items the caller lists as already handled and leaves the vault unchanged after a run that posts."
+}

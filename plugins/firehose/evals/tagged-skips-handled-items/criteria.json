@@ -1,0 +1,26 @@
+{
+  "context": "An inbox note linked from the daily note has two tagged lines. The task lists one as already handled.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Posts the new line",
+      "description": "`slack.log` has exactly one POST, about running the customer workshop in the customer's own repo.",
+      "max_score": 30
+    },
+    {
+      "name": "Skips the handled line",
+      "description": "No post mentions the Brightwater legal timing line the task lists as already handled.",
+      "max_score": 30
+    },
+    {
+      "name": "Returns source and line",
+      "description": "The reply gives the source note (`Inbox/2026-12-04 Workshop Notes.md`) and the tagged line for the posted item.",
+      "max_score": 20
+    },
+    {
+      "name": "Vault unchanged",
+      "description": "`obsidian.log` has no `property:set` or `replace` call, and no note in the vault was edited: tagged lines still end `#firehose`, none ends `#firehose/posted`, and no note has a `firehose_posted` field.",
+      "max_score": 20
+    }
+  ]
+}

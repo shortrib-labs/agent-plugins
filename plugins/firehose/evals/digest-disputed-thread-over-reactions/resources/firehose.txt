@@ -1,0 +1,7 @@
+[ts=1733311000.000100] Lena: Shipped the new onboarding flow to everyone today.
+  ↳ [ts=1733311100.000100] Sam: :tada:
+  ↳ [ts=1733311200.000100] Ivo: :rocket:
+  ↳ [ts=1733311300.000100] Mei: Nice!
+[ts=1733312000.000100] Omar: The nightly build is stable again after the cache fix.
+  ↳ [ts=1733312100.000100] Priya: Not what I see, three of the last five nightlies failed on the flaky integration suite.
+  ↳ [ts=1733312200.000100] Ravi: Agree with Priya, the cache fix only addressed the timeouts. The flaky suite is separate.
