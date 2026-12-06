@@ -40,6 +40,14 @@ For release dry-runs:
 DRY_RUN=true scripts/publish-plugins.sh plugins/<plugin-name> patch
 ```
 
+## Skill evals
+
+The `Skill eval` workflow runs `tessl eval run` on every PR that changes skills in a plugin with `evals/*/task.md` scenarios, and posts a `Skill eval report` comment with each variant's mean score, the lift over baseline, and the change since the previous push. The `skill-eval-gate` job in `plugin-validation.yml` fails when a changed plugin has no report; a low score never fails it.
+
+- Do not run `tessl eval run` locally just to report scores. After pushing, wait for the `Skill eval report` comment and use it: report the scores and lift in the PR, and use "change since previous push" to judge whether a revision helped.
+- If the eval job fails before producing a report for a reason unrelated to the change (for example an upload failure), re-run the failed job once, and say so on the PR.
+- Making `skill-eval-gate` a required check is a repository ruleset setting, not a file in this repo.
+
 ## Creating a plugin
 
 Prefer Tessl scaffolding:

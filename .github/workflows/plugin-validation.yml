@@ -68,3 +68,29 @@ jobs:
             base_ref="origin/${{ github.base_ref }}"
           fi
           scripts/validate-plugins.sh "$base_ref"
+
+  # Required check. Runs on every pull request because the Skill eval workflow
+  # is path-filtered and a required check that never starts stays pending. Fails
+  # only when a changed plugin with eval scenarios has no report; never on score.
+  skill-eval-gate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Require a skill eval report
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: node .github/scripts/skill-eval-gate.mjs
