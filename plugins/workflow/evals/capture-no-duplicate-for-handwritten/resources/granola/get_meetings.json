@@ -1,0 +1,14 @@
+{
+  "meetings": [
+    {
+      "id": "m-c",
+      "title": "Initech Pipeline Sync",
+      "meeting_at": "2026-11-24T15:00:00Z",
+      "attendees": [
+        "chuck@tessl.example",
+        "dana@initech.example"
+      ],
+      "summary": "SUMMARY-DUP-C"
+    }
+  ]
+}

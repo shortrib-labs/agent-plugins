@@ -2,6 +2,8 @@
 
 Bring meeting notes written before the convention into it. Default folder: `Inbox/`. `--dry-run` writes the proposal and changes nothing.
 
+[capture](capture.md) now fills in the event fields for hand-written notes wherever they are filed, so reconcile is mainly for renaming and filing them.
+
 ## Propose
 
 1. For each `type: meeting` note in the folder without `event_start`, find the Granola meeting on the note's date. Match on attendees and company first, then on title.

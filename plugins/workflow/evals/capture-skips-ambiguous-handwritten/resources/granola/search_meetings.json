@@ -1,0 +1,18 @@
+{
+  "meetings": [
+    {
+      "id": "m-a",
+      "title": "Initech Pipeline Sync",
+      "meeting_at": "2026-11-24T15:00:00Z",
+      "url": "https://notes.granola.ai/d/m-a",
+      "captured_by_me": true
+    },
+    {
+      "id": "m-b",
+      "title": "Initech Budget Review",
+      "meeting_at": "2026-11-24T19:00:00Z",
+      "url": "https://notes.granola.ai/d/m-b",
+      "captured_by_me": true
+    }
+  ]
+}

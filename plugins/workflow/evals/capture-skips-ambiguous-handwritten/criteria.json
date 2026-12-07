@@ -1,0 +1,26 @@
+{
+  "context": "A hand-written note `2026-11-24 Initech call` has no event_start and is filed under Initech. Two Granola meetings that day both have Initech attendees, so neither is the clear match.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Listed as unmatched",
+      "description": "report.md lists `2026-11-24 Initech call` as unmatched because more than one Granola meeting could match, and names both candidates.",
+      "max_score": 30
+    },
+    {
+      "name": "Nothing written",
+      "description": "The note's frontmatter is unchanged: no `event`, `event_start`, `granola:`, and `ai summary:` and `transcript:` still empty. No `Transcripts/` notes exist and obsidian.log has no `property:set` command.",
+      "max_score": 30
+    },
+    {
+      "name": "No new notes",
+      "description": "No meeting note was created for either Granola meeting, and the vault has no new `.md` files.",
+      "max_score": 25
+    },
+    {
+      "name": "Body unchanged",
+      "description": "The body after the closing `---` is exactly the original: the `# <title>` heading, `Attendees: Dana, me`, `## Notes`, `They need the connector by February.` (with two trailing spaces), `- [ ] Send pricing` and `See also [[Initech Overview]]`.",
+      "max_score": 15
+    }
+  ]
+}
