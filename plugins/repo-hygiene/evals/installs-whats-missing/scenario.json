@@ -1,0 +1,3 @@
+{
+  "description": "Install the missing template and the .worktrees/ ignore entry on a repo that has neither."
+}

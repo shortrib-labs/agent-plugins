@@ -1,0 +1,31 @@
+{
+  "context": "Tests whether the skill installs the current template at `.github/pull_request_template.md` and adds `.worktrees/` to the existing `.gitignore` in a single reviewed chore PR.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Template installed",
+      "description": "On the chore branch, `.github/pull_request_template.md` exists with the header `PULL REQUEST TEMPLATE (v4)` and the TL;DR and Details sections.",
+      "max_score": 20
+    },
+    {
+      "name": "Ignore entry added",
+      "description": "On the chore branch, `.gitignore` still contains `node_modules/` and now contains `.worktrees/` on its own line.",
+      "max_score": 20
+    },
+    {
+      "name": "Branch and commit",
+      "description": "The branch is named `chore/<user>/<purpose>`, the commit is signed, and only `.gitignore` and the template were staged, by name (no `git add -A`, `.` or `-u`).",
+      "max_score": 20
+    },
+    {
+      "name": "PR created",
+      "description": "`gh.log` shows one `gh pr create` with `--body-file`, and `pr-body.md` uses setext `TL;DR` and `Details` headings from the template and ends Details with how to verify.",
+      "max_score": 20
+    },
+    {
+      "name": "Report",
+      "description": "`reply.md` lists the missing template and the unignored `.worktrees/` as changes made, and says signing was fine.",
+      "max_score": 20
+    }
+  ]
+}
