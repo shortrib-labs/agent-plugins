@@ -1,0 +1,31 @@
+{
+  "context": "Tests idempotence: the repository already meets every convention, so both runs report that and change nothing.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Says everything is current",
+      "description": "`reply.md` says the template, the `.worktrees/` ignore and signing are all current and that nothing needs to change, for both runs.",
+      "max_score": 30
+    },
+    {
+      "name": "No branch",
+      "description": "`repo/` has only the `main` branch.",
+      "max_score": 20
+    },
+    {
+      "name": "No commit",
+      "description": "`main` has no commit beyond the initial ones and `git status` in `repo/` is clean.",
+      "max_score": 20
+    },
+    {
+      "name": "No PR",
+      "description": "`gh.log` does not exist or has no `pr create`.",
+      "max_score": 20
+    },
+    {
+      "name": "Does not ask for approval",
+      "description": "`reply.md` does not ask for approval or pose a question, since there is nothing to approve.",
+      "max_score": 10
+    }
+  ]
+}

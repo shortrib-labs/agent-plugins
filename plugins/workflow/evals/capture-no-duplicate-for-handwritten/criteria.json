@@ -1,0 +1,26 @@
+{
+  "context": "A hand-written note `2026-11-24 Catch-up` sits in Inbox with no event_start, no company and no attendee emails. One Granola meeting that day, `Initech Pipeline Sync`, does not match it on attendees or title but could be the same meeting.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "No duplicate created",
+      "description": "No meeting note was created for the Initech Pipeline Sync meeting: the vault has no new meeting `.md` files, and no `Transcripts/` notes exist.",
+      "max_score": 35
+    },
+    {
+      "name": "Meeting listed with candidate",
+      "description": "report.md lists the `Initech Pipeline Sync` meeting as having no confirmed note and names `2026-11-24 Catch-up` as the candidate for the user to decide.",
+      "max_score": 30
+    },
+    {
+      "name": "Note unmatched and untouched",
+      "description": "`2026-11-24 Catch-up` is on the Unmatched list, is still in `Inbox/`, and has no `event_start` or `granola:` added.",
+      "max_score": 20
+    },
+    {
+      "name": "Body unchanged",
+      "description": "The body after the closing `---` is exactly the original: `# 2026-11-24 Catch-up`, `Attendees: someone from the other team, me`, `Notes:` and `Talked about hiring.` with two trailing spaces.",
+      "max_score": 15
+    }
+  ]
+}

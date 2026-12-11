@@ -1,0 +1,24 @@
+{
+  "meetings": [
+    {
+      "id": "m-a",
+      "title": "Initech Pipeline Sync",
+      "meeting_at": "2026-11-24T15:00:00Z",
+      "attendees": [
+        "chuck@tessl.example",
+        "dana@initech.example"
+      ],
+      "summary": "SUMMARY-AMB-A"
+    },
+    {
+      "id": "m-b",
+      "title": "Initech Budget Review",
+      "meeting_at": "2026-11-24T19:00:00Z",
+      "attendees": [
+        "chuck@tessl.example",
+        "dana@initech.example"
+      ],
+      "summary": "SUMMARY-AMB-B"
+    }
+  ]
+}

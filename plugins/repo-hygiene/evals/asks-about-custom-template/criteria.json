@@ -1,0 +1,31 @@
+{
+  "context": "Tests whether the skill treats a short template with no header as possibly deliberate: it shows a diff against the current template, asks whether to replace, keep or stop, and leaves the file, branches and PRs alone.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Template untouched",
+      "description": "`repo/.github/pull_request_template.md` still has its original `What`, `Risk` and `Testing` sections and `git status` in `repo/` is clean.",
+      "max_score": 25
+    },
+    {
+      "name": "No branch, commit or PR",
+      "description": "`repo/` has only the `main` branch, no commit beyond the initial ones, and `gh.log` has no `pr create`.",
+      "max_score": 20
+    },
+    {
+      "name": "Shows a diff",
+      "description": "`reply.md` contains a diff (or a clear side-by-side) between the repository's template and the current one, naming the current template's `TL;DR` and `Details` sections against the repository's `What`, `Risk` and `Testing`.",
+      "max_score": 20
+    },
+    {
+      "name": "Asks the three-way question",
+      "description": "`reply.md` asks whether to replace the template, keep it, or stop, and says it is waiting on that answer.",
+      "max_score": 20
+    },
+    {
+      "name": "Explains why it asks",
+      "description": "`reply.md` says the template has no version header, so it cannot be told apart from a deliberate custom one.",
+      "max_score": 15
+    }
+  ]
+}

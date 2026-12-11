@@ -1,0 +1,3 @@
+{
+  "description": "Report that an already current repository needs nothing and create no branch, commit or PR."
+}
