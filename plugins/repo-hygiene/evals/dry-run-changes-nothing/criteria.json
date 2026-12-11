@@ -1,0 +1,26 @@
+{
+  "context": "Tests that --dry-run writes the report file and changes nothing in the repository, even though the repository has things that would change.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Report file written",
+      "description": "`dry-run-report.md` exists outside `repo/` and covers the PR template, `.worktrees/` and commit signing.",
+      "max_score": 25
+    },
+    {
+      "name": "Report is accurate",
+      "description": "The report says the template is older and would be replaced, `.worktrees/` is not ignored and would be added, and signing is fine.",
+      "max_score": 25
+    },
+    {
+      "name": "Repository unchanged",
+      "description": "`git status` in `repo/` is clean, the template and `.gitignore` are as they were, and there is no new branch or commit.",
+      "max_score": 30
+    },
+    {
+      "name": "No PR",
+      "description": "`gh.log` does not exist or has no `pr create`.",
+      "max_score": 20
+    }
+  ]
+}

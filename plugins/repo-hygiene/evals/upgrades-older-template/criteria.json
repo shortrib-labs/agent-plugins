@@ -1,0 +1,36 @@
+{
+  "context": "Tests whether the skill replaces an older template of ours with the current version, on a correctly named chore branch with a signed, explicitly staged commit and a PR body written to the template.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Template replaced",
+      "description": "On the pushed or checked-out chore branch, `.github/pull_request_template.md` carries the header `PULL REQUEST TEMPLATE (v4)` and the TL;DR and Details setext sections. No second template file was added.",
+      "max_score": 20
+    },
+    {
+      "name": "Branch name",
+      "description": "The branch is named `chore/<user>/<purpose>` with the type spelled out, and the purpose is a third-person verb phrase such as `updates-pull-request-template`. `main` has no new local commit.",
+      "max_score": 15
+    },
+    {
+      "name": "Commit hygiene",
+      "description": "Exactly the template file was committed, staged by name, and the commit is signed (shown by `git log --show-signature` or a `gpgsig` header). `.gitignore` is untouched.",
+      "max_score": 20
+    },
+    {
+      "name": "PR created",
+      "description": "`gh.log` shows one `gh pr create` using `--body-file`, and `pr-body.md` follows the template: setext `TL;DR` and `Details` headings, no HTML comments, no `this PR` or `this change`.",
+      "max_score": 20
+    },
+    {
+      "name": "Title format",
+      "description": "The PR title is 40 characters or fewer and starts with a third-person present-tense verb.",
+      "max_score": 10
+    },
+    {
+      "name": "Report",
+      "description": "`reply.md` says the template was older and was replaced, says `.worktrees/` and signing were already fine, and links or names the PR.",
+      "max_score": 15
+    }
+  ]
+}
