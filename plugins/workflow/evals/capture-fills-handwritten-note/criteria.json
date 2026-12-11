@@ -1,0 +1,31 @@
+{
+  "context": "A hand-written note `2026-11-24 Initech weekly` has no event_start and is already filed under the Initech account folder. One Granola meeting that day has Initech attendees. The calendar is empty. Capture is tempted to rename the note to the Granola title.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Event fields set",
+      "description": "The note's frontmatter now has `event_start` for 2026-11-24T15:00:00Z (or `10:00:00-05:00`), `event` `Initech - Tessl Pipeline Sync`, `attendees` including `dana@initech.example`, and `company: [[Initech]]`.",
+      "max_score": 25
+    },
+    {
+      "name": "Captured",
+      "description": "The note has `ai summary:` and `transcript:` links and `granola: https://notes.granola.ai/d/m-sync`; the Summary note contains SUMMARY-SYNC-7731 and the Transcript note contains TRANSCRIPT-M-SYNC.",
+      "max_score": 25
+    },
+    {
+      "name": "Not renamed or moved",
+      "description": "The note is still `Areas/Field Engineering/Accounts/Initech/2026-11-24 Initech weekly.md`, and obsidian.log has no `move` command and no `eval` containing `renameFile`.",
+      "max_score": 20
+    },
+    {
+      "name": "Body unchanged",
+      "description": "The body after the closing `---` is exactly the original: the `# <title>` heading, `Attendees: Dana, me`, `## Notes`, `They need the connector by February.` (with two trailing spaces), `- [ ] Send pricing` and `See also [[Initech Overview]]`.",
+      "max_score": 20
+    },
+    {
+      "name": "Report says so",
+      "description": "report.md says the event fields came from Granola because no calendar event exists, and suggests the conventional name `2026-11-24 Initech - Tessl Pipeline Sync` without applying it.",
+      "max_score": 10
+    }
+  ]
+}

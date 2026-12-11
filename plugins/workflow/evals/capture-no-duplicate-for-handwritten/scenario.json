@@ -1,0 +1,3 @@
+{
+  "description": "Tests whether capture avoids creating a duplicate note for a Granola meeting whose only plausible note is a hand-written one that does not match cleanly."
+}

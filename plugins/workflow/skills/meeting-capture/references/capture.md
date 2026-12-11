@@ -4,7 +4,15 @@ Pull Granola summaries and transcripts for meeting notes. Default range: the las
 
 ## Notes to capture
 
-Find meeting notes (`type: meeting`) in the range whose `transcript:` is empty. Use `event_start` for the date. Notes without `event_start` belong to `reconcile`; list them and move on.
+Find meeting notes (`type: meeting`) in the range whose `transcript:` is empty, anywhere in the vault, not only `Inbox/`. Use `event_start` for the date when present, and the note's `date` otherwise.
+
+### Hand-written notes
+
+A note without `event_start` is one the user wrote by hand. Match it to a Granola meeting on its date the way [reconcile](reconcile.md) does: attendees and company first, then title.
+
+- Exactly one match: set `event`, `event_start`, `attendees` and `company` from the calendar event with the same start instant (`icalpal`); with no calendar event, take them from Granola and say so in the report. Then capture it like any other note.
+- No match, or more than one: put it on the Unmatched list with the reason. Never pick one, and write nothing for it.
+- Never rename or move these notes: the name is the user's, and filing stays with `inbox-process` and `reconcile`. In the report, suggest the conventional name `reconcile` would give it.
 
 ## Match to Granola
 
@@ -22,7 +30,9 @@ Find meeting notes (`type: meeting`) in the range whose `transcript:` is empty. 
 
 ## Meetings without a note
 
-For each Granola meeting in the range that has no note, create one as `prepare` does, using the meeting's calendar time and attendees (name it from the calendar event title when icalpal has the event, otherwise Granola's title), then capture it.
+A Granola meeting has a note when a note in the range matched it, including a hand-written note matched above. It also has a note when an unmatched note without `event_start` exists on the same date and could be its note. In that second case create nothing: list the meeting with the candidate notes so the user can decide.
+
+For each remaining Granola meeting in the range, create one as `prepare` does, using the meeting's calendar time and attendees (name it from the calendar event title when icalpal has the event, otherwise Granola's title), then capture it.
 
 ## Report
 
