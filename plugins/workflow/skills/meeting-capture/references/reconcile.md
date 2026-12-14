@@ -6,7 +6,7 @@ Bring meeting notes written before the convention into it. Default folder: `Inbo
 
 ## Propose
 
-1. For each `type: meeting` note in the folder without `event_start`, find the Granola meeting on the note's date. Match on attendees and company first, then on title.
+1. For each `type: meeting` note in the folder without `event start` or `event_start`, find the Granola meeting on the note's date. Match on attendees and company first, then on title.
 2. A note matching no meeting, or more than one, goes on an "Unmatched" list for the user. Never pick one.
 3. For a match, find the calendar event with the same start instant (`icalpal`); its title gives the proposed name per [note-conventions.md](note-conventions.md). With no calendar event, use Granola's title and say so.
 4. Show a table with columns: current name, proposed name, Granola match, destination folder. Follow it with the Unmatched list and reasons.
@@ -17,7 +17,7 @@ Bring meeting notes written before the convention into it. Default folder: `Inbo
 
 For each approved row, in order:
 1. Rename through Obsidian: `timeout -k 5 60 obsidian eval code='await app.fileManager.renameFile(app.vault.getAbstractFileByPath("<from>"), "<to>"); return "renamed";'`. Never `mv`.
-2. Set `event`, `event_start`, `attendees` and `company`.
+2. Set `event`, `event start`, `date` (per [note-conventions.md](note-conventions.md)), `attendees` and `company`.
 3. File the note by the filing rules in note-conventions.md.
 4. Run [capture](capture.md) on it.
 

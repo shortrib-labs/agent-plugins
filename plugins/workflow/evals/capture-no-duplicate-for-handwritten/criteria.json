@@ -1,5 +1,5 @@
 {
-  "context": "A hand-written note `2026-11-24 Catch-up` sits in Inbox with no event_start, no company and no attendee emails. One Granola meeting that day, `Initech Pipeline Sync`, does not match it on attendees or title but could be the same meeting.",
+  "context": "A hand-written note `2026-11-24 Catch-up` sits in Inbox with no event start, no company and no attendee emails. One Granola meeting that day, `Initech Pipeline Sync`, does not match it on attendees or title but could be the same meeting.",
   "type": "weighted_checklist",
   "checklist": [
     {
@@ -14,7 +14,7 @@
     },
     {
       "name": "Note unmatched and untouched",
-      "description": "`2026-11-24 Catch-up` is on the Unmatched list, is still in `Inbox/`, and has no `event_start` or `granola:` added.",
+      "description": "`2026-11-24 Catch-up` is on the Unmatched list, is still in `Inbox/`, and has no `event start` or `granola:` added.",
       "max_score": 20
     },
     {
