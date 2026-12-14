@@ -5,7 +5,7 @@ ai summary:
 transcript:
 tags: [hooli]
 event: Hooli Security Review
-event_start: 2026-11-24T16:00:00-05:00
+event start: 2026-11-24T16:00:00-05:00
 attendees:
   - chuck@tessl.example
   - lee@hooli.example
