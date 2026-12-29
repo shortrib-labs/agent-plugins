@@ -7,22 +7,6 @@
         "mcp",
         "start"
       ]
-    },
-    "todoist": {
-      "type": "http",
-      "url": "https://ai.todoist.net/mcp"
-    },
-    "displaybuddy": {
-      "type": "stdio",
-      "command": "npx",
-      "args": [
-        "-y",
-        "displaybuddy-mcp@3.2.2"
-      ]
-    },
-    "superhuman": {
-      "type": "http",
-      "url": "https://mcp.mail.superhuman.com/mcp"
     }
   }
 }

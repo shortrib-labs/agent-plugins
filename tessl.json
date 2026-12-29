@@ -7,7 +7,7 @@
       "source": "file:plugins/plugin-collection-maintainer"
     },
     "tessl/factory": {
-      "version": "1.2.20"
+      "version": "1.2.22"
     },
     "shortrib-labs/repo-hygiene": {
       "source": "file:plugins/repo-hygiene"
@@ -22,25 +22,7 @@
       "version": "0.1.1"
     },
     "tessl/factory-setup": {
-      "version": "1.0.17"
-    },
-    "shortrib-labs/writing": {
-      "source": "file:plugins/writing"
-    },
-    "shortrib-labs/presenting": {
-      "source": "file:plugins/presenting"
-    },
-    "shortrib-labs/style": {
-      "source": "file:plugins/style"
-    },
-    "shortrib-labs/workflow": {
-      "source": "file:plugins/workflow"
-    },
-    "shortrib-labs/strategy": {
-      "source": "file:plugins/strategy"
-    },
-    "shortrib-labs/firehose": {
-      "source": "file:plugins/firehose"
+      "version": "1.0.18"
     }
   },
   "agents": [

@@ -62,7 +62,7 @@ tessl plugin new \
   --skill-description '<when to use this skill>'
 ```
 
-Then add the plugin to `tessl.json` dependencies as a local file source and run validation.
+Then run validation. Don't add the plugin to `tessl.json`: that installs it into this repo, along with its MCP servers, for every agent session and factory run here. Only plugins that help work on the collection itself are installed, such as `repo-hygiene` and `plugin-collection-maintainer`.
 
 ## Releases
 
