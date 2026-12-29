@@ -31,6 +31,26 @@ Summary and transcript notes: `type: summary` or `type: transcript`, the same `d
 
 Set properties with `obsidian property:set path=...`; lists take `type=list`. Merge into existing frontmatter and keep fields you do not recognize.
 
+## Matching a note without `event start`
+
+A hand-written note has no `event start`, so match it to a Granola meeting on its date by evidence. A candidate is a meeting on that date; it is a match only with evidence.
+
+Evidence:
+- at least one attendee email or company in common, or
+- a title that clearly names the same meeting, such as the same company or the same series name. Normalized words in common count. Generic words (`sync`, `catch-up`, `meeting`, `call`) do not.
+
+Not evidence:
+- being the only Granola meeting that day
+- being on the same date
+- the time a hand-written note was created
+
+Outcomes:
+- Exactly one meeting with evidence: a match.
+- More than one meeting with evidence: no match; the note goes on the Unmatched list.
+- No meeting with evidence, even when there is only one meeting that day: no match. The note goes on the Unmatched list with the reason, and the meeting goes on the "no confirmed note" list with the note named as a candidate (see "Meetings without a note" in [capture.md](capture.md)). Write nothing for either: no frontmatter, no `Transcripts/` notes, no new meeting note.
+
+In the report, give each match the evidence it rests on, for example "attendee adrian@tessl.io" or "title: Cisco Weekly", so the user can check the call.
+
 ## Identifying the company
 
 Match an external attendee's email domain (anything other than the user's own domain) to a company: `obsidian search query="<domain>"` finds the company's overview note, whose `domain:` property names it. When no domain identifies a company, leave `company:` out.

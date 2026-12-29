@@ -1,0 +1,3 @@
+{
+  "description": "Tests whether capture still matches a hand-written note that shares an attendee email with the only Granola meeting that day, so the evidence rule does not turn into refusing every hand-written note."
+}

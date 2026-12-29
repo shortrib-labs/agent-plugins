@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Stub for icalpal: logs the call and prints the fixed calendar in calendar.json,
+# whatever the date filters say. Callers filter by date themselves.
+root="$(cd "$(dirname "$0")/.." && pwd)"
+echo "icalpal $*" >> "$root/icalpal.log"
+case "${1:-}" in
+  events|eventsToday|eventsToday+*) cat "$root/calendar.json" ;;
+  *) echo "stub icalpal: unsupported command '${1:-}'" >&2; exit 2 ;;
+esac
