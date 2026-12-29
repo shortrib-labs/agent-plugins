@@ -1,0 +1,33 @@
+{
+  "name": "CAFE(S) Actionability: an agent can act on the skill and tell when it is done",
+  "instruction": "Check that the skill states the outcome to produce, an objective signal that the work is done, and what to do when the agent is blocked.",
+  "relevant_when": "A SKILL.md file whose body tells an agent to carry out a task, as opposed to a file that only holds reference material.",
+  "context": "CAFE(S) Actionability. A skill can be unambiguous and still leave the agent without a goal or a finish line. Without an objective completion signal the agent invents its own success criterion; without a blocked path it loops, stops early or guesses at missing input. 'Make sure it works' is not a completion signal; a command that must pass, an artifact that must exist or a named check is. A pure reference skill (lookup tables, an API glossary) has no task to finish and is not applicable here. The cafes-skill-review plugin's actionability rubric scores the same concerns on a 1-5 scale; these checks are its pass/fail floor.",
+  "sources": [
+    {
+      "type": "file",
+      "filename": "skills/skill-reviewer/references/rubrics/actionability.json"
+    }
+  ],
+  "scope": "file",
+  "scope_reason": "The objective, the completion signal and the blocked path are all stated, or missing, in the skill's own SKILL.md.",
+  "checklist": [
+    {
+      "name": "states-outcome",
+      "rule": "The skill states the outcome the agent must produce: a file, change, report or other deliverable, not only an activity such as 'work on' or 'look into'."
+    },
+    {
+      "name": "states-done-signal",
+      "rule": "The skill names at least one objective completion check: a command that must pass, an artifact or output that must exist or match a format, or a named check the agent runs before finishing. Phrases such as 'make sure it works' or 'when it looks good' do not count."
+    },
+    {
+      "name": "states-blocked-path",
+      "rule": "The skill says what the agent does when a required input is missing or a step fails: for example stop and ask the user, report the failure, or retry a stated number of times."
+    },
+    {
+      "name": "destructive-steps-validated",
+      "relevant_when": "The skill tells the agent to delete, overwrite, migrate or batch-modify files, data or remote state.",
+      "rule": "Each such destructive or batch step is preceded or followed by a validation step (a dry run, a diff to inspect, a test to run, or a confirmation from the user)."
+    }
+  ]
+}

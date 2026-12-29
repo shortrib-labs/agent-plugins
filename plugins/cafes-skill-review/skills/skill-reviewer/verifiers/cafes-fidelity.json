@@ -1,0 +1,29 @@
+{
+  "name": "CAFE(S) Fidelity: an agent can trust what the skill says",
+  "instruction": "Check that the skill does not contradict itself, does not freeze facts that go stale without saying where they come from, and does not hinge guidance on calendar dates.",
+  "relevant_when": "A SKILL.md file with instructions or factual claims an agent will act on.",
+  "context": "CAFE(S) Fidelity. Context that is inconsistent or stale is worse than none: the agent acts on it confidently. Volatile facts are claims about something outside the skill that can change without the skill changing: the latest or current version of a tool, which files, options or models currently exist, URLs that move, and statements of the form 'currently X'. Requirements the skill sets and targets it chooses are not facts and cannot go stale: 'produce exactly three suggestions' or 'convert the spec to OpenAPI 3.0' define the task. A volatile fact is fine when the skill tells the agent to read it from its source at run time, or marks where the copied value came from. Stable facts (a file format's field names, a protocol's fixed rules) do not need a source. Whether paths in the skill resolve inside its bundle needs the whole bundle and is left to the cafes-skill-review plugin's fidelity rubric; these checks are the pass/fail floor that one file can show.",
+  "sources": [
+    {
+      "type": "file",
+      "filename": "skills/skill-reviewer/references/rubrics/fidelity.json"
+    }
+  ],
+  "scope": "file",
+  "scope_reason": "Contradictions, unsourced volatile facts and date-conditional guidance are visible within the SKILL.md itself.",
+  "checklist": [
+    {
+      "name": "no-self-contradiction",
+      "rule": "No two statements in the skill contradict each other, for example two different paths, commands, limits or orders of steps given for the same thing."
+    },
+    {
+      "name": "volatile-facts-sourced",
+      "relevant_when": "The skill states, as a fact about the world rather than a requirement it sets, something that can change: the latest or current version of a tool, the number or list of files, options or models that currently exist, or a 'currently' / 'as of' claim.",
+      "rule": "Each such volatile fact is either read from a named source at run time (a file, command or URL the agent is told to check) or marked with the source it was copied from."
+    },
+    {
+      "name": "no-date-conditional-guidance",
+      "rule": "The skill contains no guidance that holds only until a calendar date or event in the world, such as 'before August use X' or 'until the migration lands, do Y'. Dates that belong to the task itself are not such guidance: a rule that treats data by its own date, such as 'parse records dated before 2020-01-01 in the legacy format', or a deadline the task sets, passes."
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "$schema": "../schemas/rubric.schema.json",
+  "evaluation_target": "skill",
+  "scope": "CAFE(S) Fidelity: can the agent trust that the skill is true? Faithful context is accurate, current, internally consistent, and drawn from trustworthy sources.",
+  "scale": {
+    "min": 1,
+    "max": 5
+  },
+  "reference_examples": {
+    "judging_guidelines": [
+      "Evaluate the whole skill: frontmatter description, body, and the bundle files it points to.",
+      "Score what is written, not what the author probably meant. If you had to guess the author's intent, the skill lost points on clarity.",
+      "BOUNDARY GUIDANCE: use odd scores (1, 3, 5) when the skill clearly matches one anchor, and even scores (2, 4) when it falls between two.",
+      "ANTI-DRIFT: after scoring, re-read the anchors above and below and move to whichever fits better.",
+      "You see only the skill bundle, not the repository. Judge on evidence available: internal contradictions, references that should resolve inside the bundle, and volatile facts stated without a source.",
+      "A path, script or section the skill says is in its own bundle but is missing is a fidelity failure.",
+      "Volatile facts are claims about something outside the skill that can change without the skill changing: the latest or current version of a tool, which files, options or models currently exist, counts, URLs that move, and 'currently X'. Hard-coding one without a pointer to its source of truth reduces currency_and_provenance. Pointing the agent to read the live source instead, or marking where a copied value came from, is the strong pattern.",
+      "Requirements the skill sets and targets it chooses are not volatile facts and cannot go stale: 'produce exactly three suggestions' or 'convert the spec to OpenAPI 3.0' define the task. Stable facts (a file format's field names, a protocol's fixed rules) need no source.",
+      "Timeliness is part of fidelity: stale context is context that is no longer true. Guidance that holds only until a calendar date or event in the world ('before August use X', 'until the migration lands, do Y') is a red flag. Dates that belong to the task itself are not such guidance: a rule that treats data by its own date ('parse records dated before 2020-01-01 in the legacy format') or a deadline the task sets.",
+      "Do not penalize a reference to a repository path you cannot see unless the skill contradicts itself about it."
+    ],
+    "good_overall_examples": [
+      "Read the current game list from `src/games/index.ts`; do not assume the list below is complete.",
+      "Thresholds come from `vitest.config.ts`; read them there rather than copying numbers here."
+    ],
+    "bad_overall_examples": [
+      "The carnival has 6 games (as of March). Use Node 20.",
+      "Step 2 says run `npm test`; the checklist below says the only check is `npm run lint`."
+    ]
+  },
+  "dimensions": [
+    {
+      "id": "accuracy_and_consistency",
+      "name": "Accuracy and consistency",
+      "weight": 0.6,
+      "question": "Is the skill internally consistent, and do the facts, paths and commands it asserts hold up against its own bundle and each other?",
+      "rationale": "Agents reason confidently from wrong context, and fill gaps with guesses that become indistinguishable from fact.",
+      "scores": [
+        {
+          "score": 1,
+          "anchor": "Contradicts itself on key steps, or references bundle files that do not exist.",
+          "example": "Run scripts/validate.py (no scripts/ directory in the bundle); later: 'there is no validation step'."
+        },
+        {
+          "score": 2,
+          "anchor": "Several inconsistencies or unverifiable assertions presented as fact.",
+          "example": "Use `npm test` in step 2; the checklist says `npm run lint` is the only check."
+        },
+        {
+          "score": 3,
+          "anchor": "Mostly consistent; one or two claims conflict or cannot be traced.",
+          "example": "Mentions both `GAMES` and `GAME_LIST` for the same registry."
+        },
+        {
+          "score": 4,
+          "anchor": "Consistent throughout; references resolve; one minor unverifiable detail.",
+          "example": "All bundle references resolve; one command name is asserted without context."
+        },
+        {
+          "score": 5,
+          "anchor": "Fully consistent; every bundle reference resolves; claims are scoped to what the skill can know.",
+          "example": "Every path in the body exists in the bundle or is clearly a repository path; no contradictions."
+        }
+      ]
+    },
+    {
+      "id": "currency_and_provenance",
+      "name": "Currency and provenance",
+      "weight": 0.4,
+      "question": "Does the skill avoid freezing facts that go stale, and point the agent to the authoritative source instead of copying it?",
+      "rationale": "Context that described the system as it was, rather than as it is, misleads more than missing context.",
+      "scores": [
+        {
+          "score": 1,
+          "anchor": "Dense with dated, version-pinned or 'currently' facts and date-conditional instructions; no sources.",
+          "example": "As of v2.3 (June) there are 6 games; before August use the old API."
+        },
+        {
+          "score": 2,
+          "anchor": "Several volatile facts copied in with no source or owner.",
+          "example": "Supported Node: 20. Games: ring toss, duck pond, ..."
+        },
+        {
+          "score": 3,
+          "anchor": "Some volatile facts copied in, some pointed to their source.",
+          "example": "Lists current games inline but points to package.json for scripts."
+        },
+        {
+          "score": 4,
+          "anchor": "Mostly points to sources of truth; one volatile fact copied in.",
+          "example": "Reads scripts from package.json; hard-codes the Node version."
+        },
+        {
+          "score": 5,
+          "anchor": "Volatile facts are read from their source at run time; anything copied is stable or marked with its source.",
+          "example": "Read the game list from `src/games/index.ts` and scripts from `package.json`; the skill states only stable conventions."
+        }
+      ]
+    }
+  ]
+}
