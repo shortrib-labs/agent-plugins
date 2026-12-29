@@ -41,7 +41,7 @@ scripts/validate-plugins.sh
 GitHub Actions are CI/CD checks, not the factory loop.
 
 - **Plugin collection validation** runs deterministic checks, `tessl schedule validate`, plugin lint, and eval lint.
-- **Skill quality review** runs Tessl quality/security review on changed `SKILL.md` files.
+- **Skill quality review** runs Tessl quality/security review and the CAFE(S) review (`plugins/cafes-skill-review`) on changed `SKILL.md` files. Run the CAFE(S) verifiers locally with `tessl change verify --all --group cafes`.
 - **Publish plugin** runs on every merge to `main` and publishes each changed plugin at the registry's latest version plus the PR's `release:*` bump. It can also be run by hand to dry-run or publish one plugin or all plugins.
 - **Release label check** is part of `validate`: a PR that changes plugin files needs exactly one of `release:major`, `release:minor`, `release:patch`, `release:none`.
 
