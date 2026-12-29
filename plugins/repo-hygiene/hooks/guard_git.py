@@ -4,12 +4,16 @@
 Blocks, with a reason the agent can act on:
 - broad staging (`git add -A`, `git add .`, `git commit -a`, ...)
 - bypassing commit signing (`--no-gpg-sign`, `-c commit.gpgsign=false`)
+- creating commits (`commit`, `merge`, `rebase`, `cherry-pick`, `revert`, `am`)
+  that won't be signed: no `-S`/`--gpg-sign`, no `-c commit.gpgsign=true`, and
+  `commit.gpgsign` not true in the config where the command runs
 - skipping git hooks (`--no-verify`, `git commit -n`)
 - creating branches that don't match `<type>/<user>/<purpose>`
 
 Reads the hook payload as JSON on stdin. Exits 2 with the reason on stderr to
 block, and 0 otherwise. Anything it cannot parse is allowed through: a guard
-that crashes or guesses would block legitimate work.
+that crashes or guesses would block legitimate work. The same goes for a
+signing config that can't be read (not a repository, git missing, timeout).
 
 Only commands whose first word is `git` are inspected, after splitting on shell
 operators and dropping heredoc bodies, so commit messages that mention these
@@ -22,6 +26,7 @@ import json
 import os
 import re
 import shlex
+import subprocess
 import sys
 
 BRANCH_TYPES = (
@@ -48,6 +53,14 @@ COMMIT_LONG_OPTS_WITH_VALUE = {
     "--template", "--author", "--date", "--cleanup", "--fixup", "--squash",
     "--trailer",
 }
+# Subcommands that create commits, so need signing configured or requested
+COMMITTING_SUBCOMMANDS = {"commit", "merge", "rebase", "cherry-pick", "revert", "am"}
+# Modes of those subcommands that end or skip work without creating a commit
+NON_COMMITTING_FLAGS = {"--abort", "--quit", "--skip"}
+# Short options (across the committing subcommands) whose value is the rest of
+# the word or the next one, so later characters aren't flags
+SHORT_OPTS_WITH_VALUE = set("mFCctXsx")
+CONFIG_TIMEOUT_SECONDS = 5
 HEREDOC = re.compile(r"<<-?\s*(['\"]?)([A-Za-z_][A-Za-z0-9_]*)\1")
 
 
@@ -78,8 +91,8 @@ def segments(command: str) -> list[list[str]]:
     return [seg for seg in result if seg]
 
 
-def git_invocation(words: list[str]) -> tuple[list[str], list[str]] | None:
-    """Return (config overrides, args from the subcommand on) if this runs git."""
+def git_invocation(words: list[str]) -> tuple[list[str], list[str], list[str]] | None:
+    """Return (config overrides, `-C` dirs, args from the subcommand on) if this runs git."""
     i = 0
     while i < len(words) and (re.match(r"^[A-Za-z_][A-Za-z0-9_]*=", words[i]) or words[i] in COMMAND_PREFIXES):
         i += 1
@@ -87,15 +100,18 @@ def git_invocation(words: list[str]) -> tuple[list[str], list[str]] | None:
         return None
     i += 1
     configs: list[str] = []
+    dirs: list[str] = []
     while i < len(words) and words[i].startswith("-"):
         opt = words[i]
         if opt in GIT_GLOBAL_OPTS_WITH_VALUE and i + 1 < len(words):
             if opt == "-c":
                 configs.append(words[i + 1])
+            elif opt == "-C":
+                dirs.append(words[i + 1])
             i += 2
         else:
             i += 1
-    return configs, words[i:]
+    return configs, dirs, words[i:]
 
 
 def check_staging(sub: str, args: list[str]) -> str | None:
@@ -156,6 +172,78 @@ def check_signing(configs: list[str], args: list[str]) -> str | None:
     return None
 
 
+def requests_signing(args: list[str]) -> bool:
+    """True if the command line itself asks for `-S` or `--gpg-sign[=<key>]`."""
+    skip = False
+    for arg in args:
+        if skip:
+            skip = False
+            continue
+        if arg == "--":
+            break
+        if arg == "--gpg-sign" or arg.startswith("--gpg-sign="):
+            return True
+        if arg.startswith("-") and not arg.startswith("--") and len(arg) > 1:
+            for pos, ch in enumerate(arg[1:]):
+                if ch == "S":
+                    return True
+                if ch in SHORT_OPTS_WITH_VALUE:
+                    skip = pos == len(arg) - 2  # value is the next word
+                    break
+    return False
+
+
+def signing_configured(configs: list[str], dirs: list[str], cwd: str | None) -> bool:
+    """Whether `commit.gpgsign` is true where git would run.
+
+    Fails open (True) when the config can't be read, so a missing git or a
+    directory outside any repository never blocks a command.
+    """
+    for config in reversed(configs):
+        name, _, value = config.partition("=")
+        if name.lower() == "commit.gpgsign":
+            return value.lower() in ("true", "yes", "on", "1")
+    where = cwd or os.getcwd()
+    for d in dirs:
+        where = os.path.join(where, d)  # an absolute -C resets, as in git
+    def git(*git_args: str) -> subprocess.CompletedProcess:
+        return subprocess.run(
+            ["git", *git_args],
+            cwd=where,
+            capture_output=True,
+            text=True,
+            timeout=CONFIG_TIMEOUT_SECONDS,
+        )
+
+    try:
+        # `git config --get` exits 1 for an unset key with or without a
+        # repository, so ask separately whether there is one.
+        if git("rev-parse", "--git-dir").returncode != 0:
+            return True
+        result = git("config", "--type=bool", "--get", "commit.gpgsign")
+    except (OSError, subprocess.SubprocessError):
+        return True
+    if result.returncode == 1:  # readable, but the key is unset
+        return False
+    if result.returncode != 0:
+        return True
+    return result.stdout.strip() == "true"
+
+
+def check_unsigned_commit(
+    sub: str, args: list[str], configs: list[str], dirs: list[str], cwd: str | None
+) -> str | None:
+    if sub not in COMMITTING_SUBCOMMANDS or NON_COMMITTING_FLAGS & set(args):
+        return None
+    if requests_signing(args) or signing_configured(configs, dirs, cwd):
+        return None
+    return (
+        f"`git {sub}` would create unsigned commits. Set `commit.gpgsign=true` (and "
+        "`user.signingkey`) for this repository, or pass `-S`. If signing fails, "
+        "retry once (a smartcard may need a moment), then stop and ask."
+    )
+
+
 def check_hooks(sub: str, args: list[str]) -> str | None:
     if "--no-verify" in args or (sub == "commit" and "no-verify" in commit_flags(args)):
         return (
@@ -205,7 +293,7 @@ def check_branch(sub: str, args: list[str]) -> str | None:
     return None
 
 
-def check_command(command: str) -> str | None:
+def check_command(command: str, cwd: str | None = None) -> str | None:
     try:
         segs = segments(command)
     except ValueError:
@@ -214,10 +302,11 @@ def check_command(command: str) -> str | None:
         invocation = git_invocation(words)
         if not invocation:
             continue
-        configs, rest = invocation
+        configs, dirs, rest = invocation
         sub, args = (rest[0], rest[1:]) if rest else ("", [])
         for check in (
             lambda: check_signing(configs, args),
+            lambda: check_unsigned_commit(sub, args, configs, dirs, cwd),
             lambda: check_hooks(sub, args),
             lambda: check_staging(sub, args),
             lambda: check_branch(sub, args),
@@ -237,7 +326,8 @@ def main() -> int:
             command = " ".join(shlex.quote(part) for part in command)
     except Exception:
         return 0
-    reason = check_command(command) if isinstance(command, str) else None
+    cwd = payload.get("cwd")
+    reason = check_command(command, cwd if isinstance(cwd, str) else None) if isinstance(command, str) else None
     if reason:
         print(reason, file=sys.stderr)
         return 2

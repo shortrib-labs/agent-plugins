@@ -6,8 +6,10 @@ Run with: python3 -m unittest discover -s plugins/repo-hygiene/tests
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -17,8 +19,47 @@ sys.path.insert(0, str(HOOK.parent))
 import guard_git  # noqa: E402
 
 
-def violation(command: str) -> str | None:
-    return guard_git.check_command(command)
+def init_repo(parent: str, name: str, signed: bool) -> str:
+    path = os.path.join(parent, name)
+    subprocess.run(["git", "init", "-q", path], check=True)
+    if signed:
+        subprocess.run(["git", "-C", path, "config", "commit.gpgsign", "true"], check=True)
+    return path
+
+
+_tmp: tempfile.TemporaryDirectory | None = None
+_env_backup: dict[str, str | None] = {}
+SIGNED_REPO = ""
+UNSIGNED_REPO = ""
+NO_REPO = ""
+
+
+def setUpModule():
+    """Temporary repositories, isolated from the machine's git config."""
+    global _tmp, SIGNED_REPO, UNSIGNED_REPO, NO_REPO
+    for key, value in {"GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1"}.items():
+        _env_backup[key] = os.environ.get(key)
+        os.environ[key] = value
+    _tmp = tempfile.TemporaryDirectory()
+    SIGNED_REPO = init_repo(_tmp.name, "signed", signed=True)
+    UNSIGNED_REPO = init_repo(_tmp.name, "unsigned", signed=False)
+    NO_REPO = os.path.join(_tmp.name, "plain")
+    os.mkdir(NO_REPO)
+
+
+def tearDownModule():
+    for key, value in _env_backup.items():
+        if value is None:
+            os.environ.pop(key, None)
+        else:
+            os.environ[key] = value
+    if _tmp:
+        _tmp.cleanup()
+
+
+def violation(command: str, cwd: str | None = None) -> str | None:
+    """Run the guard; by default from a signed repository, so only the rule under test fires."""
+    return guard_git.check_command(command, cwd or SIGNED_REPO)
 
 
 class BroadStaging(unittest.TestCase):
@@ -67,6 +108,89 @@ class Signing(unittest.TestCase):
     def test_allows_normal_commit(self):
         self.assertIsNone(violation('git commit -S -m "Adds thing"'))
         self.assertIsNone(violation('git commit -m "Adds thing"'))
+
+
+class UnsignedCommits(unittest.TestCase):
+    def test_blocks_commit_when_gpgsign_unset(self):
+        reason = violation("git commit -m x", UNSIGNED_REPO)
+        self.assertIsNotNone(reason)
+        self.assertIn("commit.gpgsign=true", reason)
+        self.assertIn("-S", reason)
+
+    def test_allows_commit_when_gpgsign_true_in_repo(self):
+        self.assertIsNone(violation("git commit -m x", SIGNED_REPO))
+
+    def test_blocks_commit_when_gpgsign_false_in_repo(self):
+        repo = init_repo(_tmp.name, "explicit-false", signed=False)
+        subprocess.run(["git", "-C", repo, "config", "commit.gpgsign", "false"], check=True)
+        self.assertIsNotNone(violation("git commit -m x", repo))
+
+    def test_allows_explicit_signing_request(self):
+        for cmd in [
+            "git commit -S -m x",
+            "git commit -SABCD1234 -m x",
+            "git commit -aS -m x",
+            "git commit --gpg-sign -m x",
+            "git commit --gpg-sign=ABCD1234 -m x",
+            "git -c commit.gpgsign=true commit -m x",
+            "git merge -S topic",
+            "git rebase -S main",
+        ]:
+            with self.subTest(cmd=cmd):
+                self.assertIsNone(guard_git.check_command(cmd.replace("commit -a", "commit"), UNSIGNED_REPO))
+
+    def test_message_text_is_not_a_signing_flag(self):
+        self.assertIsNotNone(violation('git commit -m "-S"', UNSIGNED_REPO))
+
+    def test_dash_c_dir_decides_which_config_applies(self):
+        self.assertIsNone(violation(f"git -C {SIGNED_REPO} commit -m x", UNSIGNED_REPO))
+        self.assertIsNotNone(violation(f"git -C {UNSIGNED_REPO} commit -m x", SIGNED_REPO))
+
+    def test_relative_dash_c_is_relative_to_cwd(self):
+        parent = os.path.dirname(SIGNED_REPO)
+        self.assertIsNone(violation("git -C signed commit -m x", parent))
+        self.assertIsNotNone(violation("git -C unsigned commit -m x", parent))
+
+    def test_blocks_every_committing_subcommand(self):
+        for cmd in [
+            "git merge topic",
+            "git rebase main",
+            "git cherry-pick abc123",
+            "git revert abc123",
+            "git am patch.mbox",
+        ]:
+            with self.subTest(cmd=cmd):
+                self.assertIsNotNone(violation(cmd, UNSIGNED_REPO))
+
+    def test_ignores_modes_that_create_no_commit(self):
+        for cmd in ["git rebase --abort", "git merge --abort", "git cherry-pick --quit"]:
+            with self.subTest(cmd=cmd):
+                self.assertIsNone(violation(cmd, UNSIGNED_REPO))
+
+    def test_ignores_other_subcommands(self):
+        for cmd in ["git status", "git log", "git push origin main", "git tag v1.0.0"]:
+            with self.subTest(cmd=cmd):
+                self.assertIsNone(violation(cmd, UNSIGNED_REPO))
+
+    def test_fails_open_outside_a_repository(self):
+        self.assertIsNone(violation("git commit -m x", NO_REPO))
+        self.assertIsNone(violation("git commit -m x", os.path.join(NO_REPO, "missing")))
+
+    def test_fails_open_when_git_cannot_run(self):
+        original = os.environ["PATH"]
+        os.environ["PATH"] = ""
+        try:
+            self.assertIsNone(violation("git commit -m x", UNSIGNED_REPO))
+        finally:
+            os.environ["PATH"] = original
+
+    def test_hook_reads_cwd_from_payload(self):
+        payload = {"cwd": UNSIGNED_REPO, "tool_input": {"command": "git commit -m x"}}
+        result = subprocess.run(
+            [sys.executable, str(HOOK)], input=json.dumps(payload), capture_output=True, text=True
+        )
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("commit.gpgsign", result.stderr)
 
 
 class SkippingHooks(unittest.TestCase):
