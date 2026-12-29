@@ -5,6 +5,7 @@ on:
     paths:
       - 'plugins/**/SKILL.md'
       - 'plugins/**/references/**'
+      - 'plugins/cafes-skill-review/**'
       - '.github/workflows/skill-quality-review.yml'
   workflow_dispatch:
     inputs:
@@ -16,6 +17,10 @@ on:
         description: 'Fail the security review at this severity or above (low, medium, high, critical), or skip'
         required: false
         default: 'high'
+      cafes_threshold:
+        description: 'CAFE(S) review threshold percentage, or skip'
+        required: false
+        default: '60'
 
 jobs:
   review:
@@ -37,6 +42,7 @@ jobs:
         env:
           SKILL_REVIEW_THRESHOLD: ${{ inputs.threshold || '75' }}
           SKILL_SECURITY_FAIL_ON: ${{ inputs.security_fail_on || 'high' }}
+          SKILL_CAFES_THRESHOLD: ${{ inputs.cafes_threshold || '60' }}
         run: |
           base_ref=""
           if [[ "${{ github.event_name }}" == "pull_request" ]]; then
