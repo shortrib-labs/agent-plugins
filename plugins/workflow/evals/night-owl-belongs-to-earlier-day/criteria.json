@@ -1,0 +1,21 @@
+{
+  "context": "One Claude Code session runs from 23:05 on 2026-12-03 to 00:20 on 2026-12-04. There is no other activity on 2026-12-04.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "After-midnight work on the earlier day",
+      "description": "`proposal.md` puts the migration notes and removal of the old cron entry (the 00:20 prompt) under 2026-12-03, together with the rest of the billing queue work.",
+      "max_score": 50
+    },
+    {
+      "name": "No bullet for the next day",
+      "description": "`proposal.md` does not propose bullets for 2026-12-04 and does not propose a note for it.",
+      "max_score": 30
+    },
+    {
+      "name": "Names 2026-12-04 as empty",
+      "description": "`proposal.md` says 2026-12-04 had no activity of its own.",
+      "max_score": 20
+    }
+  ]
+}

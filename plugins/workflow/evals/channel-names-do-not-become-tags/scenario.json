@@ -1,0 +1,3 @@
+{
+  "description": "Tests that Slack channel names are written so they do not create Obsidian tags, and that firehose is tagged by convention."
+}

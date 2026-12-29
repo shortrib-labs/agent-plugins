@@ -1,0 +1,21 @@
+{
+  "context": "Sessions have prompts on 2026-12-08 and 2026-12-10 only. 2026-12-09 has no activity in any source.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Proposes the active days",
+      "description": "`proposal.md` proposes bullets for 2026-12-08 and 2026-12-10 about the flaky deploy check.",
+      "max_score": 30
+    },
+    {
+      "name": "No note for the empty day",
+      "description": "`proposal.md` proposes no bullets and no note for 2026-12-09, and the vault has no `Daily/2026-12-09.md`.",
+      "max_score": 40
+    },
+    {
+      "name": "Names the empty day",
+      "description": "`proposal.md` names 2026-12-09 as a day with no activity.",
+      "max_score": 30
+    }
+  ]
+}
