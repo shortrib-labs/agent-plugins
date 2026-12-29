@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Checks the plugin-collection rules that Tessl tooling cannot express.
 
-Covers our plugin.json policy, the plugins/ to tessl.json cross-check, and
-the MCP server pinning rules.
+Covers our plugin.json policy, the check that file: dependencies in tessl.json
+point at plugin folders, and the MCP server pinning rules.
 Each rule should be removed once Tessl can enforce it.
 """
 
@@ -175,12 +175,8 @@ def check(root: Path, warnings: list[str] | None = None) -> list[str]:
         if isinstance(dep, dict) and isinstance(dep.get("source"), str)
     }
 
-    for directory in sorted(local):
-        if f"{LOCAL_PREFIX}{directory}" not in sources:
-            problems.append(
-                f"tessl.json: plugins/{directory} has no dependency with source {LOCAL_PREFIX}{directory}"
-            )
-
+    # Plugins don't have to be listed: tessl.json installs only the ones that
+    # help work on this repo. A file: dependency must still point at a folder.
     for source in sorted(s for s in sources if s.startswith(LOCAL_PREFIX)):
         directory = source[len(LOCAL_PREFIX):]
         if directory not in local:
