@@ -5,7 +5,7 @@ ai summary:
 transcript:
 tags: [flare]
 event: Flare Roadmap Review
-event_start: 2026-11-23T13:00:00-05:00
+event start: 2026-11-23T13:00:00-05:00
 attendees:
   - chuck@tessl.example
   - ana@flare.example

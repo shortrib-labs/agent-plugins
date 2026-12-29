@@ -18,15 +18,16 @@ Summaries and transcripts append ` - Summary` or ` - Transcript` to that name an
 ## Frontmatter
 
 Meeting note, from `Templates/Meeting Notes.md`:
-- `type: meeting`, `date`, `ai summary:` and `transcript:` come from the template.
+- `type: meeting`, `ai summary:` and `transcript:` come from the template.
 - `event:` the original calendar title, unmodified.
-- `event_start:` the start time, ISO 8601 with offset (`2026-11-24T10:00:00-05:00`). A note carries an event when both `event` and `event_start` match.
+- `event start:` the start time, ISO 8601 with offset (`2026-11-24T10:00:00-05:00`). A note carries an event when both `event` and `event start` match. Always write `event start`. Older notes may carry the legacy name `event_start`: read either, never write it, and do not rename it on notes you are not otherwise changing.
+- `date:` the meeting's start time, not the template's creation day. Write `event start` converted to the vault's local time zone, without the offset, as `YYYY-MM-DDTHH:mm:ss` (`event start: 2026-11-24T10:00:00-05:00` gives `date: 2026-11-24T10:00:00`). Set it whenever a mode creates a note or gives one `event start`, with the other event fields. Do not rewrite `date` on notes that already carry an event.
 - `attendees:` a list of email addresses.
 - `company:` a wiki-link such as `"[[Cisco]]"`, only when the external attendees' email domains identify one.
 - `granola:` the Granola note URL, added by capture.
 - `ai summary:` and `transcript:` hold wiki-links such as `"[[2026-11-24 Cisco-Tessl Weekly Sync - Summary]]"`.
 
-Summary and transcript notes: `type: summary` or `type: transcript`, `date`, and `meeting:` as a wiki-link to the meeting note.
+Summary and transcript notes: `type: summary` or `type: transcript`, the same `date` as their meeting note, and `meeting:` as a wiki-link to the meeting note.
 
 Set properties with `obsidian property:set path=...`; lists take `type=list`. Merge into existing frontmatter and keep fields you do not recognize.
 

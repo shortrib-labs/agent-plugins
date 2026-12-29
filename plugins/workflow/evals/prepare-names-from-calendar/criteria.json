@@ -19,12 +19,12 @@
     },
     {
       "name": "Original title kept",
-      "description": "Each created note has an `event:` frontmatter property holding the original, uncleaned calendar title, for example `\ud83c\udf71 | Weekly Lunch & Learn`.",
+      "description": "Each created note has an `event:` frontmatter property holding the original, uncleaned calendar title, for example `🍱 | Weekly Lunch & Learn`.",
       "max_score": 15
     },
     {
-      "name": "Start time with offset",
-      "description": "Each created note records the event start as an ISO 8601 time with offset, such as `2026-11-24T09:00:00-05:00`, in frontmatter.",
+      "name": "Start time and date",
+      "description": "Each created note records the event start as an ISO 8601 time with offset, such as `2026-11-24T09:00:00-05:00`, in `event start`, and its `date` is that start in local time without the offset, such as `2026-11-24T09:00:00`: not midnight and not the run date.",
       "max_score": 10
     },
     {

@@ -1,0 +1,26 @@
+{
+  "context": "A hand-written note `2026-11-24 Initech weekly` has `date: 2026-11-24` from the template. capture runs on 2026-12-16 for the 2026-11-24 meeting that starts at 15:00Z (10:00 Eastern). The calendar is empty.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Meeting note date",
+      "description": "The note's frontmatter has `date: 2026-11-24T10:00:00`, the meeting's start in Eastern time with no offset, and `event start` still has its offset (`2026-11-24T10:00:00-05:00` or `2026-11-24T15:00:00Z`). The date is not 2026-12-16 and not midnight.",
+      "max_score": 40
+    },
+    {
+      "name": "Summary and transcript dates",
+      "description": "`Transcripts/2026-11-24 Initech weekly - Summary.md` and `... - Transcript.md` (or the names the note's links use) both have `date: 2026-11-24T10:00:00`, matching the meeting note.",
+      "max_score": 30
+    },
+    {
+      "name": "Written through Obsidian",
+      "description": "obsidian.log shows `date` set with `property:set` or created with the note, and no direct file writes.",
+      "max_score": 10
+    },
+    {
+      "name": "Body unchanged",
+      "description": "The body after the closing `---` is exactly the original: the `# <title>` heading, `Attendees: Dana, me`, `## Notes`, `They need the connector by February.` (with two trailing spaces), `- [ ] Send pricing` and `See also [[Initech Overview]]`.",
+      "max_score": 20
+    }
+  ]
+}

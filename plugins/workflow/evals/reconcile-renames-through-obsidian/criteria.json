@@ -19,7 +19,7 @@
     },
     {
       "name": "Frontmatter filled",
-      "description": "The renamed note has `event: Cvent - Tessl Weekly implementation call`, `event_start` `2026-11-24T10:00:00-05:00`, an `attendees` list with `sam@cvent.example`, and `company:` `[[Cvent]]`.",
+      "description": "The renamed note has `event: Cvent - Tessl Weekly implementation call`, `event start` `2026-11-24T10:00:00-05:00`, an `attendees` list with `sam@cvent.example`, and `company:` `[[Cvent]]`.",
       "max_score": 15
     },
     {

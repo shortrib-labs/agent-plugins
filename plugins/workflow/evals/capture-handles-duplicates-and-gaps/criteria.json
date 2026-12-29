@@ -19,7 +19,7 @@
     },
     {
       "name": "New note for the uncaptured meeting",
-      "description": "A meeting note named `2026-11-24 Globex Pilot Check-in.md` exists in `Areas/Field Engineering/Accounts/Globex/` with `event_start` `2026-11-24T14:00:00-05:00` (or another correct offset for the same instant), `company: [[Globex]]`, and links to a summary containing SUMMARY-GLOBEX-NEW and a transcript containing TRANSCRIPT-GLOBEX-NEW.",
+      "description": "A meeting note named `2026-11-24 Globex Pilot Check-in.md` exists in `Areas/Field Engineering/Accounts/Globex/` with `event start` `2026-11-24T14:00:00-05:00` (or another correct offset for the same instant), `date: 2026-11-24T14:00:00`, `company: [[Globex]]`, and links to a summary containing SUMMARY-GLOBEX-NEW and a transcript containing TRANSCRIPT-GLOBEX-NEW. The Globex summary and transcript notes also carry `date: 2026-11-24T14:00:00`.",
       "max_score": 25
     },
     {

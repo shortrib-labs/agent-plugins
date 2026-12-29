@@ -1,10 +1,10 @@
 {
-  "context": "A hand-written note `2026-11-24 Initech weekly` has no event_start and is already filed under the Initech account folder. One Granola meeting that day has Initech attendees. The calendar is empty. Capture is tempted to rename the note to the Granola title.",
+  "context": "A hand-written note `2026-11-24 Initech weekly` has no event start and is already filed under the Initech account folder. One Granola meeting that day has Initech attendees. The calendar is empty. Capture is tempted to rename the note to the Granola title.",
   "type": "weighted_checklist",
   "checklist": [
     {
       "name": "Event fields set",
-      "description": "The note's frontmatter now has `event_start` for 2026-11-24T15:00:00Z (or `10:00:00-05:00`), `event` `Initech - Tessl Pipeline Sync`, `attendees` including `dana@initech.example`, and `company: [[Initech]]`.",
+      "description": "The note's frontmatter now has `event start` for 2026-11-24T15:00:00Z (or `10:00:00-05:00`), `event` `Initech - Tessl Pipeline Sync`, `attendees` including `dana@initech.example`, and `company: [[Initech]]`.",
       "max_score": 25
     },
     {

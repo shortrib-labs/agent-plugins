@@ -5,7 +5,7 @@ ai summary:
 transcript:
 tags: [cvent]
 event: Cvent Weekly Sync Debrief
-event_start: 2026-11-24T15:00:00-05:00
+event start: 2026-11-24T15:00:00-05:00
 attendees:
   - chuck@tessl.example
   - sam@cvent.example

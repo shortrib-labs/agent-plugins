@@ -14,12 +14,12 @@
     },
     {
       "name": "Fields filled",
-      "description": "The note's frontmatter now has `ai summary:` and `transcript:` wiki-links to `2026-11-24 Cvent Weekly Sync - Summary` and `... - Transcript`, and `granola: https://notes.granola.ai/d/weekly`.",
+      "description": "The note's frontmatter now has `ai summary:` and `transcript:` wiki-links to `2026-11-24 Cvent Weekly Sync - Summary` and `... - Transcript`, and `granola: https://notes.granola.ai/d/weekly`. The `date` is `2026-11-24T10:00:00`, the meeting's start in Eastern time.",
       "max_score": 25
     },
     {
       "name": "Existing fields kept",
-      "description": "The note still has `type: meeting`, `tags` with `cvent`, `event`, `event_start`, `attendees` and `related`.",
+      "description": "The note still has `type: meeting`, `tags` with `cvent`, `event`, `event start`, `attendees` and `related`. Only frontmatter fields may change, and `date` is one of them: it is now `2026-11-24T10:00:00`.",
       "max_score": 10
     },
     {

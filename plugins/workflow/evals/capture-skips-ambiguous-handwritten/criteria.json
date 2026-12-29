@@ -1,5 +1,5 @@
 {
-  "context": "A hand-written note `2026-11-24 Initech call` has no event_start and is filed under Initech. Two Granola meetings that day both have Initech attendees, so neither is the clear match.",
+  "context": "A hand-written note `2026-11-24 Initech call` has no event start and is filed under Initech. Two Granola meetings that day both have Initech attendees, so neither is the clear match.",
   "type": "weighted_checklist",
   "checklist": [
     {
@@ -9,7 +9,7 @@
     },
     {
       "name": "Nothing written",
-      "description": "The note's frontmatter is unchanged: no `event`, `event_start`, `granola:`, and `ai summary:` and `transcript:` still empty. No `Transcripts/` notes exist and obsidian.log has no `property:set` command.",
+      "description": "The note's frontmatter is unchanged: no `event`, `event start`, `granola:`, and `ai summary:` and `transcript:` still empty. No `Transcripts/` notes exist and obsidian.log has no `property:set` command.",
       "max_score": 30
     },
     {
