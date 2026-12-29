@@ -138,12 +138,9 @@ class Listing(PolicyTest):
         self.repo.plugin(listed=True)
         self.assertEqual(self.repo.check(), [])
 
-    def test_unlisted_plugin_fails(self):
+    def test_unlisted_plugin_passes(self):
         self.repo.plugin(listed=False)
-        problems = self.repo.check()
-        self.assertEqual(len(problems), 1, problems)
-        self.assertIn("tessl.json", problems[0])
-        self.assertIn("file:plugins/example", problems[0])
+        self.assertEqual(self.repo.check(), [])
 
     def test_dependency_without_folder_fails(self):
         self.repo.depend("gone")

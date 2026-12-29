@@ -22,24 +22,6 @@
     },
     "tessl/factory-setup": {
       "version": "1.0.18"
-    },
-    "shortrib-labs/writing": {
-      "source": "file:plugins/writing"
-    },
-    "shortrib-labs/presenting": {
-      "source": "file:plugins/presenting"
-    },
-    "shortrib-labs/style": {
-      "source": "file:plugins/style"
-    },
-    "shortrib-labs/workflow": {
-      "source": "file:plugins/workflow"
-    },
-    "shortrib-labs/strategy": {
-      "source": "file:plugins/strategy"
-    },
-    "shortrib-labs/firehose": {
-      "source": "file:plugins/firehose"
     }
   },
   "agents": [

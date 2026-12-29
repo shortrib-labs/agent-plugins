@@ -30,14 +30,6 @@ tessl plugin new \
   --skill-description '<when to use this skill>'
 ```
 
-Add it to `tessl.json`:
-
-```json
-"shortrib-labs/<plugin-name>": {
-  "source": "file:plugins/<plugin-name>"
-}
-```
-
 Validate it:
 
 ```bash
