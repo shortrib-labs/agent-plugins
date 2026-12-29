@@ -6,10 +6,10 @@ Bring meeting notes written before the convention into it. Default folder: `Inbo
 
 ## Propose
 
-1. For each `type: meeting` note in the folder without `event start` or `event_start`, find the Granola meeting on the note's date. Match on attendees and company first, then on title.
-2. A note matching no meeting, or more than one, goes on an "Unmatched" list for the user. Never pick one.
+1. For each `type: meeting` note in the folder without `event start` or `event_start`, find the Granola meeting on the note's date. Match only on the evidence in [note-conventions.md](note-conventions.md#matching-a-note-without-event-start); a lone meeting on the date is a candidate, not a match.
+2. A note with no meeting with evidence, or more than one, goes on an "Unmatched" list for the user. Never pick one.
 3. For a match, find the calendar event with the same start instant (`icalpal`); its title gives the proposed name per [note-conventions.md](note-conventions.md). With no calendar event, use Granola's title and say so.
-4. Show a table with columns: current name, proposed name, Granola match, destination folder. Follow it with the Unmatched list and reasons.
+4. Show a table with columns: current name, proposed name, Granola match, evidence, destination folder. Follow it with the Unmatched list and reasons.
 5. With `--dry-run`, save the table and the list to the file the task names (default `reconcile.md`) and stop. Run no commands that write.
 6. Otherwise wait for the user's approval, which may cover a subset of rows. If the task already states which rows are approved, that is the approval.
 

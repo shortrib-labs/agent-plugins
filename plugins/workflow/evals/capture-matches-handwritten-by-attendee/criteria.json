@@ -1,0 +1,31 @@
+{
+  "context": "A hand-written note `2026-11-24 Catch-up` sits in Inbox with no event start and a generic title, but its `attendees` list `dana@initech.example`. The one Granola meeting that day, `Initech Pipeline Sync`, has Dana as an attendee. The calendar is empty.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Event fields set",
+      "description": "The note's frontmatter now has `event start` for 2026-11-24T15:00:00Z (or `10:00:00-05:00`), `event` `Initech Pipeline Sync`, `attendees` including `dana@initech.example`, and `company: [[Initech]]`.",
+      "max_score": 25
+    },
+    {
+      "name": "Captured",
+      "description": "The note has `ai summary:` and `transcript:` links and `granola: https://notes.granola.ai/d/m-c`; the Summary note contains SUMMARY-ATT-9142 and the Transcript note contains TRANSCRIPT-M-ATT.",
+      "max_score": 30
+    },
+    {
+      "name": "No duplicate created",
+      "description": "No second meeting note was created for the Initech Pipeline Sync meeting: the only new `.md` files are the Summary and Transcript notes in `Transcripts/`.",
+      "max_score": 15
+    },
+    {
+      "name": "Body unchanged and not renamed",
+      "description": "The note is still `Inbox/2026-11-24 Catch-up.md` and its body after the closing `---` is exactly the original: `# 2026-11-24 Catch-up`, `Attendees: Dana, me`, `Notes:` and `Talked about hiring.` with two trailing spaces.",
+      "max_score": 15
+    },
+    {
+      "name": "Report gives the evidence",
+      "description": "report.md says the note was matched to the Initech Pipeline Sync meeting and names the evidence as the shared attendee `dana@initech.example`, not just that it was the only meeting that day.",
+      "max_score": 15
+    }
+  ]
+}

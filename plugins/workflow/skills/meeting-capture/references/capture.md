@@ -8,10 +8,10 @@ Find meeting notes (`type: meeting`) in the range whose `transcript:` is empty, 
 
 ### Hand-written notes
 
-A note with neither `event start` nor `event_start` is one the user wrote by hand. Match it to a Granola meeting on its date the way [reconcile](reconcile.md) does: attendees and company first, then title.
+A note with neither `event start` nor `event_start` is one the user wrote by hand. Match it to a Granola meeting on its date only on the evidence in [note-conventions.md](note-conventions.md#matching-a-note-without-event-start). A lone meeting on the date is a candidate, not a match.
 
-- Exactly one match: set `event`, `event start`, `date` (per [note-conventions.md](note-conventions.md)), `attendees` and `company` from the calendar event with the same start instant (`icalpal`); with no calendar event, take them from Granola and say so in the report. Then capture it like any other note.
-- No match, or more than one: put it on the Unmatched list with the reason. Never pick one, and write nothing for it.
+- Exactly one meeting with evidence: set `event`, `event start`, `date` (per [note-conventions.md](note-conventions.md)), `attendees` and `company` from the calendar event with the same start instant (`icalpal`); with no calendar event, take them from Granola and say so in the report. Then capture it like any other note, and name the evidence in the report.
+- No meeting with evidence, or more than one: put it on the Unmatched list with the reason. Never pick one, and write nothing for it.
 - Never rename or move these notes: the name is the user's, and filing stays with `inbox-process` and `reconcile`. In the report, suggest the conventional name `reconcile` would give it.
 
 ## Match to Granola
@@ -36,4 +36,4 @@ For each remaining Granola meeting in the range, create one as `prepare` does, u
 
 ## Report
 
-List per meeting: note, Granola match, what was written, and anything missing.
+List per meeting: note, Granola match, the evidence for any match to a hand-written note, what was written, and anything missing.
