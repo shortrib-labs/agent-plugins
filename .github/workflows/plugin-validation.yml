@@ -14,6 +14,7 @@ on:
       - 'tessl.json'
       - 'verifiers/**'
       - 'tests/**'
+      - '.tessl/cloud-launch-setup.sh'
       - '.github/workflows/plugin-validation.yml'
       - 'AGENTS.md'
       - 'README.md'
@@ -68,6 +69,19 @@ jobs:
             base_ref="origin/${{ github.base_ref }}"
           fi
           scripts/validate-plugins.sh "$base_ref"
+
+  cloud-setup-hook:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Lint the cloud setup hook
+        run: shellcheck .tessl/cloud-launch-setup.sh tests/test-cloud-launch-setup.sh
+
+      - name: Test the cloud setup hook
+        run: tests/test-cloud-launch-setup.sh
 
   # Required check. Runs on every pull request because the Skill eval workflow
   # is path-filtered and a required check that never starts stays pending. Fails

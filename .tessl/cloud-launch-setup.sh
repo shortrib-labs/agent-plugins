@@ -49,8 +49,16 @@ case "$key" in
     ;;
   *"-----BEGIN PGP PRIVATE KEY BLOCK-----"*)
     echo "Configuring PGP commit signing"
+    # Take the fingerprint from the supplied key, not the keyring: a rerun
+    # with a replacement key would otherwise keep signing with the old one.
+    fingerprint="$(printf '%s\n' "$key" | gpg --batch --with-colons \
+      --import-options show-only --import 2>/dev/null |
+      awk -F: '$1 == "fpr" { print $10; exit }')"
+    if [[ -z "$fingerprint" ]]; then
+      echo "Could not load GIT_SIGNING_KEY ($key_lines lines after decoding)" >&2
+      exit 1
+    fi
     printf '%s\n' "$key" | gpg --batch --import 2>/dev/null
-    fingerprint="$(gpg --batch --with-colons --list-secret-keys | awk -F: '$1 == "fpr" { print $10; exit }')"
     git config --global gpg.format openpgp
     git config --global user.signingkey "$fingerprint"
     ;;
@@ -73,9 +81,34 @@ if [[ -n "${GIT_SIGNING_EMAIL:-}" ]]; then
 fi
 
 echo "Checking that git can sign"
-check_dir="$(mktemp -d)"
-git -C "$check_dir" init -q
-git -C "$check_dir" -c user.name=check -c user.email=check@example.invalid \
-  commit -q --allow-empty -m "signing check"
-rm -rf "$check_dir"
+# Check in the clone the hook runs from: its own config can override the
+# global settings above and a scratch repo would never see that.
+if check_dir="$(git rev-parse --show-toplevel 2>/dev/null)"; then
+  scratch=""
+else
+  scratch="$(mktemp -d)"
+  check_dir="$scratch"
+  git -C "$check_dir" init -q
+fi
+for setting in gpg.format user.signingkey; do
+  global_value="$(git config --global --get "$setting" || true)"
+  clone_value="$(git -C "$check_dir" config --get "$setting" || true)"
+  if [[ "$clone_value" != "$global_value" ]]; then
+    echo "The clone overrides $setting; commits would not use the configured key" >&2
+    exit 1
+  fi
+done
+if [[ "$(git -C "$check_dir" config --type=bool --get commit.gpgsign || true)" != "true" ]]; then
+  echo "The clone sets commit.gpgsign to something other than true" >&2
+  exit 1
+fi
+# commit-tree moves no branch; it ignores commit.gpgsign, hence -S.
+empty_tree="$(git -C "$check_dir" mktree </dev/null)"
+signed="$(git -C "$check_dir" -c user.name=check -c user.email=check@example.invalid \
+  commit-tree -S -m "signing check" "$empty_tree")"
+if ! git -C "$check_dir" cat-file commit "$signed" | grep -q '^gpgsig'; then
+  echo "git produced an unsigned commit" >&2
+  exit 1
+fi
+[[ -z "$scratch" ]] || rm -rf "$scratch"
 echo "Commit signing is ready"
