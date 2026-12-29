@@ -1,0 +1,3 @@
+{"type":"ai-title","aiTitle":"Tune the search index","sessionId":"s1"}
+{"type":"user","timestamp":"2026-12-10T09:00:00Z","sessionId":"s1","cwd":"/work/search","message":{"role":"user","content":"profile the search index rebuild"}}
+{"type":"user","timestamp":"2026-12-10T09:45:00Z","sessionId":"s1","cwd":"/work/search","message":{"role":"user","content":"batch the writes and compare timings"}}

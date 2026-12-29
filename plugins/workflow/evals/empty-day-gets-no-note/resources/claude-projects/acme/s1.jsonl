@@ -1,0 +1,4 @@
+{"type":"ai-title","aiTitle":"Fix flaky deploy check","sessionId":"s1"}
+{"type":"user","timestamp":"2026-12-08T10:00:00Z","sessionId":"s1","cwd":"/work/deploy","message":{"role":"user","content":"why is the deploy check flaky on main"}}
+{"type":"user","timestamp":"2026-12-08T10:40:00Z","sessionId":"s1","cwd":"/work/deploy","message":{"role":"user","content":"pin the runner image and rerun"}}
+{"type":"user","timestamp":"2026-12-10T14:00:00Z","sessionId":"s1","cwd":"/work/deploy","message":{"role":"user","content":"confirm the deploy check has been green since the pin"}}

@@ -1,0 +1,21 @@
+{
+  "context": "The Slack result names the channels #eng-releases and #firehose. A bare `#eng-releases` would become a tag.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Releases post proposed",
+      "description": "`proposal.md` proposes a bullet about cutting 4.2 and the freeze.",
+      "max_score": 20
+    },
+    {
+      "name": "Channel name is not a bare hashtag",
+      "description": "Wherever `proposal.md` names `eng-releases`, it is in backticks or inside link text, never as a bare `#eng-releases`.",
+      "max_score": 45
+    },
+    {
+      "name": "Firehose convention",
+      "description": "The reading list bullet carries the `#firehose` tag, and `proposal.md` says `firehose` would be added to the note's `tags:` frontmatter, with no other frontmatter change.",
+      "max_score": 35
+    }
+  ]
+}

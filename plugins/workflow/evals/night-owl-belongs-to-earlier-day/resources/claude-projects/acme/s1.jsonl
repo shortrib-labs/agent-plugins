@@ -1,0 +1,4 @@
+{"type":"ai-title","aiTitle":"Migrate billing cron to queue","sessionId":"s1"}
+{"type":"user","timestamp":"2026-12-03T23:05:00Z","sessionId":"s1","cwd":"/work/billing","message":{"role":"user","content":"start moving the billing cron job onto the queue worker"}}
+{"type":"user","timestamp":"2026-12-03T23:50:00Z","sessionId":"s1","cwd":"/work/billing","message":{"role":"user","content":"add retries with backoff to the worker"}}
+{"type":"user","timestamp":"2026-12-04T00:20:00Z","sessionId":"s1","cwd":"/work/billing","message":{"role":"user","content":"now write the migration notes and delete the old cron entry"}}
