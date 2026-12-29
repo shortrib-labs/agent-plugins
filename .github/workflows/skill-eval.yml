@@ -158,11 +158,10 @@ jobs:
           set +e -uo pipefail
           OUT="$RUNNER_TEMP/skill-eval"
           mkdir -p "$OUT"
-          # Solves run on the homelab controller, the same one tessl.json
-          # names for factory runs. If it's down, the eval fails; there's no
-          # fallback to Tessl's sandbox.
+          # Solves run in Tessl's sandbox, not on controller-gerbil like
+          # factory runs: an eval started with an API key (TESSL_TOKEN) can't
+          # get a run key for a customer controller until SCL-8781 ships.
           tessl eval run "$PLUGIN_DIR" --json --wait-timeout 100m \
-            --controller controller-gerbil \
             --label "PR #$PR_NUMBER ${HEAD_SHA:0:12}" > "$OUT/run.json"
           STATUS=$?
           OUTCOME=$([ "$STATUS" -eq 0 ] && echo success || echo failure)
