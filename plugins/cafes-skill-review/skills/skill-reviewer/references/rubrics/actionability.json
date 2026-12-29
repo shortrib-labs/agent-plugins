@@ -1,0 +1,99 @@
+{
+  "$schema": "../schemas/rubric.schema.json",
+  "evaluation_target": "skill",
+  "scope": "CAFE(S) Actionability: can the agent proceed, and can it tell when it is done? Actionable context states the objective, the relevant constraints, and what done looks like.",
+  "scale": {
+    "min": 1,
+    "max": 5
+  },
+  "reference_examples": {
+    "judging_guidelines": [
+      "Evaluate the whole skill: frontmatter description, body, and the bundle files it points to.",
+      "Score what is written, not what the author probably meant. If you had to guess the author's intent, the skill lost points on clarity.",
+      "BOUNDARY GUIDANCE: use odd scores (1, 3, 5) when the skill clearly matches one anchor, and even scores (2, 4) when it falls between two.",
+      "ANTI-DRIFT: after scoring, re-read the anchors above and below and move to whichever fits better.",
+      "Clarity is about meaning; actionability is about having enough to act. An unambiguous skill can still omit the goal, the boundaries, or the finish line.",
+      "Look for an explicit completion signal: a command that must pass, a check, an artifact that must exist. 'Make sure it works' is not one.",
+      "Look for what to do when blocked or when inputs are missing. Its absence invites loops, early stops, or self-invented success criteria.",
+      "For destructive or batch operations, missing validation steps cap completion_criteria at 3.",
+      "Instruction-only skills are not penalized for lacking code, if the guidance is concrete enough to execute."
+    ],
+    "good_overall_examples": [
+      "## Goal\nOne new playable game, reachable from the midway.\n\n## Constraints\n- Touch only `src/games/<id>/`, `src/games/index.ts`, `src/midway/world.ts`.\n\n## Done when\n- `npm run check` passes\n- the booth opens the game in `npm run dev`\n\nIf the request names no game mechanic, ask before building."
+    ],
+    "bad_overall_examples": [
+      "Add the game and make sure everything works.",
+      "Improve test coverage where appropriate."
+    ]
+  },
+  "dimensions": [
+    {
+      "id": "objective_and_constraints",
+      "name": "Objective and constraints",
+      "weight": 0.5,
+      "question": "Does the skill state what outcome to produce, the inputs it needs, and the boundaries the agent must stay within?",
+      "rationale": "Without a stated objective and boundaries the agent optimizes for a target it inferred, and wanders outside the intended change.",
+      "scores": [
+        {
+          "score": 1,
+          "anchor": "Describes a topic rather than a task; no goal, inputs or boundaries.",
+          "example": "This skill is about games in the carnival."
+        },
+        {
+          "score": 2,
+          "anchor": "Goal implied but not stated; boundaries absent.",
+          "example": "Games live in src/games. You can add more."
+        },
+        {
+          "score": 3,
+          "anchor": "Goal stated; inputs or boundaries partly missing.",
+          "example": "Add a new game. Put it in src/games."
+        },
+        {
+          "score": 4,
+          "anchor": "Goal, inputs and main boundaries stated; one gap.",
+          "example": "Goal: add a playable game. Input: the game idea. Only edit src/games/ and the registry."
+        },
+        {
+          "score": 5,
+          "anchor": "Explicit goal, required inputs, in-scope and out-of-scope boundaries, and concrete steps to get there.",
+          "example": "Goal: one playable game reachable from the midway. Inputs: id, name, mechanic. Edit only `src/games/<id>/`, `src/games/index.ts`, `src/midway/world.ts`; never change shared engine code."
+        }
+      ]
+    },
+    {
+      "id": "completion_criteria",
+      "name": "Completion criteria",
+      "weight": 0.5,
+      "question": "Can the agent tell, objectively, when it is done, when it is blocked, and what to do in each case?",
+      "rationale": "Agents without a finish line loop, stop early, or declare success against a criterion they made up.",
+      "scores": [
+        {
+          "score": 1,
+          "anchor": "No completion signal and no guidance for being blocked.",
+          "example": "Build the game."
+        },
+        {
+          "score": 2,
+          "anchor": "A vague completion notion ('make sure it works'); nothing on blockers.",
+          "example": "Make sure everything works before finishing."
+        },
+        {
+          "score": 3,
+          "anchor": "A concrete check exists but is partial, or blocked/failure handling is missing.",
+          "example": "Run the tests when done."
+        },
+        {
+          "score": 4,
+          "anchor": "Concrete, verifiable done criteria; blocked handling partly covered.",
+          "example": "Done when `npm run check` passes and the booth opens the game."
+        },
+        {
+          "score": 5,
+          "anchor": "Explicit, verifiable done criteria with a validate-fix-retry loop and clear instructions for when to stop and ask.",
+          "example": "Done when `npm run check` passes and the booth opens the game in `npm run dev`. If a check fails, fix and re-run. If the mechanic is unspecified, stop and ask."
+        }
+      ]
+    }
+  ]
+}

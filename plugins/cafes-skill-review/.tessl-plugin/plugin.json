@@ -1,0 +1,10 @@
+{
+  "name": "shortrib-labs/cafes-skill-review",
+  "version": "0.2.2",
+  "description": "A Tessl skill review rubric based on DX's CAFE(S) context-quality framework (ACM Queue, 2026). Scores a skill on Clarity, Actionability, Fidelity, Efficiency and (Security): can an agent read it as intended, act on it and know when it is done, trust it, focus on what matters, and safely consume it.",
+  "private": true,
+  "skills": [
+    "skills/skill-reviewer"
+  ],
+  "repository": "https://github.com/shortrib-labs/agent-plugins"
+}

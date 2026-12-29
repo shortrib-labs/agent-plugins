@@ -1,0 +1,99 @@
+{
+  "$schema": "../schemas/rubric.schema.json",
+  "evaluation_target": "skill",
+  "scope": "CAFE(S) Efficiency: can the agent focus on what matters? Efficient context has a high signal-to-noise ratio and puts guidance where it is used.",
+  "scale": {
+    "min": 1,
+    "max": 5
+  },
+  "reference_examples": {
+    "judging_guidelines": [
+      "Evaluate the whole skill: frontmatter description, body, and the bundle files it points to.",
+      "Score what is written, not what the author probably meant. If you had to guess the author's intent, the skill lost points on clarity.",
+      "BOUNDARY GUIDANCE: use odd scores (1, 3, 5) when the skill clearly matches one anchor, and even scores (2, 4) when it falls between two.",
+      "ANTI-DRIFT: after scoring, re-read the anchors above and below and move to whichever fits better.",
+      "Irrelevant material competes for attention; the one critical detail gets lost in the middle. Penalize explanations of things a capable agent already knows.",
+      "Penalize instructions stated twice. A short summary list that restates steps detailed elsewhere counts as repetition unless it is explicitly labelled as a summary or checklist. A constraint or safety guard restated at the step where it applies (for example 'Never force-push' in a constraints section and again beside the push step) is not repetition.",
+      "The same words can be good in one place and harmful in another. Guidance needed on every run belongs in SKILL.md; detail needed rarely belongs in a referenced file, one level deep.",
+      "The description is loaded for every task: penalize descriptions padded with marketing or implementation detail.",
+      "For simple skills under ~50 lines, good sectioning alone can earn placement 5."
+    ],
+    "good_overall_examples": [
+      "## Add a game\n1. `src/games/<id>/game.ts` exporting `createGame`.\n2. Register in `src/games/index.ts`.\n\nArt conventions: see [references/art.md](references/art.md)."
+    ],
+    "bad_overall_examples": [
+      "TypeScript is a typed superset of JavaScript. A function is a reusable block of code. To add a game you will first need to understand what a game is...",
+      "[400 lines of palette tables inline in SKILL.md, needed only when drawing sprites]"
+    ]
+  },
+  "dimensions": [
+    {
+      "id": "signal_to_noise",
+      "name": "Signal-to-noise",
+      "weight": 0.6,
+      "question": "Does every part of the skill earn its tokens for this task, assuming a competent agent?",
+      "rationale": "Every unnecessary token costs money and dilutes the details that matter.",
+      "scores": [
+        {
+          "score": 1,
+          "anchor": "Mostly padding: explains basics, repeats itself, or includes off-task material.",
+          "example": "PDFs are documents... There are many libraries... First install pip..."
+        },
+        {
+          "score": 2,
+          "anchor": "Noticeably verbose; several unnecessary explanations or repeated sections.",
+          "example": "Explains what vitest is before saying to run it; repeats the steps in an unlabelled summary."
+        },
+        {
+          "score": 3,
+          "anchor": "Mostly on-task; some explanation or repetition could be cut.",
+          "example": "One paragraph of background the agent does not need."
+        },
+        {
+          "score": 4,
+          "anchor": "Lean; minor trimming possible.",
+          "example": "One redundant sentence."
+        },
+        {
+          "score": 5,
+          "anchor": "Every line is task-relevant and non-obvious; nothing to cut.",
+          "example": "Steps, conventions specific to this repo, and the done check, nothing else."
+        }
+      ]
+    },
+    {
+      "id": "placement",
+      "name": "Placement and disclosure",
+      "weight": 0.4,
+      "question": "Is guidance located where it will be used: always-needed content in SKILL.md, rare detail in one-level-deep references, description kept lean?",
+      "rationale": "Location changes quality: the same instruction helps in the right file and distracts in the wrong one.",
+      "scores": [
+        {
+          "score": 1,
+          "anchor": "Monolithic wall of text, or references nested two or more levels deep.",
+          "example": "See advanced.md (which says see details.md)."
+        },
+        {
+          "score": 2,
+          "anchor": "Large rarely-needed blocks inlined, or key content buried in references.",
+          "example": "300 lines of API reference inline."
+        },
+        {
+          "score": 3,
+          "anchor": "Some structure; some content clearly belongs elsewhere.",
+          "example": "Reference tables inline alongside the main steps."
+        },
+        {
+          "score": 4,
+          "anchor": "Well placed; one block could move.",
+          "example": "Main steps inline, one long table that could be a reference."
+        },
+        {
+          "score": 5,
+          "anchor": "Always-needed guidance inline, rare detail in clearly signalled one-level references, lean description.",
+          "example": "Quick steps inline; 'Art conventions: see references/art.md'."
+        }
+      ]
+    }
+  ]
+}

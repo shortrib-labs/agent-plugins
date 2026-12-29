@@ -1,0 +1,36 @@
+{
+  "name": "CAFE(S) Clarity: an agent reads the skill as its author intended",
+  "instruction": "Check that the skill's description says what it does, when to use it and when not to, and that its body names every file, command or format it refers to.",
+  "relevant_when": "A SKILL.md file that opens with YAML frontmatter containing a description field.",
+  "context": "CAFE(S) Clarity. The description is all an agent sees when it decides whether to load a skill, so a vague or unbounded description makes the skill trigger on the wrong task. In the body, a referent such as 'the config' or 'the usual checks' that the skill never defines forces the agent to guess, and every later step builds on that guess. A referent counts as defined when the skill names the file, command or section, or describes it in its own text or bundle. The cafes-skill-review plugin's clarity rubric scores the same concerns on a 1-5 scale; these checks are its pass/fail floor.",
+  "sources": [
+    {
+      "type": "file",
+      "filename": "skills/skill-reviewer/references/rubrics/clarity.json"
+    }
+  ],
+  "scope": "file",
+  "scope_reason": "A skill's description and body are both in its SKILL.md, so one file is enough to judge them.",
+  "checklist": [
+    {
+      "name": "description-names-task",
+      "rule": "The frontmatter description names a concrete task, an action and what it acts on (for example 'Scaffold a new carnival game under src/games/'), not only a subject area (for example 'Helps with games')."
+    },
+    {
+      "name": "description-states-trigger",
+      "rule": "The frontmatter description says when to use the skill, through a 'Use when ...' clause or by naming the requests or situations that should load it."
+    },
+    {
+      "name": "description-states-exclusion",
+      "rule": "The frontmatter description names at least one task or situation the skill is not for (for example 'Not for editing an existing game')."
+    },
+    {
+      "name": "referents-defined",
+      "rule": "Every file, config, command, format or checklist the body tells the agent to use is named specifically (a path, a command, a section heading) or defined in the skill. Phrases such as 'the config', 'the usual checks' or 'our format' with no such definition fail."
+    },
+    {
+      "name": "terms-consistent",
+      "rule": "The body does not use two different names for the same thing (for example 'booth' in one step and 'stall' in another) without saying they are the same."
+    }
+  ]
+}

@@ -15,6 +15,9 @@
     "shortrib-labs/code-discipline": {
       "source": "file:plugins/code-discipline"
     },
+    "shortrib-labs/cafes-skill-review": {
+      "source": "file:plugins/cafes-skill-review"
+    },
     "tessl/skill-optimizer": {
       "version": "0.16.0"
     },

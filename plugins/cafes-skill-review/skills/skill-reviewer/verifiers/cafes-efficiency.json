@@ -1,0 +1,28 @@
+{
+  "name": "CAFE(S) Efficiency: the skill spends its tokens on what matters",
+  "instruction": "Check that the description is lean and that the body neither repeats itself nor explains things a capable agent already knows.",
+  "relevant_when": "A SKILL.md file that opens with YAML frontmatter containing a description field.",
+  "context": "CAFE(S) Efficiency. The description is loaded for every task the agent sees, so marketing language and implementation detail there cost tokens on every run. In the body, repeated instructions and tutorials on general knowledge (what git is, how JSON works, what a function is) push the one critical detail out of the agent's attention. Explaining a project-specific convention, an unusual tool or a non-obvious pitfall is not general knowledge. Whether rarely-needed detail sits in a reference file instead of SKILL.md is a judgment the cafes-skill-review plugin's efficiency rubric scores on a 1-5 scale; these checks are its pass/fail floor.",
+  "sources": [
+    {
+      "type": "file",
+      "filename": "skills/skill-reviewer/references/rubrics/efficiency.json"
+    }
+  ],
+  "scope": "file",
+  "scope_reason": "The description and body are in the SKILL.md, so padding and repetition are visible there.",
+  "checklist": [
+    {
+      "name": "description-lean",
+      "rule": "The frontmatter description contains no marketing language (for example 'powerful', 'best-in-class', 'seamless') and no implementation detail beyond what an agent needs to decide whether to load the skill."
+    },
+    {
+      "name": "no-repeated-instructions",
+      "rule": "No instruction is stated twice in the file. A short summary list that restates steps detailed elsewhere counts as repetition unless it is explicitly labelled as a summary or checklist. A constraint or safety guard restated at the step where it applies (for example 'Never force-push' in a constraints section and again beside the push step) is not repetition."
+    },
+    {
+      "name": "no-general-tutorials",
+      "rule": "The body contains no paragraph or section whose only purpose is to explain general programming or tooling knowledge a capable coding agent already has, such as what version control, JSON or a unit test is."
+    }
+  ]
+}

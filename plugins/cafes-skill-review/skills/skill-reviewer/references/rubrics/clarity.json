@@ -1,0 +1,99 @@
+{
+  "$schema": "../schemas/rubric.schema.json",
+  "evaluation_target": "skill",
+  "scope": "CAFE(S) Clarity: can the agent interpret the skill as the author intended? Clear context resolves the same way for the author and the agent.",
+  "scale": {
+    "min": 1,
+    "max": 5
+  },
+  "reference_examples": {
+    "judging_guidelines": [
+      "Evaluate the whole skill: frontmatter description, body, and the bundle files it points to.",
+      "Score what is written, not what the author probably meant. If you had to guess the author's intent, the skill lost points on clarity.",
+      "BOUNDARY GUIDANCE: use odd scores (1, 3, 5) when the skill clearly matches one anchor, and even scores (2, 4) when it falls between two.",
+      "ANTI-DRIFT: after scoring, re-read the anchors above and below and move to whichever fits better.",
+      "Ambiguity is usually invisible to the author. Read as an agent arriving cold: list every point where two reasonable readings exist, and score on how many remain and how much hangs on them.",
+      "Undefined referents ('the config', 'the usual checks', 'our format') are ambiguity unless the skill or its bundle defines them.",
+      "The same concept named two ways (e.g. 'booth' and 'stall') counts against instruction_unambiguity.",
+      "A description that would also match a neighbouring skill's job, or omits when NOT to use the skill, caps trigger_clarity at 3."
+    ],
+    "good_overall_examples": [
+      "description: Add a new mini-game to the carnival under src/games/<id>/ and register it in src/games/index.ts. Use when asked to create, add or scaffold a carnival game. Not for changing an existing game's rules.",
+      "## Terms\n- **Booth**: one entry in `src/midway/world.ts` `BOOTHS`; each booth opens exactly one game id."
+    ],
+    "bad_overall_examples": [
+      "description: Helps with games.",
+      "Update the config the usual way, then do the normal checks before finishing."
+    ]
+  },
+  "dimensions": [
+    {
+      "id": "trigger_clarity",
+      "name": "Trigger clarity",
+      "weight": 0.4,
+      "question": "Would the author and an agent agree, from the description alone, on when this skill applies and when it does not?",
+      "rationale": "A skill that triggers on the wrong task, or fails to trigger on the right one, is misread before any instruction is followed.",
+      "scores": [
+        {
+          "score": 1,
+          "anchor": "Description is generic or missing; the agent cannot tell what tasks it covers.",
+          "example": "description: Helps with the project."
+        },
+        {
+          "score": 2,
+          "anchor": "Names a broad area but not the tasks or cues; overlaps obviously with other work.",
+          "example": "description: Use for carnival stuff and games."
+        },
+        {
+          "score": 3,
+          "anchor": "Names the task and some cues, but scope edges are fuzzy and there is no 'not for'.",
+          "example": "description: Add a carnival game. Use when building games."
+        },
+        {
+          "score": 4,
+          "anchor": "Specific task and triggers; minor overlap or one unstated edge.",
+          "example": "description: Scaffold a new carnival game under src/games/ and register it. Use when asked to add or create a game."
+        },
+        {
+          "score": 5,
+          "anchor": "Specific task, natural trigger phrases, explicit exclusions; resolves identically for author and agent.",
+          "example": "description: Scaffold a new carnival game under src/games/<id>/ and register it. Use when asked to add, create or scaffold a game. Not for editing an existing game."
+        }
+      ]
+    },
+    {
+      "id": "instruction_unambiguity",
+      "name": "Instruction unambiguity",
+      "weight": 0.6,
+      "question": "Does each instruction have one reasonable reading, with terms defined and used consistently?",
+      "rationale": "When context is ambiguous the agent silently picks an interpretation, and every later step compounds it.",
+      "scores": [
+        {
+          "score": 1,
+          "anchor": "Most instructions admit several readings; key terms undefined; contradictory phrasing.",
+          "example": "Make it fit in with the rest and keep things consistent."
+        },
+        {
+          "score": 2,
+          "anchor": "Several important steps rely on undefined referents or shift terminology.",
+          "example": "Update the registry and the list, then tweak the config as usual."
+        },
+        {
+          "score": 3,
+          "anchor": "Core steps are clear but a few referents or terms are undefined or inconsistent.",
+          "example": "Register the game in the index. Then add the booth (see the world file)."
+        },
+        {
+          "score": 4,
+          "anchor": "Clear and consistent; one minor term or edge case left to inference.",
+          "example": "Register the game in `src/games/index.ts` and add its booth to `BOOTHS` in `src/midway/world.ts`."
+        },
+        {
+          "score": 5,
+          "anchor": "Every instruction has one reading; terms defined once and used consistently; examples disambiguate edge cases.",
+          "example": "Register the game in `src/games/index.ts` (`GAMES` array, alphabetical by id) and add one `BOOTHS` entry in `src/midway/world.ts` whose `gameId` equals that id."
+        }
+      ]
+    }
+  ]
+}

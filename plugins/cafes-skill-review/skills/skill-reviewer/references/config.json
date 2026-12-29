@@ -1,0 +1,11 @@
+{
+  "$schema": "../schemas/config.schema.json",
+  "validation_weight": 0.1,
+  "judges": {
+    "clarity": { "weight": 0.2 },
+    "actionability": { "weight": 0.2 },
+    "fidelity": { "weight": 0.2 },
+    "efficiency": { "weight": 0.15 },
+    "security": { "weight": 0.15 }
+  }
+}
