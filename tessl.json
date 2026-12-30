@@ -86,15 +86,7 @@
       ],
       "skill": "tessl/factory#follow-ticket-changes",
       "environment": "factory",
-      "agent": "claude-code",
-      "concurrency": {
-        "keys": [
-          {
-            "key": "follow-ticket:github-issue:{{ inputs.GITHUB_ISSUE_NUMBER }}",
-            "limit": 1
-          }
-        ]
-      }
+      "agent": "claude-code"
     },
     "shepherd-pull-request": {
       "tags": [
@@ -143,7 +135,8 @@
       ],
       "when": {
         "event.label.name": "tessl",
-        "event.sender.type": "User"
+        "event.sender.type": "User",
+        "event.sender.id": 50028
       },
       "action": {
         "use": "follow-ticket-changes",
@@ -152,6 +145,11 @@
           "GITHUB_ISSUE_LABEL": "tessl",
           "GITHUB_ISSUE_NUMBER": "{{ event.issue.number }}"
         }
+      },
+      "concurrency": {
+        "keys": [
+          "follow-ticket-changes:github-issue:{{ inputs.GITHUB_ISSUE_NUMBER }}"
+        ]
       }
     },
     "follow-ticket-issue-closed": {
@@ -164,7 +162,8 @@
             "equals": "tessl"
           }
         },
-        "event.sender.type": "User"
+        "event.sender.type": "User",
+        "event.sender.id": 50028
       },
       "action": {
         "use": "follow-ticket-changes",
@@ -173,6 +172,11 @@
           "GITHUB_ISSUE_LABEL": "tessl",
           "GITHUB_ISSUE_NUMBER": "{{ event.issue.number }}"
         }
+      },
+      "concurrency": {
+        "keys": [
+          "follow-ticket-changes:github-issue:{{ inputs.GITHUB_ISSUE_NUMBER }}"
+        ]
       }
     },
     "follow-ticket-issue-commented": {
@@ -187,7 +191,8 @@
           "any": {
             "equals": "tessl"
           }
-        }
+        },
+        "event.sender.id": 50028
       },
       "action": {
         "use": "follow-ticket-changes",
@@ -196,6 +201,11 @@
           "GITHUB_ISSUE_LABEL": "tessl",
           "GITHUB_ISSUE_NUMBER": "{{ event.issue.number }}"
         }
+      },
+      "concurrency": {
+        "keys": [
+          "implement:github-issue:{{ inputs.GITHUB_ISSUE_NUMBER }}"
+        ]
       }
     },
     "follow-ticket-pr-closed": {
@@ -211,7 +221,9 @@
             "equals": "tessl"
           }
         },
-        "event.sender.type": "User"
+        "event.sender.type": "User",
+        "event.sender.id": 50028,
+        "event.pull_request.head.repo.id": 1448727674
       },
       "action": {
         "use": "follow-ticket-changes",
@@ -220,6 +232,11 @@
           "GITHUB_ISSUE_LABEL": "tessl",
           "GITHUB_PR_NUMBER": "{{ event.pull_request.number }}"
         }
+      },
+      "concurrency": {
+        "keys": [
+          "follow-ticket-changes:github-pr:{{ event.repository.full_name }}:{{ inputs.GITHUB_PR_NUMBER }}"
+        ]
       }
     },
     "shepherd-pr-review": {
@@ -236,7 +253,9 @@
             "equals": "tessl"
           }
         },
-        "event.sender.type": "User"
+        "event.sender.type": "User",
+        "event.sender.id": 50028,
+        "event.pull_request.head.repo.id": 1448727674
       },
       "action": {
         "use": "shepherd-pull-request",
@@ -259,7 +278,9 @@
             "equals": "tessl"
           }
         },
-        "event.sender.type": "User"
+        "event.sender.type": "User",
+        "event.sender.id": 50028,
+        "event.pull_request.head.repo.id": 1448727674
       },
       "action": {
         "use": "shepherd-pull-request",
@@ -280,7 +301,8 @@
           "any": {
             "equals": "tessl"
           }
-        }
+        },
+        "event.sender.id": 50028
       },
       "action": {
         "use": "shepherd-pull-request",
@@ -307,7 +329,8 @@
             "startup_failure",
             "action_required"
           ]
-        }
+        },
+        "event.check_run.pull_requests.0.head.repo.id": 1448727674
       },
       "action": {
         "use": "shepherd-pull-request",
@@ -327,7 +350,8 @@
         "event.check_suite.head_branch": {
           "matches": "^tessl/"
         },
-        "event.check_suite.conclusion": "success"
+        "event.check_suite.conclusion": "success",
+        "event.check_suite.pull_requests.0.head.repo.id": 1448727674
       },
       "action": {
         "use": "shepherd-pull-request",
